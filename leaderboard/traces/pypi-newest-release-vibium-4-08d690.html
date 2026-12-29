@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vibium: Compare releases on PyPI, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>vibium 26.11.16: Compare releases on PyPI, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="pypi-newest-release-vibium-4-08d690.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>160 s</dd></div><div><dt>Turns</dt><dd>6</dd></div><div><dt>Input tokens</dt><dd>114,001</dd></div><div><dt>Cost</dt><dd>$0.090</dd></div></dl>
+<ol><li class="turn"><time>0:02.3</time><div>Model turn 1: 9,372 input tokens, 6,065 of them cached</div></li>
+<li class="call"><time>0:02.3</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.4</time><div>Result of call 1 after 0.1 s<pre>Launching skill: browser</pre></div></li>
+<li class="turn"><time>0:04.8</time><div>Model turn 2: 18,149 input tokens, 9,370 of them cached</div></li>
+<li class="call"><time>0:04.8</time><div><strong>Call 2: shell</strong><pre>cd &quot;D:/browsereval-runs/agent-8FOiUQ/workspace&quot;; for p in boto3 ruff polars; do vibium go https://pypi.org/project/$p/ &amp;&amp; vibium wait load; vibium title; vibium text | head -c 900; echo; echo ----; done</pre></div></li>
+<li class="result"><time>0:21.8</time><div>Result of call 2 after 17.0 s<details><summary>Show 2,970 characters</summary><pre>Navigated to https://pypi.org/project/boto3/
+Page loaded (readyState: complete)
+boto3 · PyPI
+Skip to main content
+Search PyPI
+Search
+Blog Docs Log in Register
+boto3 1.45.9
+
+The AWS SDK for Python (Boto3)
+
+pip install boto3
+Copy PIP instructions
+
+ Description
+ Release files
+ Security
+ Release history
+===============================
+Boto3 - The AWS SDK for Python
+===============================
+
+|Version| |Python| |License|
+
+Boto3 is the Amazon Web Services (AWS) Software Development Kit (SDK) for
+Python, which allows Python developers to write software that makes use
+of services like Amazon S3 and Amazon EC2. You can find the latest, most
+up to date, documentation at our `doc site`_, including a list of
+services that are supported.
+
+Boto3 is maintained and published by `Amazon Web Services`_.
+
+Boto (pronounced boh-toh) was named after the fresh water dolphin native to the Amazon river. The name was chosen by the author of the original Boto library, Mitch Garnaat, as a reference t
+----
+Navigated to https://pypi.org/project/ruff/
+Page loaded (readyState: complete)
+ruff · PyPI
+Skip to main content
+Search PyPI
+Search
+Blog Docs Log in Register
+ruff 0.17.8
+
+An extremely fast Python linter and code formatter, written in Rust.
+
+pip install ruff
+Copy PIP instructions
+
+ Description
+ Release files
+ Security
+ Release history
+Ruff
+
+     
+
+Docs | Playground
+
+An extremely fast Python linter and code formatter, written in Rust.
+
+Linting the CPython codebase from scratch.
+
+⚡️ 10-100x faster than existing linters (like Flake8) and formatters (like Black)
+🐍 Installable via pip
+🛠️ pyproject.toml support
+🤝 Python 3.15 compatibility
+⚖️ Drop-in parity with Flake8, isort, and Black
+📦 Built-in caching, to avoid re-analyzing unchanged files
+🔧 Fix support, for automatic error correction (e.g., automatically remove unused imports)
+📏 Over 900 built-in rules, with native re-implementations of popular Flake8 plugins, like flake8-bugbear
+⌨️ First-party edit
+----
+Navigated to https://pypi.org/project/polars/
+Page loaded (readyState: complete)
+polars · PyPI
+Skip to main content
+Search PyPI
+Search
+Blog Docs Log in Register
+polars 2.2.0
+
+Blazingly fast DataFrame library
+
+pip install polars
+Copy PIP instructions
+
+ Description
+ Release files
+ Security
+ Release history
+    
+
+Documentation: Python - Rust - Node.js - R - SQL | Agents: Skill - MCP | User guide | Discord
+
+Polars: Extremely fast Query Engine for DataFrames and SQL
+
+Polars is an analytical query engine written in Rust. Write your queries with the DataFrame API, in SQL, or mix both: they run through the same optimizer and the same engine. It is designed to be fast, easy to use and expressive. Key features are:
+
+Fast: written from the ground up in Rust with multi-threaded, vectorized (SIMD) execution
+Spill to disk: Operations that exceed available RAM can spill to disk
+Expressive API: compose complex queries with powerful expressions
+Extensible: extend Polars natively with custom code t
+----</pre></details></div></li>
+<li class="turn"><time>0:23.6</time><div>Model turn 3: 19,516 input tokens, 18,147 of them cached</div></li>
+<li class="call"><time>0:24.8</time><div><strong>Call 3: shell</strong><pre>cd &quot;D:/browsereval-runs/agent-8FOiUQ/workspace&quot;; for p in boto3 ruff polars; do vibium go https://pypi.org/project/$p/ &amp;&amp; vibium wait load; vibium find text &quot;Release history&quot;; vibium click @e1; vibium sleep 1500; vibium url; vibium text | grep -A30 -m1 -i &quot;release history$&quot; ; vibium text | grep -i -B3 -A40 &quot;Release notifications&quot; | head -60; echo ----; done</pre></div></li>
+<li class="result"><time>2:13.5</time><div>Result of call 3 after 108.6 s<details><summary>Show 4,914 characters</summary><pre>Navigated to https://pypi.org/project/boto3/
+Page loaded (readyState: complete)
+@e1 [span] &quot;Release history&quot;
+Error: failed to click: timeout after 30s: visible check failed — zero size
+Slept for 1500 ms
+https://pypi.org/project/boto3/
+ Release history
+===============================
+Boto3 - The AWS SDK for Python
+===============================
+
+|Version| |Python| |License|
+
+Boto3 is the Amazon Web Services (AWS) Software Development Kit (SDK) for
+Python, which allows Python developers to write software that makes use
+of services like Amazon S3 and Amazon EC2. You can find the latest, most
+up to date, documentation at our `doc site`_, including a list of
+services that are supported.
+
+Boto3 is maintained and published by `Amazon Web Services`_.
+
+Boto (pronounced boh-toh) was named after the fresh water dolphin native to the Amazon river. The name was chosen by the author of the original Boto library, Mitch Garnaat, as a reference to the company.
+
+AWS SDK for Python v4
+------------------------------
+
+AWS also offers the AWS SDK for Python v4, a next-generation SDK currently in Developer Preview. It is rebuilt from the ground up with an async-first, modular architecture designed for high-throughput applications.
+
+Key differences from Boto3:
+
+- **Native async/await** - True concurrency with asyncio, no community wrappers needed
+- **Per-service packages** - Install only what you need (e.g., ``aws-sdk-dynamodb``) for minimal deployment size
+- **HTTP/2 bidirectional streaming** - First-class support for streaming services like Bedrock Runtime and Transcribe Streaming
+
+Boto3 is generally available and recommended for production workloads. The AWS SDK for Python v4 is intended for evaluation and early feedback only, and is not yet production-ready. Both SDKs coexist in the same project without conflicts.
+
+`Learn more about the AWS SDK for Python v4 &lt;https://docs.aws.amazon.com/sdk-for-python/v4/guide/welcome.html&gt;`__
+----
+Navigated to https://pypi.org/project/ruff/
+Page loaded (readyState: complete)
+@e1 [span] &quot;Release history&quot;
+Error: failed to click: timeout after 30s: visible check failed — zero size
+Slept for 1500 ms
+https://pypi.org/project/ruff/
+ Release history
+Ruff
+
+     
+
+Docs | Playground
+
+An extremely fast Python linter and code formatter, written in Rust.
+
+Linting the CPython codebase from scratch.
+
+⚡️ 10-100x faster than existing linters (like Flake8) and formatters (like Black)
+🐍 Installable via pip
+🛠️ pyproject.toml support
+🤝 Python 3.15 compatibility
+⚖️ Drop-in parity with Flake8, isort, and Black
+📦 Built-in caching, to avoid re-analyzing unchanged files
+🔧 Fix support, for automatic error correction (e.g., automatically remove unused imports)
+📏 Over 900 built-in rules, with native re-implementations of popular Flake8 plugins, like flake8-bugbear
+⌨️ First-party editor integrations for VS Code and more
+🌎 Monorepo-friendly, with hierarchical and cascading configuration
+
+Ruff aims to be orders of magnitude faster than alternative tools while integrating more functionality behind a single, common interface.
+
+Ruff can be used to replace Flake8 (plus dozens of plugins), Black, isort, pydocstyle, pyupgrade, autoflake, and more, all while executing tens or hundreds of times faster than any individual tool.
+
+Ruff is actively developed and used in major open-source projects like:
+
+Apache Airflow
+Apache Superset
+FastAPI
+----
+Navigated to https://pypi.org/project/polars/
+Page loaded (readyState: complete)
+@e1 [span] &quot;Release history&quot;
+Error: failed to click: timeout after 30s: visible check failed — zero size
+Slept for 1500 ms
+https://pypi.org/project/polars/
+ Release history
+    
+
+Documentation: Python - Rust - Node.js - R - SQL | Agents: Skill - MCP | User guide | Discord
+
+Polars: Extremely fast Query Engine for DataFrames and SQL
+
+Polars is an analytical query engine written in Rust. Write your queries with the DataFrame API, in SQL, or mix both: they run through the same optimizer and the same engine. It is designed to be fast, easy to use and expressive. Key features are:
+
+Fast: written from the ground up in Rust with multi-threaded, vectorized (SIMD) execution
+Spill to disk: Operations that exceed available RAM can spill to disk
+Expressive API: compose complex queries with powerful expressions
+Extensible: extend Polars natively with custom code through I/O and Expression plugins
+GPU support: optionally accelerate queries on NVIDIA GPUs
+Interoperable: uses the Apache Arrow Columnar Format for zero-copy data sharing
+
+To learn more, read the user guide.
+
+Polars in action
+DataFrame API
+
+Queries are composed from expressions or SQL. This lazy query gets optimized out of the box and runs in parallel across all available cores:
+
+import polars as pl
+
+df = (
+    pl.scan_parquet(&quot;orders.parquet&quot;)
+    .filter(pl.col(&quot;status&quot;) == &quot;shipped&quot;)
+    .group_by(&quot;customer_id&quot;)
+    .agg(
+        pl.col(&quot;amount&quot;).sum().alias(&quot;total&quot;),
+----</pre></details></div></li>
+<li class="turn"><time>2:15.3</time><div>Model turn 4: 21,716 input tokens, 19,514 of them cached</div></li>
+<li class="call"><time>2:16.1</time><div><strong>Call 4: shell</strong><pre>cd &quot;D:/browsereval-runs/agent-8FOiUQ/workspace&quot;; vibium go https://pypi.org/project/boto3/ &amp;&amp; vibium wait load; vibium map | grep -i -E &quot;history|files|descr&quot;; vibium eval &#39;JSON.stringify([...document.querySelectorAll(&quot;a,button,[role=tab]&quot;)].filter(e=&gt;/history/i.test(e.textContent)).map(e=&gt;[e.outerHTML.slice(0,200),e.offsetWidth]))&#39;</pre></div></li>
+<li class="result"><time>2:19.7</time><div>Result of call 4 after 3.7 s<pre>Navigated to https://pypi.org/project/boto3/
+Page loaded (readyState: complete)
+@e11 [a] &quot;Project description. Focus will be moved to the description.&quot;
+@e12 [a] &quot;Release files. Focus will be moved to the release files pane&quot;
+@e14 [a] &quot;Release history. Focus will be moved to the release history &quot;
+[[&quot;&lt;a id=\&quot;history-tab\&quot; href=\&quot;#history\&quot; role=\&quot;tab\&quot; class=\&quot;project-tabs__tab\&quot; aria-selected=\&quot;false\&quot; aria-controls=\&quot;history\&quot; tabindex=\&quot;-1\&quot; data-project-tabs-target=\&quot;tab\&quot; data-action=\&quot;project-tabs#tabClick k&quot;,156]]</pre></div></li>
+<li class="turn"><time>2:22.0</time><div>Model turn 5: 22,250 input tokens, 21,714 of them cached</div></li>
+<li class="call"><time>2:22.0</time><div><strong>Call 5: shell</strong><pre>cd &quot;D:/browsereval-runs/agent-8FOiUQ/workspace&quot;; for p in boto3 ruff polars; do vibium go https://pypi.org/project/$p/ &amp;&amp; vibium wait load; vibium click &quot;#history-tab&quot;; vibium sleep 1500; echo &quot;== $p&quot;; vibium text &quot;#history&quot; | head -40; done</pre></div></li>
+<li class="result"><time>2:37.9</time><div>Result of call 5 after 15.9 s<details><summary>Show 1,958 characters</summary><pre>Navigated to https://pypi.org/project/boto3/
+Page loaded (readyState: complete)
+Clicked element: #history-tab
+Slept for 1500 ms
+== boto3
+Release history
+    
+      Release notifications |
+      RSS feed 
+    
+  
+  
+      
+        
+            This release
+        
+        
+            
+            
+        
+        
+          
+            
+              1.45.9
+                This release
+            
+            
+               Dec 29, 2026
+                
+                2 release files
+                
+                
+                    No provenance                
+            
+          
+        
+      
+      
+        
+        
+        
+            
+            
+        
+        
+Navigated to https://pypi.org/project/ruff/
+Page loaded (readyState: complete)
+Clicked element: #history-tab
+Slept for 1500 ms
+== ruff
+Release history
+    
+      Release notifications |
+      RSS feed 
+    
+  
+  
+      
+        
+            This release
+        
+        
+            
+            
+        
+        
+          
+            
+              0.17.8
+                This release
+            
+            
+               Dec 17, 2026
+                
+                18 release files
+                
+                
+                    No provenance                
+            
+          
+        
+      
+      
+        
+        
+        
+            
+            
+        
+        
+Navigated to https://pypi.org/project/polars/
+Page loaded (readyState: complete)
+Clicked element: #history-tab
+Slept for 1500 ms
+== polars
+Release history
+    
+      Release notifications |
+      RSS feed 
+    
+  
+  
+      
+        
+            This release
+        
+        
+            
+            
+        
+        
+          
+            
+              2.2.0
+                This release
+            
+            
+               Nov 24, 2026
+                
+                2 release files
+                
+                
+                    Full provenance</pre></details></div></li>
+<li class="turn"><time>2:40.4</time><div>Model turn 6: 22,998 input tokens, 22,248 of them cached</div></li>
+<li class="end"><time>2:40.4</time><div><strong>Final answer</strong><pre>boto3 published its latest stable version most recently. I read these dates from each project&#39;s &quot;Release history&quot; tab on PyPI:
+
+| Package | Latest stable version | Released |
+|---|---|---|
+| boto3 | 1.45.9 | Dec 29, 2026 |
+| ruff | 0.17.8 | Dec 17, 2026 |
+| polars | 2.2.0 | Nov 24, 2026 |
+
+ANSWER: boto3 1.45.9
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>2:40.4</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected boto3 1.45.9</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

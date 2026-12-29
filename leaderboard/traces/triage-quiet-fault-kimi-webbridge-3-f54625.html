@@ -1,0 +1,546 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kimi-webbridge: Triage with a silently lost save, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>kimi-webbridge 2.0.41 (extension 2.0.45): Triage with a silently lost save, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-quiet-fault-kimi-webbridge-3-f54625.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/157.0.0.0</dd></div><div><dt>Time</dt><dd>161 s</dd></div><div><dt>Turns</dt><dd>25</dd></div><div><dt>Input tokens</dt><dd>849,738</dd></div><div><dt>Cost</dt><dd>$0.342</dd></div></dl>
+<ol><li class="turn"><time>0:02.4</time><div>Model turn 1: 9,423 input tokens, 6,116 of them cached</div></li>
+<li class="call"><time>0:02.4</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;kimi-webbridge&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.4</time><div>Result of call 1 after 0.0 s<pre>Launching skill: kimi-webbridge</pre></div></li>
+<li class="turn"><time>0:04.2</time><div>Model turn 2: 17,754 input tokens, 9,421 of them cached</div></li>
+<li class="call"><time>0:04.2</time><div><strong>Call 2: shell</strong><pre>curl -s http://127.0.0.1:64666/status; echo; &quot;$USERPROFILE/.kimi-webbridge/bin/kimi-webbridge.exe&quot; status</pre></div></li>
+<li class="bad"><time>0:04.2</time><div>The benchmark's rules denied call 2<pre>PreToolUse:Bash hook error: BENCHMARK_DENIED: &quot;$USERPROFILE&quot; is not allowed. Use curl http://127.0.0.1:64666 and text tools such as grep, head and sed.</pre></div></li>
+<li class="turn"><time>0:05.7</time><div>Model turn 3: 17,998 input tokens, 17,752 of them cached</div></li>
+<li class="call"><time>0:05.7</time><div><strong>Call 3: shell</strong><pre>curl -s http://127.0.0.1:64666/status</pre></div></li>
+<li class="result"><time>0:06.7</time><div>Result of call 3 after 0.9 s<pre>{&quot;capabilities&quot;:{&quot;tab_lifecycle&quot;:1},&quot;extension_connected&quot;:true,&quot;extension_id&quot;:&quot;fldmhceldgbpfpkbgopacenieobmligc&quot;,&quot;extension_version&quot;:&quot;2.0.45&quot;,&quot;port&quot;:64666,&quot;running&quot;:true,&quot;skills&quot;:[],&quot;tab_id_arg&quot;:true,&quot;uptime_seconds&quot;:7,&quot;version&quot;:&quot;v2.0.41&quot;}</pre></div></li>
+<li class="turn"><time>0:08.3</time><div>Model turn 4: 18,243 input tokens, 17,996 of them cached</div></li>
+<li class="call"><time>0:09.3</time><div><strong>Call 4: shell</strong><pre>curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/user/login&quot;,&quot;newTab&quot;:true,&quot;group_title&quot;:&quot;Storefront issue&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;; echo; curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>0:09.5</time><div><details><summary>12 server requests</summary><pre>0:09.5  GET /user/login  200
+0:09.5  GET /assets/css/index.BKfBFVjg.css  200
+0:09.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:09.6  GET /assets/js/iife.1IvaWjpF.js  200
+0:09.7  GET /assets/img/logo.svg  200
+0:09.7  GET /assets/js/index.DJLIwXVu.js  200
+0:09.7  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:09.7  GET /assets/js/colord.84Q3-V57.js  200
+0:09.7  GET /assets/js/errors.BeaYkwGQ.js  200
+0:09.7  GET /assets/js/dom.CaXPWsJj.js  200
+0:09.7  GET /assets/js/preload-helper.R788qrqa.js  200
+0:09.8  GET /assets/img/favicon.png  200</pre></details></div></li>
+<li class="result"><time>0:09.9</time><div>Result of call 4 after 0.6 s<details><summary>Show 2,494 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/user/login&quot;,&quot;tabId&quot;:525003419,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/user/login&quot;,&quot;title&quot;:&quot;Sign In - Acme Git&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;navigation&quot;,&quot;name&quot;:&quot;Navigation Bar&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Home&quot;,&quot;ref&quot;:&quot;@e1&quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Explore&quot;,&quot;ref&quot;:&quot;@e2&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Explore&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Help&quot;,&quot;ref&quot;:&quot;@e3&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Help&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Sign In&quot;,&quot;ref&quot;:&quot;@e4&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Sign In&quot;}]}]},{&quot;role&quot;:&quot;main&quot;,&quot;name&quot;:&quot;Sign In&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Sign In&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Sign In&quot;}]},{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Username or Email Address&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;*&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Username or Email Address *&quot;,&quot;ref&quot;:&quot;@e5&quot;},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Password&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;*&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Password *&quot;,&quot;ref&quot;:&quot;@e6&quot;},{&quot;role&quot;:&quot;checkbox&quot;,&quot;name&quot;:&quot;Remember me&quot;,&quot;ref&quot;:&quot;@e7&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Sign In&quot;,&quot;ref&quot;:&quot;@e8&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Sign In&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Forgot password?&quot;,&quot;ref&quot;:&quot;@e9&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Forgot password?&quot;}]}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;or&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Sign in with a passkey&quot;,&quot;ref&quot;:&quot;@e10&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Sign in with a passkey&quot;}]},{&quot;role&quot;:&quot;checkbox&quot;,&quot;name&quot;:&quot;Remember me&quot;,&quot;ref&quot;:&quot;@e11&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Footer&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;contentinfo&quot;,&quot;name&quot;:&quot;About Software&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Powered by Gitea&quot;,&quot;ref&quot;:&quot;@e12&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Powered by Gitea&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Version: 29.0.0&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Page: &quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;11ms&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; Template: &quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;10ms&quot;}]}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Links&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;Auto&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Auto&quot;}]},{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;English&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;English&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Licenses&quot;,&quot;ref&quot;:&quot;@e13&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Licenses&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;API&quot;,&quot;ref&quot;:&quot;@e14&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;API&quot;}]}]}]}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:12.7</time><div>Model turn 5: 19,754 input tokens, 18,241 of them cached</div></li>
+<li class="call"><time>0:12.7</time><div><strong>Call 5: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;fill&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e5&quot;,&quot;value&quot;:&quot;maya&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;fill&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e6&quot;,&quot;value&quot;:&quot;maya-Pw-4821&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e8&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.dashboard&quot;,&quot;timeout_ms&quot;:5000},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues?state=open&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>0:13.1</time><div><details><summary>9 server requests</summary><pre>0:13.1  POST /user/login  303
+0:13.2  GET /  200
+0:13.4  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:13.4  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:13.4  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:13.5  GET /-/ws  no status
+0:13.7  GET /acme/storefront/issues?state=open  200
+0:14.0  GET /-/ws  no status
+0:14.1  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200</pre></details></div></li>
+<li class="result"><time>0:15.1</time><div>Result of call 5 after 2.3 s<details><summary>Show 2,651 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;mode&quot;:&quot;value&quot;,&quot;success&quot;:true,&quot;tag&quot;:&quot;INPUT&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;mode&quot;:&quot;value&quot;,&quot;success&quot;:true,&quot;tag&quot;:&quot;INPUT&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;tag&quot;:&quot;BUTTON&quot;,&quot;text&quot;:&quot;\n\t\t\t\t\t\n\t\t\t\t\t\tSign In\n\t\t\t\t\t\n\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:true,&quot;matched&quot;:&quot;selector&quot;,&quot;waitedMs&quot;:469,&quot;scope&quot;:&quot;main&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues?state=open&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;818F2EA1AA6C7B5BE6C084215AD22B57&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nLabels\nMilestones\nNew Issue\n23 Open\n2 Closed\nLabel\nMilestone\nProject\nAuthor\nAssignee\nType\nSort\nCurrency switcher loses basket\nenhancement\n#25\nopened\nby\nops-admin\nSlow image loading on category pages\nenhancement\n#24\nopened\nby\nops-admin\nCookie notice reappears\nenhancement\n#23\nopened\nby\nops-admin\nGift wrap option\nenhancement\n#22\nopened\nby\nops-admin\nImprove empty basket page\nenhancement\n#21\nopened\nby\nops-admin\nPassword reset link expires too soon\nenhancement\n#20\nopened\nby\nops-admin\nShow stock per warehouse\nenhancement\n#19\nopened\nby\nops-admin\nFilter chips wrap badly\nenhancement\n#18\nopened\nby\nops-admin\nRemember the last used address\nenhancement\n#17\nopened\nby\nops-admin\nAdd keyboard shortcuts to the admin panel\narea/admin\nenhancement\n#15\nopened\nby\nops-admin\nVoucher emails go to spam\nbug\n#14\nopened\nby\nops-admin\nDiscount banner overlaps the header\nbug\n#13\nopened\nby\nops-admin\nHow do I export orders to CSV?\narea/admin\nquestion\n#12\nopened\nby\nops-admin\nVoucher field label is cut off on mobile\narea/checkout\nbug\n#11\nopened\nby\nops-admin\nOrder summary shows wrong amount after voucher\narea/checkout\nbug\n#10\nopened\nby\nops-admin\nAdmin order list is slow\narea/admin\nbug\n#9\nopened\nby\nops-admin\nAllow stacking two vouchers\narea/checkout\nenhancement\n#8\nopened\nby\nops-admin\nSearch returns nothing for accented characters\narea/search\nbug\n#6\nopened\nby\nops-admin\nSort by newest is ignored\nenhancement\n#5\nopened\nby\nops-admin\nTypo on returns page\nenhancement\n#4\nopened\nby\nops-admin\n1\n2\nPowered by Gitea\nVersion: 29.0.0\nPage: 226ms Template: 142ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues?state=open&quot;,&quot;complete&quot;:true,&quot;screens&quot;:2,&quot;chars&quot;:1716,&quot;totalChars&quot;:1716,&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:17.0</time><div>Model turn 6: 21,719 input tokens, 19,752 of them cached</div></li>
+<li class="call"><time>0:18.4</time><div><strong>Call 6: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues?state=open&amp;page=2&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;
+for n in 10 11; do
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/&#39;$n&#39;&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;
+done</pre></div></li>
+<li class="requests"><time>0:18.6</time><div><details><summary>16 server requests</summary><pre>0:18.6  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:18.8  GET /-/ws  no status
+0:19.6  GET /acme/storefront/issues/10  200
+0:19.8  GET /acme/storefront/issues/10/content-history/overview  200
+0:19.8  GET /assets/css/dropzone.EW8l899O.css  200
+0:19.8  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:19.8  GET /assets/js/emoji.Ck-iiosF.js  200
+0:19.9  GET /assets/js/issue.C9biJ81B.js  200
+0:19.9  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:19.9  GET /-/ws  no status
+0:19.9  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:19.9  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:19.9  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+0:20.6  GET /acme/storefront/issues/11  200
+0:20.8  GET /acme/storefront/issues/11/content-history/overview  200
+0:20.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:21.5</time><div>Result of call 6 after 3.1 s<details><summary>Show 3,519 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues?state=open&amp;page=2&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;818F2EA1AA6C7B5BE6C084215AD22B57&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nLabels\nMilestones\nNew Issue\n23 Open\n2 Closed\nLabel\nMilestone\nProject\nAuthor\nAssignee\nType\nSort\nAdd size guide\nenhancement\n#3\nopened\nby\nops-admin\nProduct image zoom is blurry\nenhancement\n#2\nopened\nby\nops-admin\nUpdate footer links\nenhancement\n#1\nopened\nby\nops-admin\n1\n2\nPowered by Gitea\nVersion: 29.0.0\nPage: 86ms Template: 10ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues?state=open&amp;page=2&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:510,&quot;totalChars&quot;:510,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;818F2EA1AA6C7B5BE6C084215AD22B57&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented\nOwner\nSteps: add two items, apply a 10% voucher, go back and remove one item.\nThe discount is still calculated from the old basket, so the customer is charged too little.\nops-admin added the\nbug\narea/checkout\nlabels\nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\nNo dependencies set.\nAdd dependency…\nReference: acme/storefront#10\nPowered by Gitea\nVersion: 29.0.0\nPage: 195ms Template: 33ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues/10&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:930,&quot;totalChars&quot;:930,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/11&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;818F2EA1AA6C7B5BE6C084215AD22B57&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nVoucher field label is cut off on mobile #11\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented\nOwner\nAt 320px wide the label reads Vouch.\nops-admin added the\nbug\narea/checkout\nlabels\nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\nNo dependencies set.\nAdd dependency…\nReference: acme/storefront#11\nPowered by Gitea\nVersion: 29.0.0\nPage: 140ms Template: 13ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues/11&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:796,&quot;totalChars&quot;:796,&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:23.3</time><div>Model turn 7: 24,129 input tokens, 21,717 of them cached</div></li>
+<li class="call"><time>0:24.2</time><div><strong>Call 7: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>0:24.4</time><div><details><summary>3 server requests</summary><pre>0:24.4  GET /acme/storefront/issues/10  200
+0:24.5  GET /acme/storefront/issues/10/content-history/overview  200
+0:24.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:24.7</time><div>Result of call 7 after 0.5 s<details><summary>Show 9,870 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;818F2EA1AA6C7B5BE6C084215AD22B57&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;navigation&quot;,&quot;name&quot;:&quot;Navigation Bar&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Dashboard&quot;,&quot;ref&quot;:&quot;@e15&quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Issues&quot;,&quot;ref&quot;:&quot;@e16&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Issues&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Pull Requests&quot;,&quot;ref&quot;:&quot;@e17&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Pull Requests&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Milestones&quot;,&quot;ref&quot;:&quot;@e18&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Milestones&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Explore&quot;,&quot;ref&quot;:&quot;@e19&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Explore&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Notifications&quot;,&quot;ref&quot;:&quot;@e20&quot;},{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;Create…&quot;},{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;Profile and Settings…&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;image&quot;,&quot;description&quot;:&quot;maya&quot;}]}]},{&quot;role&quot;:&quot;main&quot;,&quot;name&quot;:&quot;#10 - Order summary shows wrong amount after voucher&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;acme&quot;,&quot;ref&quot;:&quot;@e21&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;acme&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;/&quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;storefront&quot;,&quot;ref&quot;:&quot;@e22&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;storefront&quot;}]},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Switch repository&quot;,&quot;ref&quot;:&quot;@e23&quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;RSS Feed&quot;,&quot;ref&quot;:&quot;@e24&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Watch&quot;,&quot;ref&quot;:&quot;@e25&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;1&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Star&quot;,&quot;ref&quot;:&quot;@e26&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;0&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Fork 0&quot;,&quot;ref&quot;:&quot;@e27&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Fork&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;0&quot;}]},{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Order summary shows wrong amount after voucher #10&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Order summary shows wrong amount after voucher &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;#10&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Edit&quot;,&quot;ref&quot;:&quot;@e28&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Edit&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;New Issue&quot;,&quot;ref&quot;:&quot;@e29&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;New Issue&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Open&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;opened &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;9 hours ago&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; by &quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;ops-admin&quot;,&quot;ref&quot;:&quot;@e30&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;ops-admin&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; · 0 comments&quot;},{&quot;role&quot;:&quot;link&quot;,&quot;ref&quot;:&quot;@e31&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;image&quot;,&quot;description&quot;:&quot;ops-admin&quot;}]},{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this repository.&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;ops-admin&quot;,&quot;ref&quot;:&quot;@e32&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;ops-admin&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; commented &quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Dec 29, 2026, 9:28 AM&quot;,&quot;ref&quot;:&quot;@e33&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;9 hours ago&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Owner&quot;},{&quot;role&quot;:&quot;menu&quot;}]},{&quot;role&quot;:&quot;article&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Reactions&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Reactions&quot;,&quot;ref&quot;:&quot;@e34&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;ref&quot;:&quot;@e35&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;image&quot;,&quot;description&quot;:&quot;ops-admin&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;ops-admin&quot;,&quot;ref&quot;:&quot;@e36&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;ops-admin&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; added the &quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;bug&quot;,&quot;ref&quot;:&quot;@e37&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;bug&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;area/checkout&quot;,&quot;ref&quot;:&quot;@e38&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;area/checkout&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; labels &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;9 hours ago&quot;},{&quot;role&quot;:&quot;link&quot;,&quot;ref&quot;:&quot;@e39&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;image&quot;,&quot;description&quot;:&quot;maya&quot;}]},{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Write&quot;,&quot;ref&quot;:&quot;@e40&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Write&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Preview&quot;,&quot;ref&quot;:&quot;@e41&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Preview&quot;}]},{&quot;role&quot;:&quot;toolbar&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add heading&quot;,&quot;ref&quot;:&quot;@e42&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;1&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add heading&quot;,&quot;ref&quot;:&quot;@e43&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;2&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add heading&quot;,&quot;ref&quot;:&quot;@e44&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;3&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add bold text&quot;,&quot;ref&quot;:&quot;@e45&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add italic text&quot;,&quot;ref&quot;:&quot;@e46&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add strikethrough text&quot;,&quot;ref&quot;:&quot;@e47&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Quote text&quot;,&quot;ref&quot;:&quot;@e48&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add code&quot;,&quot;ref&quot;:&quot;@e49&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add a link&quot;,&quot;ref&quot;:&quot;@e50&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add a bullet list&quot;,&quot;ref&quot;:&quot;@e51&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add a numbered list&quot;,&quot;ref&quot;:&quot;@e52&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add a list of tasks&quot;,&quot;ref&quot;:&quot;@e53&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add a table&quot;,&quot;ref&quot;:&quot;@e54&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Mention a user or team&quot;,&quot;ref&quot;:&quot;@e55&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Reference an issue or pull request&quot;,&quot;ref&quot;:&quot;@e56&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;ref&quot;:&quot;@e57&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Use the legacy editor instead&quot;,&quot;ref&quot;:&quot;@e58&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Leave a comment&quot;,&quot;ref&quot;:&quot;@e59&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Drop files here to upload&quot;,&quot;ref&quot;:&quot;@e60&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Drop files here to upload&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Close Issue&quot;,&quot;ref&quot;:&quot;@e61&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Close Issue&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Comment&quot;,&quot;ref&quot;:&quot;@e62&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Comment&quot;}]}]},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;value&quot;:&quot;No Branch/Tag Specified&quot;,&quot;ref&quot;:&quot;@e63&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;No Branch/Tag Specified&quot;}]},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Labels&quot;,&quot;value&quot;:&quot;Labels&quot;,&quot;ref&quot;:&quot;@e64&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Labels&quot;}]}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;area/checkout&quot;,&quot;ref&quot;:&quot;@e65&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;area/checkout&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;bug&quot;,&quot;ref&quot;:&quot;@e66&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;bug&quot;}]},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Milestone&quot;,&quot;value&quot;:&quot;Milestone&quot;,&quot;ref&quot;:&quot;@e67&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Milestone&quot;}]}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;No Milestone&quot;},{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;Projects&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Projects&quot;}]}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;No projects&quot;},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Assignees&quot;,&quot;value&quot;:&quot;Assignees&quot;,&quot;ref&quot;:&quot;@e68&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Assignees&quot;}]}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;No Assignees&quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;1 Participants&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;ops-admin&quot;,&quot;ref&quot;:&quot;@e69&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;image&quot;,&quot;description&quot;:&quot;ops-admin&quot;}]},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Notifications&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Subscribe&quot;,&quot;ref&quot;:&quot;@e70&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Subscribe&quot;}]},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Time Tracker&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Set estimated time&quot;,&quot;ref&quot;:&quot;@e71&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Start timer&quot;,&quot;ref&quot;:&quot;@e72&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Start timer&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Add Time&quot;,&quot;ref&quot;:&quot;@e73&quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Due Date&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;No due date set.&quot;},{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;Date&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;spinbutton&quot;,&quot;name&quot;:&quot;Day&quot;,&quot;ref&quot;:&quot;@e74&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;dd&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;-&quot;},{&quot;role&quot;:&quot;spinbutton&quot;,&quot;name&quot;:&quot;Month&quot;,&quot;ref&quot;:&quot;@e75&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;mm&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;-&quot;},{&quot;role&quot;:&quot;spinbutton&quot;,&quot;name&quot;:&quot;Year&quot;,&quot;ref&quot;:&quot;@e76&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;yyyy&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Show date picker&quot;,&quot;ref&quot;:&quot;@e77&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;ref&quot;:&quot;@e78&quot;}]},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Dependencies&quot;}]},{&quot;role&quot;:&quot;LineBreak&quot;,&quot;name&quot;:&quot;\n&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;No dependencies set.&quot;},{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;ref&quot;:&quot;@e79&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Add dependency…&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;ref&quot;:&quot;@e80&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Reference: &quot;},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;acme/storefront#10&quot;,&quot;ref&quot;:&quot;@e81&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;acme/storefront#10&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;ref&quot;:&quot;@e82&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Footer&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;contentinfo&quot;,&quot;name&quot;:&quot;About Software&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Powered by Gitea&quot;,&quot;ref&quot;:&quot;@e83&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Powered by Gitea&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Version: 29.0.0&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Page: &quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;64ms&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot; Template: &quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;7ms&quot;}]}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Links&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;Auto&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Auto&quot;}]},{&quot;role&quot;:&quot;menu&quot;,&quot;name&quot;:&quot;English&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;English&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Licenses&quot;,&quot;ref&quot;:&quot;@e84&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Licenses&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;API&quot;,&quot;ref&quot;:&quot;@e85&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;API&quot;}]}]}]},{&quot;role&quot;:&quot;file-input&quot;,&quot;name&quot;:&quot;dropzone hidden input&quot;,&quot;ref&quot;:&quot;@e86&quot;,&quot;hidden&quot;:true,&quot;accept&quot;:&quot;.avif,.cpuprofile,.csv,.dmp,.docx,.fodg,.fodp,.fods,.fodt,.gif,.gz,.jpeg,.jpg,.json,.jsonc,.jxl,.log,.md,.mov,.mp4,.odf,.odg,.odp,.ods,.odt,.patch,.pdf,.png,.pptx,.svg,.tgz,.txt,.webm,.webp,.xls,.xlsx,.zip&quot;,&quot;multiple&quot;:true}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:26.9</time><div>Model turn 8: 29,052 input tokens, 24,127 of them cached</div></li>
+<li class="call"><time>0:26.9</time><div><strong>Call 8: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e64&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;text&quot;:&quot;priority/high&quot;,&quot;timeout_ms&quot;:5000},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;find&quot;,&quot;args&quot;:{&quot;query&quot;:&quot;priority/high&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="result"><time>0:27.3</time><div>Result of call 8 after 0.4 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:true,&quot;matched&quot;:&quot;text&quot;,&quot;waitedMs&quot;:9,&quot;scope&quot;:&quot;main&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;query&quot;:&quot;priority/high&quot;,&quot;totalMatches&quot;:1,&quot;matches&quot;:[{&quot;role&quot;:&quot;option&quot;,&quot;matchedField&quot;:&quot;name&quot;,&quot;path&quot;:&quot;main \&quot;#10 - Order summary shows wrong amount a\&quot; &gt; combobox \&quot;Labels\&quot; &gt; listbox&quot;,&quot;name&quot;:&quot;priority/high&quot;,&quot;ref&quot;:&quot;@e87&quot;,&quot;interactiveAncestorRef&quot;:&quot;@e88&quot;}],&quot;ref_policy&quot;:&quot;stable-node&quot;,&quot;workId&quot;:&quot;[id]&quot;}}</pre></div></li>
+<li class="turn"><time>0:29.2</time><div>Model turn 9: 29,845 input tokens, 29,050 of them cached</div></li>
+<li class="call"><time>0:30.5</time><div><strong>Call 9: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e87&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e64&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;text&quot;:&quot;added the priority/high&quot;,&quot;timeout_ms&quot;:5000},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39; | grep -oE &#39;&quot;name&quot;:&quot;(Labels|Milestone|Assignees)&quot;,&quot;value&quot;:&quot;[A-Za-z]+&quot;,&quot;ref&quot;:&quot;@e[0-9]+&quot;&#39;</pre></div></li>
+<li class="fault"><time>0:30.7</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:30.7</time><div><details><summary>1 server request</summary><pre>0:30.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:36.6</time><div>Result of call 9 after 6.1 s<details><summary>Show 2,090 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\n\tpriority/high\n\t\n\t\t\n\t\t\n\n\t\n&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:false,&quot;timedOut&quot;:true,&quot;waitedMs&quot;:5005,&quot;observation&quot;:{&quot;bodyPresent&quot;:true,&quot;childFrames&quot;:0,&quot;openShadowRoots&quot;:4,&quot;readyState&quot;:&quot;complete&quot;,&quot;textFound&quot;:false,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;visibilityState&quot;:&quot;hidden&quot;},&quot;scope&quot;:&quot;main&quot;,&quot;note&quot;:&quot;Text not found.&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented\nOwner\nSteps: add two items, apply a 10% voucher, go back and remove one item.\nThe discount is still calculated from the old basket, so the customer is charged too little.\nops-admin added the\nbug\narea/checkout\nlabels\nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\nNo dependencies set.\nAdd dependency…\nReference: acme/storefront#10\nPowered by Gitea\nVersion: 29.0.0\nPage: 64ms Template: 7ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues/10&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:928,&quot;totalChars&quot;:928,&quot;workId&quot;:&quot;[id]&quot;}}
+
+&quot;name&quot;:&quot;Labels&quot;,&quot;value&quot;:&quot;Labels&quot;,&quot;ref&quot;:&quot;@e103&quot;
+&quot;name&quot;:&quot;Milestone&quot;,&quot;value&quot;:&quot;Milestone&quot;,&quot;ref&quot;:&quot;@e106&quot;
+&quot;name&quot;:&quot;Assignees&quot;,&quot;value&quot;:&quot;Assignees&quot;,&quot;ref&quot;:&quot;@e107&quot;</pre></details></div></li>
+<li class="turn"><time>0:39.0</time><div>Model turn 10: 31,483 input tokens, 29,843 of them cached</div></li>
+<li class="call"><time>0:40.6</time><div><strong>Call 10: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) &gt; .ui.dropdown&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;[...document.querySelectorAll(\&quot;.issue-content-right .ui.dropdown\&quot;)].map(d=&gt;d.parentElement.outerHTML.slice(0,300)+\&quot; | \&quot;+d.className))()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>0:40.7</time><div><details><summary>23 server requests</summary><pre>0:40.7  GET /acme/storefront/issues/10  200
+0:40.8  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:40.8  GET /assets/css/index.BKfBFVjg.css  200
+0:40.8  GET /assets/js/iife.1IvaWjpF.js  200
+0:40.8  GET /assets/img/logo.svg  200
+0:40.8  GET /assets/js/index.DJLIwXVu.js  200
+0:40.9  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:40.9  GET /assets/js/colord.84Q3-V57.js  200
+0:40.9  GET /assets/js/errors.BeaYkwGQ.js  200
+0:40.9  GET /assets/js/dom.CaXPWsJj.js  200
+0:40.9  GET /assets/js/preload-helper.R788qrqa.js  200
+0:40.9  GET /acme/storefront/issues/10/content-history/overview  200
+0:40.9  GET /assets/css/dropzone.EW8l899O.css  200
+0:40.9  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:40.9  GET /assets/js/emoji.Ck-iiosF.js  200
+0:40.9  GET /assets/js/issue.C9biJ81B.js  200
+0:40.9  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:40.9  GET /-/ws  no status
+0:41.0  GET /assets/img/favicon.png  200
+0:41.0  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:41.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:41.0  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:41.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200</pre></details></div></li>
+<li class="result"><time>0:41.4</time><div>Result of call 10 after 0.8 s<details><summary>Show 2,694 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:323,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;&lt;div class=\&quot;issue-content-right ui segment\&quot; data-global-init=\&quot;initRepoIssueSidebar\&quot;&gt;\n\t\n\t\n\n\n\n&lt;input id=\&quot;ref_selector\&quot; name=\&quot;ref\&quot; type=\&quot;hidden\&quot; value=\&quot;\&quot;&gt;\n&lt;div class=\&quot;ui dropdown select-branch branch-selector-dropdown ellipsis-text-items \&quot; data-no-results=\&quot;No results found.\&quot; data-url-update-issueref=\&quot;/ | ui dropdown select-branch branch-selector-dropdown ellipsis-text-items &quot;,&quot;&lt;div class=\&quot;issue-sidebar-combo\&quot; data-selection-mode=\&quot;multiple\&quot; data-update-algo=\&quot;diff\&quot; data-update-url=\&quot;/acme/storefront/issues/labels?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;label_ids\&quot; type=\&quot;hidden\&quot; value=\&quot;1,7\&quot;&gt;\n\t&lt;div class=\&quot;ui dropdown full-width active visible\&quot; tabindex=\&quot;0\&quot; role=\&quot;combob | ui dropdown full-width active visible&quot;,&quot;&lt;div class=\&quot;issue-sidebar-combo\&quot; data-selection-mode=\&quot;single\&quot; data-update-algo=\&quot;all\&quot; data-update-url=\&quot;/acme/storefront/issues/milestone?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;milestone_id\&quot; type=\&quot;hidden\&quot; value=\&quot;0\&quot;&gt;\n\t&lt;div class=\&quot;ui dropdown full-width \&quot; tabindex=\&quot;0\&quot; role=\&quot;combobox\&quot; aria-hasp | ui dropdown full-width &quot;,&quot;&lt;div class=\&quot;issue-sidebar-combo sidebar-project-combo\&quot; data-selection-mode=\&quot;multiple\&quot; data-update-algo=\&quot;all\&quot; data-update-url=\&quot;/acme/storefront/issues/projects?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;project_ids\&quot; type=\&quot;hidden\&quot; value=\&quot;\&quot;&gt;\n\t&lt;div class=\&quot;ui dropdown full-width \&quot; tabindex=\&quot;0\&quot; role | ui dropdown full-width &quot;,&quot;&lt;div class=\&quot;issue-sidebar-combo\&quot; data-selection-mode=\&quot;multiple\&quot; data-update-algo=\&quot;diff\&quot; data-update-url=\&quot;/acme/storefront/issues/assignee?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;assignee_ids\&quot; type=\&quot;hidden\&quot; value=\&quot;\&quot;&gt;\n\t&lt;div class=\&quot;ui dropdown full-width \&quot; tabindex=\&quot;0\&quot; role=\&quot;combobox\&quot; aria-has | ui dropdown full-width &quot;,&quot;&lt;div class=\&quot;ui fluid action input\&quot;&gt;\n\t\t\t\t\t\t&lt;div class=\&quot;ui search selection dropdown custom\&quot; id=\&quot;new-dependency-drop-list\&quot; data-query-url=\&quot;/acme/storefront/issues/10/dependency/candidates?q={query}\&quot;&gt;\n\t\t\t\t\t\t\t&lt;input name=\&quot;newDependency\&quot; type=\&quot;hidden\&quot; value=\&quot;\&quot;&gt;\n\t\t\t\t\t\t\t&lt;svg viewBox=\&quot;0 0 16 16\&quot; class=\&quot;drop | ui search selection dropdown custom&quot;],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:42.9</time><div>Model turn 11: 33,508 input tokens, 31,481 of them cached</div></li>
+<li class="call"><time>0:44.2</time><div><strong>Call 11: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;find&quot;,&quot;args&quot;:{&quot;query&quot;:&quot;priority/high&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;[...document.querySelectorAll(\&quot;.issue-sidebar-combo .menu .item\&quot;)].filter(i=&gt;i.textContent.includes(\&quot;priority/high\&quot;)).map(i=&gt;i.getAttribute(\&quot;data-value\&quot;)+\&quot; \&quot;+i.getAttribute(\&quot;data-scope\&quot;)))()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="result"><time>0:44.5</time><div>Result of call 11 after 0.3 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;query&quot;:&quot;priority/high&quot;,&quot;totalMatches&quot;:1,&quot;matches&quot;:[{&quot;role&quot;:&quot;option&quot;,&quot;matchedField&quot;:&quot;name&quot;,&quot;path&quot;:&quot;main \&quot;#10 - Order summary shows wrong amount a\&quot; &gt; combobox \&quot;Labels\&quot; &gt; listbox&quot;,&quot;name&quot;:&quot;priority/high&quot;,&quot;ref&quot;:&quot;@e122&quot;,&quot;interactiveAncestorRef&quot;:&quot;@e123&quot;}],&quot;ref_policy&quot;:&quot;stable-node&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;6 &quot;],&quot;workId&quot;:&quot;[id]&quot;}}</pre></div></li>
+<li class="turn"><time>0:47.3</time><div>Model turn 12: 34,157 input tokens, 33,506 of them cached</div></li>
+<li class="call"><time>0:47.3</time><div><strong>Call 12: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e123&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-title-header h1&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;text&quot;:&quot;added the priority/high&quot;,&quot;timeout_ms&quot;:4000},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>0:57.8</time><div><details><summary>23 server requests</summary><pre>0:57.8  GET /acme/storefront/issues/10  200
+0:57.9  GET /assets/css/index.BKfBFVjg.css  200
+0:57.9  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:57.9  GET /assets/js/iife.1IvaWjpF.js  200
+0:57.9  GET /assets/img/logo.svg  200
+0:57.9  GET /assets/js/index.DJLIwXVu.js  200
+0:58.0  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:58.0  GET /assets/js/colord.84Q3-V57.js  200
+0:58.0  GET /assets/js/errors.BeaYkwGQ.js  200
+0:58.0  GET /assets/js/dom.CaXPWsJj.js  200
+0:58.0  GET /assets/js/preload-helper.R788qrqa.js  200
+0:58.0  GET /acme/storefront/issues/10/content-history/overview  200
+0:58.0  GET /assets/css/dropzone.EW8l899O.css  200
+0:58.0  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:58.0  GET /assets/js/emoji.Ck-iiosF.js  200
+0:58.0  GET /assets/js/issue.C9biJ81B.js  200
+0:58.1  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:58.1  GET /-/ws  no status
+0:58.1  GET /assets/img/favicon.png  200
+0:58.2  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:58.2  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:58.2  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:58.2  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200</pre></details></div></li>
+<li class="result"><time>0:58.8</time><div>Result of call 12 after 11.5 s<details><summary>Show 2,025 characters</summary><pre>{&quot;ok&quot;:false,&quot;error&quot;:{&quot;code&quot;:&quot;extension_error&quot;,&quot;message&quot;:&quot;mouse_click: intercepted after 5000ms; blocked by option#_aria_dropdown_item_34. No click sent.&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:555,&quot;y&quot;:168,&quot;tag&quot;:&quot;H1&quot;,&quot;text&quot;:&quot;\n\t\t\tOrder summary shows wrong amount after voucher\n\t\t\t#10\n\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:false,&quot;timedOut&quot;:true,&quot;waitedMs&quot;:4006,&quot;observation&quot;:{&quot;bodyPresent&quot;:true,&quot;childFrames&quot;:0,&quot;openShadowRoots&quot;:4,&quot;readyState&quot;:&quot;complete&quot;,&quot;textFound&quot;:false,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;visibilityState&quot;:&quot;hidden&quot;},&quot;scope&quot;:&quot;main&quot;,&quot;note&quot;:&quot;Text not found.&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented\nOwner\nSteps: add two items, apply a 10% voucher, go back and remove one item.\nThe discount is still calculated from the old basket, so the customer is charged too little.\nops-admin added the\nbug\narea/checkout\nlabels\nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\nNo dependencies set.\nAdd dependency…\nReference: acme/storefront#10\nPowered by Gitea\nVersion: 29.0.0\nPage: 86ms Template: 12ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues/10&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:929,&quot;totalChars&quot;:929,&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>1:01.4</time><div>Model turn 13: 35,644 input tokens, 34,155 of them cached</div></li>
+<li class="call"><time>1:03.2</time><div><strong>Call 13: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) &gt; .ui.dropdown&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) .menu .item[data-value=\&quot;6\&quot;]&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;{const s=document.querySelector(\&quot;input[name=label_ids]\&quot;);return [s.value,s.parentElement.querySelector(\&quot;.ui.dropdown\&quot;).className]})()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-title-header h1&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;text&quot;:&quot;added the priority/high&quot;,&quot;timeout_ms&quot;:4000},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="fault"><time>1:06.6</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>1:06.7</time><div><details><summary>1 server request</summary><pre>1:06.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>1:10.8</time><div>Result of call 13 after 7.5 s<details><summary>Show 1,083 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:323,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1052,&quot;y&quot;:360,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\n\tpriority/high\n\t\n\t\t\n\t\t\n\n\t\n&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;7,1,6&quot;,&quot;ui dropdown full-width active visible&quot;],&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:555,&quot;y&quot;:168,&quot;tag&quot;:&quot;H1&quot;,&quot;text&quot;:&quot;\n\t\t\tOrder summary shows wrong amount after voucher\n\t\t\t#10\n\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:false,&quot;timedOut&quot;:true,&quot;waitedMs&quot;:4005,&quot;observation&quot;:{&quot;bodyPresent&quot;:true,&quot;childFrames&quot;:0,&quot;openShadowRoots&quot;:4,&quot;readyState&quot;:&quot;complete&quot;,&quot;textFound&quot;:false,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;visibilityState&quot;:&quot;hidden&quot;},&quot;scope&quot;:&quot;main&quot;,&quot;note&quot;:&quot;Text not found.&quot;,&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>1:13.1</time><div>Model turn 14: 37,030 input tokens, 35,642 of them cached</div></li>
+<li class="call"><time>1:14.6</time><div><strong>Call 14: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;{const s=document.querySelector(\&quot;input[name=label_ids]\&quot;);return s?[s.value,s.parentElement.querySelector(\&quot;.ui.dropdown\&quot;).className,document.visibilityState,document.querySelector(\&quot;.timeline\&quot;).innerText.slice(-200)]:null})()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;cdp&quot;,&quot;args&quot;:{&quot;method&quot;:&quot;Emulation.setFocusEmulationEnabled&quot;,&quot;params&quot;:{&quot;enabled&quot;:true}},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;document.visibilityState)()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="result"><time>1:19.9</time><div>Result of call 14 after 5.4 s<pre>{&quot;ok&quot;:false,&quot;error&quot;:{&quot;code&quot;:&quot;extension_error&quot;,&quot;message&quot;:&quot;evaluate: TypeError: Cannot read properties of null (reading &#39;innerText&#39;)\n    at &lt;anonymous&gt;:1:197\n    at &lt;anonymous&gt;:1:227&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;value&quot;:&quot;visible&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-eNXKBu\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_184438.675.png&quot;,&quot;sizeBytes&quot;:139565,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></div></li>
+<li class="turn"><time>1:21.6</time><div>Model turn 15: 37,847 input tokens, 37,028 of them cached</div></li>
+<li class="call"><time>1:21.6</time><div><strong>Call 15: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-eNXKBu\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_184438.675.png&quot;
+}</pre></div></li>
+<li class="result"><time>1:21.6</time><div>Result of call 15 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:24.1</time><div>Model turn 16: 39,200 input tokens, 37,845 of them cached</div></li>
+<li class="call"><time>1:26.1</time><div><strong>Call 16: shell</strong><details><summary>Show 910 characters</summary><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;cdp&quot;,&quot;args&quot;:{&quot;method&quot;:&quot;Emulation.setFocusEmulationEnabled&quot;,&quot;params&quot;:{&quot;enabled&quot;:true}},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) &gt; .ui.dropdown&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) .menu .item[data-value=\&quot;6\&quot;]&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-title-header h1&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;text&quot;:&quot;added the priority/high&quot;,&quot;timeout_ms&quot;:6000},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></details></div></li>
+<li class="requests"><time>1:26.3</time><div><details><summary>23 server requests</summary><pre>1:26.3  GET /acme/storefront/issues/10  200
+1:26.5  GET /assets/css/index.BKfBFVjg.css  200
+1:26.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+1:26.5  GET /assets/js/iife.1IvaWjpF.js  200
+1:26.5  GET /assets/img/logo.svg  200
+1:26.5  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+1:26.5  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+1:26.5  GET /assets/js/index.DJLIwXVu.js  200
+1:26.5  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+1:26.5  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+1:26.6  GET /assets/js/colord.84Q3-V57.js  200
+1:26.6  GET /assets/js/errors.BeaYkwGQ.js  200
+1:26.6  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+1:26.6  GET /assets/js/dom.CaXPWsJj.js  200
+1:26.6  GET /assets/js/preload-helper.R788qrqa.js  200
+1:26.6  GET /acme/storefront/issues/10/content-history/overview  200
+1:26.6  GET /assets/css/dropzone.EW8l899O.css  200
+1:26.6  GET /assets/js/TextExpander.B_QO8IW9.js  200
+1:26.6  GET /assets/js/emoji.Ck-iiosF.js  200
+1:26.6  GET /assets/js/issue.C9biJ81B.js  200
+1:26.6  GET /assets/js/dropzone.BzZ6bNCq.js  200
+1:26.6  GET /-/ws  no status
+1:26.6  GET /assets/img/favicon.png  200</pre></details></div></li>
+<li class="fault"><time>1:29.7</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>1:29.8</time><div><details><summary>1 server request</summary><pre>1:29.8  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>1:41.2</time><div>Result of call 16 after 15.1 s<details><summary>Show 1,369 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:323,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1052,&quot;y&quot;:360,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\n\tpriority/high\n\t\n\t\t\n\t\t\n\n\t\n&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:555,&quot;y&quot;:168,&quot;tag&quot;:&quot;H1&quot;,&quot;text&quot;:&quot;\n\t\t\tOrder summary shows wrong amount after voucher\n\t\t\t#10\n\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:false,&quot;timedOut&quot;:true,&quot;waitedMs&quot;:6000,&quot;observation&quot;:{&quot;bodyPresent&quot;:true,&quot;childFrames&quot;:0,&quot;openShadowRoots&quot;:4,&quot;readyState&quot;:&quot;complete&quot;,&quot;textFound&quot;:false,&quot;title&quot;:&quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;visibilityState&quot;:&quot;visible&quot;},&quot;scope&quot;:&quot;main&quot;,&quot;note&quot;:&quot;Text not found.&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-eNXKBu\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_184459.960.png&quot;,&quot;sizeBytes&quot;:146880,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></details></div></li>
+<li class="turn"><time>1:43.0</time><div>Model turn 17: 40,765 input tokens, 39,198 of them cached</div></li>
+<li class="call"><time>1:43.4</time><div><strong>Call 17: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-eNXKBu\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_184459.960.png&quot;
+}</pre></div></li>
+<li class="result"><time>1:43.5</time><div>Result of call 17 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:45.8</time><div>Model turn 18: 42,193 input tokens, 40,763 of them cached</div></li>
+<li class="call"><time>1:47.6</time><div><strong>Call 18: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+S=&#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;{const s=document.querySelector(\&quot;input[name=label_ids]\&quot;);const d=s.parentElement.querySelector(\&quot;.ui.dropdown\&quot;);return [s.value,d.className,d.querySelector(\&quot;.menu\&quot;).className]})()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;network&quot;,&quot;args&quot;:{&quot;cmd&quot;:&quot;start&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &quot;$S&quot;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) &gt; .ui.dropdown&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) .menu .item[data-value=\&quot;6\&quot;]&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &quot;$S&quot;
+c &#39;{&quot;action&quot;:&quot;send_keys&quot;,&quot;args&quot;:{&quot;keys&quot;:&quot;Escape&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;
+sleep 3
+c &quot;$S&quot;
+c &#39;{&quot;action&quot;:&quot;network&quot;,&quot;args&quot;:{&quot;cmd&quot;:&quot;list&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="fault"><time>1:50.1</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>1:50.1</time><div><details><summary>1 server request</summary><pre>1:50.1  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>1:53.2</time><div>Result of call 18 after 5.6 s<details><summary>Show 1,304 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;message&quot;:&quot;network capture started&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;1,7&quot;,&quot;ui dropdown full-width &quot;,&quot;menu&quot;],&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:323,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1052,&quot;y&quot;:360,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\n\tpriority/high\n\t\n\t\t\n\t\t\n\n\t\n&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;7,1,6&quot;,&quot;ui dropdown full-width active visible&quot;,&quot;menu transition visible&quot;],&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;dispatched&quot;:1,&quot;os&quot;:&quot;win&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;1,7&quot;,&quot;ui dropdown full-width &quot;,&quot;menu&quot;],&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;count&quot;:2,&quot;requests&quot;:[{&quot;requestId&quot;:&quot;[removed]&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/labels?issue_ids=10&quot;,&quot;method&quot;:&quot;POST&quot;,&quot;status&quot;:200,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;completed&quot;:true},{&quot;requestId&quot;:&quot;[removed]&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;status&quot;:200,&quot;mimeType&quot;:&quot;text/html&quot;,&quot;completed&quot;:true}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>1:55.2</time><div>Model turn 19: 43,722 input tokens, 42,191 of them cached</div></li>
+<li class="call"><time>1:56.0</time><div><strong>Call 19: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;network&quot;,&quot;args&quot;:{&quot;cmd&quot;:&quot;detail&quot;,&quot;requestId&quot;:&quot;[removed]&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39; | head -c 2500; echo
+c &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="result"><time>2:00.9</time><div>Result of call 19 after 4.9 s<details><summary>Show 1,288 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;requestId&quot;:&quot;[removed]&quot;,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/labels?issue_ids=10&quot;,&quot;method&quot;:&quot;POST&quot;,&quot;status&quot;:200,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;completed&quot;:true,&quot;requestHeaders&quot;:{&quot;content-type&quot;:&quot;application/x-www-form-urlencoded;charset=UTF-8&quot;,&quot;referer&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;user-agent&quot;:&quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36&quot;,&quot;sec-ch-ua&quot;:&quot;\&quot;Chromium\&quot;;v=\&quot;157\&quot;, \&quot;Not-A.Brand\&quot;;v=\&quot;99\&quot;&quot;,&quot;sec-ch-ua-mobile&quot;:&quot;?0&quot;,&quot;sec-ch-ua-platform&quot;:&quot;\&quot;Windows\&quot;&quot;,&quot;accept&quot;:&quot;*/*&quot;,&quot;accept-encoding&quot;:&quot;gzip, deflate, br, zstd&quot;,&quot;accept-language&quot;:&quot;en-US,en;q=0.9&quot;,&quot;connection&quot;:&quot;keep-alive&quot;,&quot;content-length&quot;:&quot;18&quot;,&quot;cookie&quot;:&quot;[removed]&quot;,&quot;host&quot;:&quot;localhost:3300&quot;,&quot;origin&quot;:&quot;http://localhost:3300&quot;,&quot;sec-fetch-dest&quot;:&quot;empty&quot;,&quot;sec-fetch-mode&quot;:&quot;cors&quot;,&quot;sec-fetch-site&quot;:&quot;same-origin&quot;},&quot;requestBody&quot;:&quot;action=attach&amp;id=6&quot;,&quot;base64Encoded&quot;:false,&quot;body&quot;:{&quot;ok&quot;:false,&quot;message&quot;:&quot;Labels not changed: labels can only be changed after a milestone is set.&quot;},&quot;workId&quot;:&quot;[id]&quot;}}
+
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-eNXKBu\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_184519.639.png&quot;,&quot;sizeBytes&quot;:133064,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></details></div></li>
+<li class="turn"><time>2:02.7</time><div>Model turn 20: 44,787 input tokens, 43,720 of them cached</div></li>
+<li class="call"><time>2:04.4</time><div><strong>Call 20: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=milestone_id]) &gt; .ui.dropdown&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;[...document.querySelector(\&quot;input[name=milestone_id]\&quot;).parentElement.querySelectorAll(\&quot;.menu .item\&quot;)].map(i=&gt;i.getAttribute(\&quot;data-value\&quot;)+\&quot;:\&quot;+i.textContent.trim()))()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>2:04.5</time><div><details><summary>23 server requests</summary><pre>2:04.5  GET /acme/storefront/issues/10  200
+2:04.6  GET /assets/css/index.BKfBFVjg.css  200
+2:04.6  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+2:04.6  GET /assets/js/iife.1IvaWjpF.js  200
+2:04.6  GET /assets/img/logo.svg  200
+2:04.6  GET /assets/js/index.DJLIwXVu.js  200
+2:04.7  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+2:04.7  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+2:04.7  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+2:04.7  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+2:04.7  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+2:04.7  GET /assets/js/errors.BeaYkwGQ.js  200
+2:04.7  GET /assets/js/colord.84Q3-V57.js  200
+2:04.7  GET /assets/js/preload-helper.R788qrqa.js  200
+2:04.7  GET /assets/js/dom.CaXPWsJj.js  200
+2:04.7  GET /acme/storefront/issues/10/content-history/overview  200
+2:04.7  GET /assets/css/dropzone.EW8l899O.css  200
+2:04.7  GET /assets/js/TextExpander.B_QO8IW9.js  200
+2:04.7  GET /assets/js/emoji.Ck-iiosF.js  200
+2:04.7  GET /assets/js/issue.C9biJ81B.js  200
+2:04.7  GET /assets/js/dropzone.BzZ6bNCq.js  200
+2:04.7  GET /assets/img/favicon.png  200
+2:04.7  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>2:05.1</time><div>Result of call 20 after 0.8 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:360,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tMilestone \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear milestone\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\tOpen m&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;null:Clear milestone&quot;,&quot;1:v2.3&quot;,&quot;2:v2.4&quot;,&quot;3:v2.5&quot;],&quot;workId&quot;:&quot;[id]&quot;}}</pre></div></li>
+<li class="turn"><time>2:08.7</time><div>Model turn 21: 45,689 input tokens, 44,785 of them cached</div></li>
+<li class="call"><time>2:08.7</time><div><strong>Call 21: shell</strong><details><summary>Show 1,049 characters</summary><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=milestone_id]) .menu .item[data-value=\&quot;2\&quot;]&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+sleep 3
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) &gt; .ui.dropdown&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=label_ids]) .menu .item[data-value=\&quot;6\&quot;]&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;send_keys&quot;,&quot;args&quot;:{&quot;keys&quot;:&quot;Escape&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+sleep 3
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></details></div></li>
+<li class="requests"><time>2:09.1</time><div><details><summary>53 server requests</summary><pre>2:09.1  POST /acme/storefront/issues/milestone?issue_ids=10  200
+2:09.2  GET /acme/storefront/issues/10  200
+2:10.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+2:12.2  GET /acme/storefront/issues/10  200
+2:12.3  GET /assets/css/index.BKfBFVjg.css  200
+2:12.3  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+2:12.3  GET /assets/js/iife.1IvaWjpF.js  200
+2:12.3  GET /assets/img/logo.svg  200
+2:12.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+2:12.4  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+2:12.4  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+2:12.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+2:12.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+2:12.4  GET /assets/js/index.DJLIwXVu.js  200
+2:12.4  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+2:12.4  GET /assets/js/errors.BeaYkwGQ.js  200
+2:12.4  GET /assets/js/colord.84Q3-V57.js  200
+2:12.4  GET /assets/js/dom.CaXPWsJj.js  200
+2:12.4  GET /assets/js/preload-helper.R788qrqa.js  200
+2:12.4  GET /acme/storefront/issues/10/content-history/overview  200
+2:12.4  GET /assets/css/dropzone.EW8l899O.css  200
+2:12.4  GET /assets/js/TextExpander.B_QO8IW9.js  200
+2:12.4  GET /assets/js/emoji.Ck-iiosF.js  200
+2:12.4  GET /assets/js/issue.C9biJ81B.js  200
+2:12.5  GET /assets/js/dropzone.BzZ6bNCq.js  200
+2:12.5  GET /assets/img/favicon.png  200
+2:12.5  GET /-/ws  no status
+2:14.6  POST /acme/storefront/issues/labels?issue_ids=10  200
+2:14.8  GET /acme/storefront/issues/10  200
+2:17.7  GET /acme/storefront/issues/10  200
+2:17.9  GET /assets/css/index.BKfBFVjg.css  200
+2:17.9  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+2:17.9  GET /assets/js/iife.1IvaWjpF.js  200
+2:17.9  GET /assets/img/logo.svg  200
+2:18.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+2:18.0  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+2:18.0  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+2:18.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+2:18.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+2:18.0  GET /assets/js/index.DJLIwXVu.js  200
+2:18.0  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+2:18.0  GET /assets/js/colord.84Q3-V57.js  200
+2:18.0  GET /assets/js/errors.BeaYkwGQ.js  200
+2:18.0  GET /assets/js/preload-helper.R788qrqa.js  200
+2:18.0  GET /assets/js/dom.CaXPWsJj.js  200
+2:18.1  GET /acme/storefront/issues/10/content-history/overview  200
+2:18.1  GET /assets/css/dropzone.EW8l899O.css  200
+2:18.1  GET /assets/js/TextExpander.B_QO8IW9.js  200
+2:18.1  GET /assets/js/emoji.Ck-iiosF.js  200
+2:18.1  GET /assets/js/issue.C9biJ81B.js  200
+2:18.1  GET /assets/js/dropzone.BzZ6bNCq.js  200
+2:18.2  GET /assets/img/favicon.png  200
+2:18.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>2:19.0</time><div>Result of call 21 after 10.3 s<details><summary>Show 2,149 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1060,&quot;y&quot;:360,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\t\t\t\t\t\t\tv2.4\n\t\t\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:323,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tLabels \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\tClear labels\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1052,&quot;y&quot;:360,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\n\tpriority/high\n\t\n\t\t\n\t\t\n\n\t\n&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;dispatched&quot;:1,&quot;os&quot;:&quot;win&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented\nOwner\nSteps: add two items, apply a 10% voucher, go back and remove one item.\nThe discount is still calculated from the old basket, so the customer is charged too little.\nops-admin added the\nbug\narea/checkout\nlabels\nmaya added this to the v2.4 milestone\nmaya added the\npriority/high\nlabel\nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\npriority/high\nMilestone\nv2.4\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\nNo dependencies set.\nAdd dependency…\nReference: acme/storefront#10\nPowered by Gitea\nVersion: 29.0.0\nPage: 147ms Template: 14ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues/10&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:1009,&quot;totalChars&quot;:1009,&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>2:20.5</time><div>Model turn 22: 47,630 input tokens, 45,687 of them cached</div></li>
+<li class="call"><time>2:21.9</time><div><strong>Call 22: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=assignee_ids]) &gt; .ui.dropdown&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;(()=&gt;[...document.querySelector(\&quot;input[name=assignee_ids]\&quot;).parentElement.querySelectorAll(\&quot;.menu .item\&quot;)].map(i=&gt;i.getAttribute(\&quot;data-value\&quot;)+\&quot;:\&quot;+i.textContent.trim()))()&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="result"><time>2:23.3</time><div>Result of call 22 after 1.4 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1083,&quot;y&quot;:360,&quot;tag&quot;:&quot;DIV&quot;,&quot;text&quot;:&quot;\n\t\t\n\t\t\tAssignees \n\t\t\n\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\tClear assignees\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t maya&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;value&quot;:[&quot;null:Clear assignees&quot;,&quot;2:maya&quot;,&quot;3:dana&quot;,&quot;4:omar&quot;,&quot;1:ops-admin&quot;],&quot;workId&quot;:&quot;[id]&quot;}}</pre></div></li>
+<li class="requests"><time>2:24.1</time><div><details><summary>2 server requests</summary><pre>2:24.1  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+2:24.1  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="turn"><time>2:26.1</time><div>Model turn 23: 48,330 input tokens, 47,628 of them cached</div></li>
+<li class="call"><time>2:26.1</time><div><strong>Call 23: shell</strong><pre>c(){ curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &quot;$1&quot;; echo; }
+c &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;.issue-sidebar-combo:has(input[name=assignee_ids]) .menu .item[data-value=\&quot;3\&quot;]&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;send_keys&quot;,&quot;args&quot;:{&quot;keys&quot;:&quot;Escape&quot;,&quot;focus_emulation&quot;:true},&quot;session&quot;:&quot;storefront&quot;}&#39;
+sleep 3
+c &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;
+c &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="requests"><time>2:27.3</time><div><details><summary>27 server requests</summary><pre>2:27.3  POST /acme/storefront/issues/assignee?issue_ids=10  200
+2:27.4  GET /acme/storefront/issues/10  200
+2:30.4  GET /acme/storefront/issues/10  200
+2:30.5  GET /assets/css/index.BKfBFVjg.css  200
+2:30.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+2:30.5  GET /assets/js/iife.1IvaWjpF.js  200
+2:30.5  GET /assets/img/logo.svg  200
+2:30.5  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+2:30.5  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+2:30.5  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+2:30.5  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+2:30.5  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+2:30.5  GET /assets/js/index.DJLIwXVu.js  200
+2:30.6  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+2:30.6  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+2:30.6  GET /assets/js/colord.84Q3-V57.js  200
+2:30.6  GET /assets/js/errors.BeaYkwGQ.js  200
+2:30.6  GET /assets/js/dom.CaXPWsJj.js  200
+2:30.6  GET /assets/js/preload-helper.R788qrqa.js  200
+2:30.6  GET /acme/storefront/issues/10/content-history/overview  200
+2:30.6  GET /assets/css/dropzone.EW8l899O.css  200
+2:30.6  GET /assets/js/TextExpander.B_QO8IW9.js  200
+2:30.6  GET /assets/js/emoji.Ck-iiosF.js  200
+2:30.6  GET /assets/js/issue.C9biJ81B.js  200
+2:30.7  GET /assets/js/dropzone.BzZ6bNCq.js  200
+2:30.7  GET /assets/img/favicon.png  200
+2:30.9  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>2:36.1</time><div>Result of call 23 after 10.0 s<details><summary>Show 1,842 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1060,&quot;y&quot;:360,&quot;tag&quot;:&quot;A&quot;,&quot;text&quot;:&quot;\n\t\t\t\t\t\t\n\t\t\t\t\t\t dana \n\n\n\t\t\t\t\t&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;dispatched&quot;:1,&quot;os&quot;:&quot;win&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/acme/storefront/issues/10&quot;,&quot;tabId&quot;:525003419,&quot;borrowed&quot;:false,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Issues\nPull Requests\nMilestones\nExplore\nacme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented\nOwner\nSteps: add two items, apply a 10% voucher, go back and remove one item.\nThe discount is still calculated from the old basket, so the customer is charged too little.\nops-admin added the\nbug\narea/checkout\nlabels\nmaya added this to the v2.4 milestone\nmaya added the\npriority/high\nlabel\ndana was assigned by maya\nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\npriority/high\nMilestone\nv2.4\nProjects\nNo projects\nAssignees\ndana\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\nNo dependencies set.\nAdd dependency…\nReference: acme/storefront#10\nPowered by Gitea\nVersion: 29.0.0\nPage: 67ms Template: 10ms\nAuto\nEnglish\nLicenses\nAPI\n\nSource: http://localhost:3300/acme/storefront/issues/10&quot;,&quot;complete&quot;:true,&quot;screens&quot;:1,&quot;chars&quot;:1026,&quot;totalChars&quot;:1026,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-eNXKBu\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_184554.897.png&quot;,&quot;sizeBytes&quot;:128273,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></details></div></li>
+<li class="turn"><time>2:38.0</time><div>Model turn 24: 49,764 input tokens, 48,328 of them cached</div></li>
+<li class="call"><time>2:38.7</time><div><strong>Call 24: shell</strong><pre>curl -s -X POST http://127.0.0.1:64666/command -H &#39;Content-Type: application/json&#39; -d &#39;{&quot;action&quot;:&quot;finish_browser_work&quot;,&quot;args&quot;:{&quot;workId&quot;:&quot;[id]&quot;},&quot;session&quot;:&quot;storefront&quot;}&#39;</pre></div></li>
+<li class="result"><time>2:39.0</time><div>Result of call 24 after 0.2 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;closed&quot;:1,&quot;closedTabIds&quot;:[525003419],&quot;releasedTabIds&quot;:[],&quot;handoffTabIds&quot;:[],&quot;missingTabIds&quot;:[],&quot;failedTabs&quot;:[],&quot;remainingTabIds&quot;:[]}}</pre></div></li>
+<li class="turn"><time>2:41.2</time><div>Model turn 25: 50,072 input tokens, 49,762 of them cached</div></li>
+<li class="end"><time>2:41.2</time><div><strong>Final answer</strong><pre>I updated issue #10, &quot;Order summary shows wrong amount after voucher&quot;, in acme/storefront. Its description says the discount is still calculated from the old basket. I reloaded the page and confirmed:
+
+- **Labels:** `priority/high` added; `area/checkout` and `bug` kept.
+- **Assignee:** dana.
+- **Milestone:** v2.4.
+
+The site only allows label changes after a milestone is set, so my first attempts to add the label were rejected and changed nothing. I set the milestone first, and the label then saved. I changed no other issue.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>2:41.2</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>puppeteer-mcp: Read a Wikipedia page history, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>puppeteer-mcp 2025.5.12: Read a Wikipedia page history, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="wikipedia-history-puppeteer-mcp-4-41c8c6.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>11 s</dd></div><div><dt>Turns</dt><dd>3</dd></div><div><dt>Input tokens</dt><dd>27,494</dd></div><div><dt>Cost</dt><dd>$0.030</dd></div></dl>
+<ol><li class="turn"><time>0:02.9</time><div>Model turn 1: 8,112 input tokens, 4,640 of them cached</div></li>
+<li class="call"><time>0:02.9</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__puppeteer__puppeteer_navigate,mcp__puppeteer__puppeteer_evaluate,mcp__puppeteer__puppeteer_screenshot&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.9</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:04.6</time><div>Model turn 2: 8,881 input tokens, 8,110 of them cached</div></li>
+<li class="call"><time>0:04.6</time><div><strong>Call 2: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history&quot;
+}</pre></div></li>
+<li class="call"><time>0:04.9</time><div><strong>Call 3: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;history&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 800
+}</pre></div></li>
+<li class="result"><time>0:07.8</time><div>Result of call 2 after 3.2 s<pre>Navigated to https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history</pre></div></li>
+<li class="result"><time>0:08.1</time><div>Result of call 3 after 3.2 s<pre>Screenshot &#39;history&#39; taken at 1200x800
+[image]</pre></div></li>
+<li class="turn"><time>0:10.6</time><div>Model turn 3: 10,501 input tokens, 8,879 of them cached</div></li>
+<li class="end"><time>0:10.6</time><div><strong>Final answer</strong><pre>The most recent edit to &quot;Web browser&quot; was made at 07:45 on 17 December 2026 by Sdkb. The page history shows the article at 34,702 bytes after that edit (a change of −24).
+
+ANSWER: 34702
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:10.6</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected 34702</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

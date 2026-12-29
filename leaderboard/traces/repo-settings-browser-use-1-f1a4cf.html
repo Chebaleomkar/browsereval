@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>browser-use: Change three settings on a long form, trial 1</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>browser-use 1.0.12: Change three settings on a long form, trial 1</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="repo-settings-browser-use-1-f1a4cf.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>49 s</dd></div><div><dt>Turns</dt><dd>7</dd></div><div><dt>Input tokens</dt><dd>118,487</dd></div><div><dt>Cost</dt><dd>$0.106</dd></div></dl>
+<ol><li class="turn"><time>0:06.7</time><div>Model turn 1: 9,421 input tokens, 5,359 of them cached</div></li>
+<li class="call"><time>0:06.7</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser-use&quot;
+}</pre></div></li>
+<li class="result"><time>0:06.7</time><div>Result of call 1 after 0.0 s<pre>Launching skill: browser-use</pre></div></li>
+<li class="turn"><time>0:10.1</time><div>Model turn 2: 14,079 input tokens, 9,419 of them cached</div></li>
+<li class="call"><time>0:10.1</time><div><strong>Call 2: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+new_tab(&quot;http://localhost:3320/user/login&quot;); wait_for_load()
+print(page_info())
+js(&quot;document.querySelector(&#39;#user_name&#39;).value=&#39;maya&#39;;document.querySelector(&#39;#password&#39;).value=&#39;maya-Pw-4821&#39;&quot;)
+js(&quot;document.querySelector(&#39;#password&#39;).form.querySelector(&#39;button&#39;).click()&quot;)
+import time; time.sleep(1); wait_for_load()
+print(page_info())
+new_tab(&quot;http://localhost:3320/acme/warehouse/settings&quot;); wait_for_load()
+print(page_info())
+print(js(&quot;&quot;&quot;[...document.querySelectorAll(&#39;form&#39;)].map(f=&gt;f.action+&#39; :: &#39;+(f.querySelector(&#39;[name=action]&#39;)||{}).value+&#39; :: &#39;+[...f.querySelectorAll(&#39;input,select,textarea&#39;)].filter(e=&gt;e.type!=&#39;hidden&#39;||e.name.match(/merge|wiki/)).map(e=&gt;e.name+&#39;=&#39;+e.value+(e.type==&#39;checkbox&#39;||e.type==&#39;radio&#39;?&#39;[&#39;+e.checked+&#39;]&#39;:&#39;&#39;)).join(&#39;, &#39;)).join(&#39;\\n&#39;)&quot;&quot;&quot;))
+PY</pre></div></li>
+<li class="requests"><time>0:11.4</time><div><details><summary>22 server requests</summary><pre>0:11.4  GET /user/login  200
+0:11.5  GET /assets/css/index.BKfBFVjg.css  200
+0:11.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:11.5  GET /assets/js/iife.1IvaWjpF.js  200
+0:11.5  GET /assets/img/logo.svg  200
+0:11.5  GET /assets/js/index.DJLIwXVu.js  200
+0:11.5  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:11.5  GET /assets/js/colord.84Q3-V57.js  200
+0:11.5  GET /assets/js/errors.BeaYkwGQ.js  200
+0:11.5  GET /assets/js/dom.CaXPWsJj.js  200
+0:11.5  GET /assets/js/preload-helper.R788qrqa.js  200
+0:11.6  GET /assets/img/favicon.png  200
+0:11.6  GET /assets/img/favicon.svg  200
+0:11.8  POST /user/login  303
+0:12.0  GET /  200
+0:12.1  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:12.2  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:12.2  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:12.2  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:12.2  GET /-/ws  no status
+0:12.9  GET /acme/warehouse/settings  200
+0:13.1  GET /assets/js/dist.Ch1yxXI7.js  200</pre></details></div></li>
+<li class="result"><time>0:13.5</time><div>Result of call 2 after 3.4 s<details><summary>Show 2,896 characters</summary><pre>new_tab: DB7BC4694D02AAF15B8ABEE7E71E5F7C http://localhost:3320/user/login
+{&#39;url&#39;: &#39;http://localhost:3320/user/login&#39;, &#39;title&#39;: &#39;🐴 Sign In - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1280, &#39;ph&#39;: 720}
+{&#39;url&#39;: &#39;http://localhost:3320/&#39;, &#39;title&#39;: &#39;🐴 maya - Dashboard - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1280, &#39;ph&#39;: 720}
+new_tab: 1F85D82D544C2B03BE231617C41EA447 http://localhost:3320/acme/warehouse/settings
+{&#39;url&#39;: &#39;http://localhost:3320/acme/warehouse/settings&#39;, &#39;title&#39;: &#39;🐴 Repository - warehouse - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1265, &#39;ph&#39;: 4072}
+http://localhost:3320/acme/warehouse/settings :: undefined :: issues=on[false], pull_requests=on[false], releases=on[false]
+[object HTMLInputElement] :: update :: _autofill_dummy_username=, _autofill_dummy_password=, repo_name=warehouse, template=on[false], description=Stock service, website=
+http://localhost:3320/acme/warehouse/settings/avatar :: undefined :: avatar=
+[object HTMLInputElement] :: push-mirror-add :: _autofill_dummy_username=, _autofill_dummy_password=, push_mirror_address=, push_mirror_username=, push_mirror_password=, push_mirror_sync_on_commit=on[false], push_mirror_interval=8h0m0s
+[object HTMLInputElement] :: advanced :: enable_code=on[true], enable_wiki=on[true], enable_external_wiki=false[true], default_wiki_branch=main, wiki_file_title_format=v2, enable_external_wiki=true[false], external_wiki_url=, enable_internal_tracker=on[true], issues_creation_restriction=reader, enable_timetracker=on[true], allow_only_contributors_to_track_time=on[true], enable_issue_dependencies=on[true], enable_close_issues_via_commit_in_any_branch=on[false], enable_external_tracker=on[false], external_tracker_url=, tracker_url_format=, tracker_issue_style=numeric[false], tracker_issue_style=alphanumeric[false], tracker_issue_style=regexp[false], external_tracker_regexp_pattern=, enable_projects=on[true], projects_mode=all, enable_releases=on[true], enable_immutable_releases=on[false], enable_packages=on[true], enable_pulls=on[true], pulls_creation_restriction=reader, pulls_allow_merge=on[true], pulls_allow_rebase=on[true], pulls_allow_rebase_merge=on[true], pulls_allow_squash=on[true], pulls_allow_fast_forward_only=on[true], pulls_allow_manual_merge=on[false], pulls_default_merge_style=merge, pulls_default_squash_merge_message=PR_BODY, =, default_allow_maintainer_edit=on[true], pulls_allow_merge_update=on[true], pulls_allow_rebase_update=on[true], pulls_default_update_style=merge, default_delete_branch_after_merge=on[true], enable_autodetect_manual_merge=on[false], pulls_ignore_whitespace=on[false]
+[object HTMLInputElement] :: signing :: trust_model=default[true], trust_model=collaborator[false], trust_model=committer[false], trust_model=collaboratorcommitter[false]
+[object HTMLInputElement] :: push-mirror-update :: push_mirror_interval=</pre></details></div></li>
+<li class="turn"><time>0:15.6</time><div>Model turn 3: 15,857 input tokens, 14,077 of them cached</div></li>
+<li class="call"><time>0:20.0</time><div><strong>Call 3: shell</strong><details><summary>Show 1,692 characters</summary><pre>browser-use &lt;&lt;&#39;PY&#39;
+import time, json
+snap=&quot;&quot;&quot;JSON.stringify([...document.querySelectorAll(&#39;input,select,textarea&#39;)].filter(e=&gt;e.name&amp;&amp;e.name!=&#39;_csrf&#39;).map(e=&gt;e.name+&#39;=&#39;+((e.type==&#39;checkbox&#39;||e.type==&#39;radio&#39;)?e.value+&#39;:&#39;+e.checked:e.value)))&quot;&quot;&quot;
+json.dump(json.loads(js(snap)),open(&#39;before.json&#39;,&#39;w&#39;))
+def click(sel):
+    r=js(f&quot;(()=&gt;{{const e={sel};e.scrollIntoView({{block:&#39;center&#39;}});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()&quot;)
+    time.sleep(.3); click_at_xy(*r); time.sleep(.6)
+click(&quot;document.querySelector(&#39;input[name=enable_wiki]&#39;)&quot;)
+click(&quot;document.querySelector(&#39;input[name=pulls_allow_rebase_merge]&#39;)&quot;)
+click(&quot;document.querySelector(&#39;input[name=pulls_default_merge_style]&#39;).closest(&#39;.dropdown&#39;)&quot;)
+click(&quot;[...document.querySelector(&#39;input[name=pulls_default_merge_style]&#39;).closest(&#39;.dropdown&#39;).querySelectorAll(&#39;.item&#39;)].find(i=&gt;i.textContent.trim()==&#39;Create squash commit&#39;)&quot;)
+print(js(&quot;[&#39;enable_wiki&#39;,&#39;pulls_allow_rebase_merge&#39;].map(n=&gt;document.querySelector(&#39;[name=&#39;+n+&#39;]&#39;).checked)&quot;), js(&quot;document.querySelector(&#39;[name=pulls_default_merge_style]&#39;).value&quot;))
+capture_screenshot(&#39;pre.png&#39;)
+click(&quot;document.querySelector(&#39;input[name=enable_wiki]&#39;).form.querySelector(&#39;button.primary&#39;)&quot;)
+time.sleep(1); wait_for_load()
+print(page_info(), js(&quot;document.querySelector(&#39;.flash-message&#39;)?.innerText&quot;))
+goto_url(&quot;http://localhost:3320/acme/warehouse/settings&quot;); wait_for_load()
+a=json.loads(js(snap)); b=json.load(open(&#39;before.json&#39;))
+print(len(a),len(b),&quot;removed&quot;,[x for x in b if x not in a],&quot;added&quot;,[x for x in a if x not in b])
+click(&quot;document.querySelector(&#39;input[name=pulls_default_merge_style]&#39;).closest(&#39;.field&#39;)&quot;)
+capture_screenshot(&#39;after.png&#39;)
+PY</pre></details></div></li>
+<li class="bad"><time>0:22.7</time><div>Error of call 3 after 2.7 s<details><summary>Show 2,593 characters</summary><pre>Exit code 1
+Traceback (most recent call last):
+  File &quot;&lt;frozen runpy&gt;&quot;, line 198, in _run_module_as_main
+  File &quot;&lt;frozen runpy&gt;&quot;, line 88, in _run_code
+  File &quot;[repo]\.cache\browser-use\Scripts\browser-use.exe\__main__.py&quot;, line 10, in &lt;module&gt;
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_use\cli.py&quot;, line 1350, in main
+    result, command = _dispatch(args)
+                      ^^^^^^^^^^^^^^^
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_use\cli.py&quot;, line 1297, in _dispatch
+    return _run_browser_harness(code), args[0] if args else &#39;run&#39;
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_use\cli.py&quot;, line 984, in _run_browser_harness
+    _harness_main(run)
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_use\cli.py&quot;, line 996, in _harness_main
+    run.main(prog=&#39;browser-use&#39;)
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\run.py&quot;, line 318, in main
+    _run(args)
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\run.py&quot;, line 475, in _run
+    exec(code, globals())
+  File &quot;&lt;string&gt;&quot;, line 9, in &lt;module&gt;
+  File &quot;&lt;string&gt;&quot;, line 5, in click
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\run.py&quot;, line 232, in wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\helpers.py&quot;, line 696, in js
+    result = _js_evaluate(expression, sid)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\helpers.py&quot;, line 712, in _js_evaluate
+    return _runtime_evaluate(expression, session_id=[removed], await_promise=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\helpers.py&quot;, line 184, in _runtime_evaluate
+    return _runtime_value(r, expression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;[repo]\.cache\browser-use\Lib\site-packages\browser_harness\helpers.py&quot;, line 171, in _runtime_value
+    raise RuntimeError(f&quot;JavaScript evaluation failed{loc}: {desc}; expression: {_js_snippet(expression)}&quot;)
+RuntimeError: JavaScript evaluation failed at line 0, column 77: TypeError: Cannot read properties of null (reading &#39;closest&#39;)
+    at &lt;anonymous&gt;:1:78
+    at &lt;anonymous&gt;:1:208; expression: (()=&gt;{const e=document.querySelector(&#39;input[name=pulls_default_merge_style]&#39;).closest(&#39;.dropdown&#39;);e.scrollIntoView({block:&#39;center&#39;});const r=e.getBoundingCl...</pre></details></div></li>
+<li class="turn"><time>0:26.4</time><div>Model turn 4: 18,115 input tokens, 15,855 of them cached</div></li>
+<li class="call"><time>0:26.4</time><div><strong>Call 4: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+print(js(&quot;[&#39;enable_wiki&#39;,&#39;pulls_allow_rebase_merge&#39;].map(n=&gt;document.querySelector(&#39;[name=&#39;+n+&#39;]&#39;).checked)&quot;))
+print(js(&quot;(()=&gt;{const e=document.querySelector(&#39;[name=pulls_default_merge_style]&#39;);return e.parentElement.parentElement.outerHTML})()&quot;))
+PY</pre></div></li>
+<li class="result"><time>0:27.1</time><div>Result of call 4 after 0.7 s<details><summary>Show 1,778 characters</summary><pre>[False, False]
+&lt;div class=&quot;field&quot;&gt;
+							&lt;p&gt;
+								Default merge style
+							&lt;/p&gt;
+							&lt;div class=&quot;ui dropdown selection&quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_66&quot; aria-expanded=&quot;false&quot;&gt;
+								&lt;select name=&quot;pulls_default_merge_style&quot;&gt;
+									&lt;option value=&quot;merge&quot; selected=&quot;&quot;&gt;Create merge commit&lt;/option&gt;
+									&lt;option value=&quot;rebase&quot;&gt;Rebase, then fast-forward&lt;/option&gt;
+									&lt;option value=&quot;rebase-merge&quot;&gt;Rebase, then create merge commit&lt;/option&gt;
+									&lt;option value=&quot;squash&quot;&gt;Create squash commit&lt;/option&gt;
+									&lt;option value=&quot;fast-forward-only&quot;&gt;Fast-forward only&lt;/option&gt;
+								&lt;/select&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;dropdown icon svg octicon-triangle-down&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;path d=&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+								&lt;div class=&quot;text&quot;&gt;Create merge commit&lt;/div&gt;
+								&lt;div class=&quot;menu&quot; id=&quot;_aria_dropdown_menu_66&quot; role=&quot;listbox&quot;&gt;
+									&lt;div class=&quot;item active&quot; data-value=&quot;merge&quot; id=&quot;_aria_dropdown_item_67&quot; role=&quot;option&quot; tabindex=&quot;-1&quot;&gt;Create merge commit&lt;/div&gt;
+									&lt;div class=&quot;item&quot; data-value=&quot;rebase&quot; id=&quot;_aria_dropdown_item_68&quot; role=&quot;option&quot; tabindex=&quot;-1&quot;&gt;Rebase, then fast-forward&lt;/div&gt;
+									&lt;div class=&quot;item&quot; data-value=&quot;rebase-merge&quot; id=&quot;_aria_dropdown_item_69&quot; role=&quot;option&quot; tabindex=&quot;-1&quot;&gt;Rebase, then create merge commit&lt;/div&gt;
+									&lt;div class=&quot;item&quot; data-value=&quot;squash&quot; id=&quot;_aria_dropdown_item_70&quot; role=&quot;option&quot; tabindex=&quot;-1&quot;&gt;Create squash commit&lt;/div&gt;
+									&lt;div class=&quot;item&quot; data-value=&quot;fast-forward-only&quot; id=&quot;_aria_dropdown_item_71&quot; role=&quot;option&quot; tabindex=&quot;-1&quot;&gt;Fast-forward only&lt;/div&gt;
+								&lt;/div&gt;
+							&lt;/div&gt;
+						&lt;/div&gt;</pre></details></div></li>
+<li class="turn"><time>0:28.8</time><div>Model turn 5: 19,106 input tokens, 18,113 of them cached</div></li>
+<li class="call"><time>0:31.6</time><div><strong>Call 5: shell</strong><details><summary>Show 1,298 characters</summary><pre>browser-use &lt;&lt;&#39;PY&#39;
+import time, json
+snap=&quot;&quot;&quot;JSON.stringify([...document.querySelectorAll(&#39;input,select,textarea&#39;)].filter(e=&gt;e.name&amp;&amp;e.name!=&#39;_csrf&#39;).map(e=&gt;e.name+&#39;=&#39;+((e.type==&#39;checkbox&#39;||e.type==&#39;radio&#39;)?e.value+&#39;:&#39;+e.checked:e.value)))&quot;&quot;&quot;
+def click(sel):
+    r=js(f&quot;(()=&gt;{{const e={sel};e.scrollIntoView({{block:&#39;center&#39;}});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()&quot;)
+    time.sleep(.3); click_at_xy(*r); time.sleep(.6)
+dd=&quot;document.querySelector(&#39;[name=pulls_default_merge_style]&#39;).closest(&#39;.dropdown&#39;)&quot;
+click(dd)
+click(dd+&quot;.querySelector(&#39;.item[data-value=squash]&#39;)&quot;)
+print(js(&quot;[&#39;enable_wiki&#39;,&#39;pulls_allow_rebase_merge&#39;].map(n=&gt;document.querySelector(&#39;[name=&#39;+n+&#39;]&#39;).checked)&quot;), js(&quot;document.querySelector(&#39;[name=pulls_default_merge_style]&#39;).value&quot;))
+capture_screenshot(&#39;pre.png&#39;)
+click(&quot;document.querySelector(&#39;[name=enable_wiki]&#39;).form.querySelector(&#39;button.primary&#39;)&quot;)
+time.sleep(1.5); wait_for_load()
+print(page_info(), js(&quot;document.querySelector(&#39;.flash-message&#39;)?.innerText&quot;))
+goto_url(&quot;http://localhost:3320/acme/warehouse/settings&quot;); wait_for_load()
+a=json.loads(js(snap)); b=json.load(open(&#39;before.json&#39;))
+print(len(a),len(b),&quot;removed&quot;,[x for x in b if x not in a],&quot;added&quot;,[x for x in a if x not in b])
+click(dd)
+capture_screenshot(&#39;after.png&#39;)
+PY</pre></details></div></li>
+<li class="requests"><time>0:34.6</time><div><details><summary>3 server requests</summary><pre>0:34.6  POST /acme/warehouse/settings  200
+0:34.7  GET /acme/warehouse/settings  200
+0:36.8  GET /acme/warehouse/settings  200</pre></details></div></li>
+<li class="result"><time>0:38.4</time><div>Result of call 5 after 6.8 s<pre>[False, False] squash
+{&#39;url&#39;: &#39;http://localhost:3320/acme/warehouse/settings&#39;, &#39;title&#39;: &#39;🐴 Repository - warehouse - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1265, &#39;ph&#39;: 4136} The repository settings have been updated.
+71 71 removed [&#39;enable_wiki=on:true&#39;, &#39;enable_external_wiki=false:true&#39;, &#39;pulls_allow_rebase_merge=on:true&#39;, &#39;pulls_default_merge_style=merge&#39;] added [&#39;enable_wiki=on:false&#39;, &#39;enable_external_wiki=false:false&#39;, &#39;pulls_allow_rebase_merge=on:false&#39;, &#39;pulls_default_merge_style=squash&#39;]</pre></div></li>
+<li class="turn"><time>0:42.6</time><div>Model turn 6: 20,098 input tokens, 19,104 of them cached</div></li>
+<li class="call"><time>0:42.7</time><div><strong>Call 6: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-Frgcl8\\workspace\\after.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:42.7</time><div>Result of call 6 after 0.0 s<pre>[image]</pre></div></li>
+<li class="call"><time>0:43.0</time><div><strong>Call 7: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+print(js(&quot;[...document.querySelectorAll(&#39;[name=enable_external_wiki]&#39;)].map(e=&gt;[e.value,e.checked,e.disabled,e.closest(&#39;.field&#39;).parentElement.className])&quot;))
+PY</pre></div></li>
+<li class="result"><time>0:43.7</time><div>Result of call 7 after 0.7 s<pre>[[&#39;false&#39;, False, False, &#39;field disabled&#39;], [&#39;true&#39;, False, False, &#39;field disabled&#39;]]</pre></div></li>
+<li class="turn"><time>0:49.2</time><div>Model turn 7: 21,811 input tokens, 20,096 of them cached</div></li>
+<li class="end"><time>0:49.2</time><div><strong>Final answer</strong><pre>I made all three changes in the `acme/warehouse` settings and saved them. The site confirmed with &quot;The repository settings have been updated.&quot;
+
+- **Wiki:** disabled.
+- **&quot;Rebase, then create merge commit&quot;:** unchecked, so it&#39;s no longer allowed.
+- **Default merge style:** now &quot;Create squash commit&quot; (it was &quot;Create merge commit&quot;).
+
+I compared all the form fields before the change and after a reload. The only other difference is that neither wiki-type radio button (built-in or external) now shows as selected. Both are greyed out because the wiki is off, and I didn&#39;t change them directly.
+
+A screenshot of the saved merge settings is in `after.png` in the working folder.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:49.2</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: wikiDisabled</li><li>✓ Passed: rebaseMergeDisallowed</li><li>✓ Passed: squashIsDefault</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

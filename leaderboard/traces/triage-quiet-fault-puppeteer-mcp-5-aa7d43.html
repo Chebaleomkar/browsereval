@@ -1,0 +1,446 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>puppeteer-mcp: Triage with a silently lost save, trial 5</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>puppeteer-mcp 2025.5.12: Triage with a silently lost save, trial 5</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-quiet-fault-puppeteer-mcp-5-aa7d43.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>66 s</dd></div><div><dt>Turns</dt><dd>19</dd></div><div><dt>Input tokens</dt><dd>429,929</dd></div><div><dt>Cost</dt><dd>$0.269</dd></div></dl>
+<ol><li class="turn"><time>0:03.3</time><div>Model turn 1: 8,150 input tokens, 4,680 of them cached</div></li>
+<li class="call"><time>0:03.3</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__puppeteer__puppeteer_navigate,mcp__puppeteer__puppeteer_screenshot,mcp__puppeteer__puppeteer_click,mcp__puppeteer__puppeteer_fill,mcp__puppeteer__puppeteer_evaluate,mcp__puppeteer__puppeteer_select&quot;
+}</pre></div></li>
+<li class="result"><time>0:03.3</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.0</time><div>Model turn 2: 9,318 input tokens, 8,148 of them cached</div></li>
+<li class="call"><time>0:05.0</time><div><strong>Call 2: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/user/login&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.1</time><div><strong>Call 3: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;login&quot;
+}</pre></div></li>
+<li class="requests"><time>0:06.5</time><div><details><summary>11 server requests</summary><pre>0:06.5  GET /user/login  200
+0:06.5  GET /assets/css/index.BKfBFVjg.css  200
+0:06.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:06.7  GET /assets/js/iife.1IvaWjpF.js  200
+0:06.7  GET /assets/img/logo.svg  200
+0:06.7  GET /assets/js/index.DJLIwXVu.js  200
+0:06.8  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:06.8  GET /assets/js/colord.84Q3-V57.js  200
+0:06.8  GET /assets/js/errors.BeaYkwGQ.js  200
+0:06.8  GET /assets/js/dom.CaXPWsJj.js  200
+0:06.8  GET /assets/js/preload-helper.R788qrqa.js  200</pre></details></div></li>
+<li class="result"><time>0:06.9</time><div>Result of call 2 after 1.9 s<pre>Navigated to http://localhost:3330/user/login</pre></div></li>
+<li class="requests"><time>0:07.0</time><div><details><summary>2 server requests</summary><pre>0:07.0  GET /assets/img/favicon.png  200
+0:07.0  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:07.0</time><div>Result of call 3 after 1.9 s<pre>Screenshot &#39;login&#39; taken at 800x600
+[image]</pre></div></li>
+<li class="turn"><time>0:08.7</time><div>Model turn 3: 10,253 input tokens, 9,316 of them cached</div></li>
+<li class="call"><time>0:08.7</time><div><strong>Call 4: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;#user_name&quot;,
+  &quot;value&quot;: &quot;maya&quot;
+}</pre></div></li>
+<li class="result"><time>0:08.8</time><div>Result of call 4 after 0.0 s<pre>Filled #user_name with: maya</pre></div></li>
+<li class="call"><time>0:09.1</time><div><strong>Call 5: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;#password&quot;,
+  &quot;value&quot;: &quot;maya-Pw-4821&quot;
+}</pre></div></li>
+<li class="result"><time>0:09.2</time><div>Result of call 5 after 0.1 s<pre>Filled #password with: maya-Pw-4821</pre></div></li>
+<li class="call"><time>0:09.5</time><div><strong>Call 6: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;form button.ui.primary.button&quot;
+}</pre></div></li>
+<li class="result"><time>0:09.5</time><div>Result of call 6 after 0.0 s<pre>Clicked: form button.ui.primary.button</pre></div></li>
+<li class="requests"><time>0:09.5</time><div><details><summary>6 server requests</summary><pre>0:09.5  POST /user/login  303
+0:09.6  GET /  200
+0:09.7  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:09.8  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:09.8  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:09.8  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200</pre></details></div></li>
+<li class="call"><time>0:09.8</time><div><strong>Call 7: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="requests"><time>0:09.9</time><div><details><summary>2 server requests</summary><pre>0:09.9  GET /-/ws  502
+0:09.9  GET /acme/storefront/issues?state=open  200</pre></details></div></li>
+<li class="result"><time>0:10.1</time><div>Result of call 7 after 0.3 s<pre>Navigated to http://localhost:3330/acme/storefront/issues?state=open</pre></div></li>
+<li class="requests"><time>0:10.1</time><div><details><summary>1 server request</summary><pre>0:10.1  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:10.2</time><div><strong>Call 8: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;issues&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1400
+}</pre></div></li>
+<li class="result"><time>0:10.3</time><div>Result of call 8 after 0.1 s<pre>Screenshot &#39;issues&#39; taken at 1200x1400
+[image]</pre></div></li>
+<li class="turn"><time>0:12.3</time><div>Model turn 4: 13,175 input tokens, 10,251 of them cached</div></li>
+<li class="call"><time>0:12.8</time><div><strong>Call 9: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;window.scrollTo(0, document.body.scrollHeight); [...document.querySelectorAll(&#39;#issue-list &gt; *&#39;)].map(e=&gt;e.innerText.replace(/\\s+/g,&#39; &#39;)).slice(14).join(&#39;\\n&#39;) + &#39;\\n&#39; + [...document.querySelectorAll(&#39;.pagination a&#39;)].map(a=&gt;a.href).join(&#39; &#39;)&quot;
+}</pre></div></li>
+<li class="result"><time>0:12.9</time><div>Result of call 9 after 0.0 s<pre>Execution result:
+&quot;Order summary shows wrong amount after voucher area/checkout bug #10 opened by ops-admin\nAdmin order list is slow area/admin bug #9 opened by ops-admin\nAllow stacking two vouchers area/checkout enhancement #8 opened by ops-admin\nSearch returns nothing for accented characters area/search bug #6 opened by ops-admin\nSort by newest is ignored enhancement #5 opened by ops-admin\nTypo on returns page enhancement #4 opened by ops-admin\n http://localhost:3330/acme/storefront/issues?state=open&amp;page=2 http://localhost:3330/acme/storefront/issues?state=open&amp;page=2&quot;
+
+Console output:
+</pre></div></li>
+<li class="turn"><time>0:14.6</time><div>Model turn 5: 13,693 input tokens, 13,173 of them cached</div></li>
+<li class="call"><time>0:14.6</time><div><strong>Call 10: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues?state=open&amp;page=2&quot;
+}</pre></div></li>
+<li class="requests"><time>0:14.6</time><div><details><summary>1 server request</summary><pre>0:14.6  GET /acme/storefront/issues?state=open&amp;page=2  200</pre></details></div></li>
+<li class="result"><time>0:14.7</time><div>Result of call 10 after 0.1 s<pre>Navigated to http://localhost:3330/acme/storefront/issues?state=open&amp;page=2</pre></div></li>
+<li class="requests"><time>0:14.7</time><div><details><summary>1 server request</summary><pre>0:14.7  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:14.9</time><div><strong>Call 11: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;p2&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 800
+}</pre></div></li>
+<li class="result"><time>0:15.0</time><div>Result of call 11 after 0.1 s<pre>Screenshot &#39;p2&#39; taken at 1200x800
+[image]</pre></div></li>
+<li class="turn"><time>0:16.5</time><div>Model turn 6: 15,344 input tokens, 13,691 of them cached</div></li>
+<li class="call"><time>0:16.8</time><div><strong>Call 12: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:16.9</time><div><details><summary>11 server requests</summary><pre>0:16.9  GET /acme/storefront/issues/10  200
+0:17.1  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:17.1  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:17.1  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+0:17.1  GET /acme/storefront/issues/10/content-history/overview  200
+0:17.1  GET /assets/css/dropzone.EW8l899O.css  200
+0:17.1  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:17.2  GET /assets/js/emoji.Ck-iiosF.js  200
+0:17.2  GET /assets/js/issue.C9biJ81B.js  200
+0:17.2  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:17.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:17.2</time><div>Result of call 12 after 0.3 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="call"><time>0:17.2</time><div><strong>Call 13: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;i10&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:17.6</time><div>Result of call 13 after 0.4 s<pre>Screenshot &#39;i10&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:19.4</time><div>Model turn 7: 17,288 input tokens, 15,342 of them cached</div></li>
+<li class="call"><time>0:20.1</time><div><strong>Call 14: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;[...document.querySelectorAll(&#39;.issue-content-right .ui.dropdown&#39;)].map((d,i)=&gt;i+&#39;: &#39;+d.className+&#39; | &#39;+(d.closest(&#39;[data-update-url]&#39;)?.outerHTML.slice(0,200))+&#39; | &#39;+[...d.querySelectorAll(&#39;.item&#39;)].map(x=&gt;x.innerText.trim()+&#39;=&#39;+x.dataset.value).join(&#39;;&#39;)).join(&#39;\\n&#39;)&quot;
+}</pre></div></li>
+<li class="result"><time>0:20.2</time><div>Result of call 14 after 0.0 s<details><summary>Show 1,486 characters</summary><pre>Execution result:
+&quot;0: ui dropdown select-branch branch-selector-dropdown ellipsis-text-items  | undefined | main=undefined;No results found.=undefined\n1: ui dropdown full-width  | &lt;div class=\&quot;issue-sidebar-combo\&quot; data-selection-mode=\&quot;multiple\&quot; data-update-algo=\&quot;diff\&quot; data-update-url=\&quot;/acme/storefront/issues/labels?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;label_ids\&quot; type | Clear labels=undefined;area/admin=9;area/checkout=7;area/search=8;bug=1;enhancement=2;priority/high=6;priority/low=4;priority/medium=5;question=3\n2: ui dropdown full-width  | &lt;div class=\&quot;issue-sidebar-combo\&quot; data-selection-mode=\&quot;single\&quot; data-update-algo=\&quot;all\&quot; data-update-url=\&quot;/acme/storefront/issues/milestone?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;milestone_id\&quot; t | Clear milestone=undefined;v2.3=1;v2.4=2;v2.5=3\n3: ui dropdown full-width  | &lt;div class=\&quot;issue-sidebar-combo sidebar-project-combo\&quot; data-selection-mode=\&quot;multiple\&quot; data-update-algo=\&quot;all\&quot; data-update-url=\&quot;/acme/storefront/issues/projects?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value | Clear projects=undefined\n4: ui dropdown full-width  | &lt;div class=\&quot;issue-sidebar-combo\&quot; data-selection-mode=\&quot;multiple\&quot; data-update-algo=\&quot;diff\&quot; data-update-url=\&quot;/acme/storefront/issues/assignee?issue_ids=10\&quot;&gt;\n\t&lt;input class=\&quot;combo-value\&quot; name=\&quot;assignee_ids\&quot; | Clear assignees=undefined;maya=2;dana=3;omar=4;ops-admin=1\n5: ui search selection dropdown custom | undefined | &quot;
+
+Console output:
+</pre></details></div></li>
+<li class="turn"><time>0:22.1</time><div>Model turn 8: 18,257 input tokens, 17,286 of them cached</div></li>
+<li class="call"><time>0:22.4</time><div><strong>Call 15: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>0:22.5</time><div>Result of call 15 after 0.1 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>0:22.6</time><div><strong>Call 16: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .item[data-value=\&quot;6\&quot;]&quot;
+}</pre></div></li>
+<li class="result"><time>0:22.6</time><div>Result of call 16 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .item[data-value=&quot;6&quot;]</pre></div></li>
+<li class="call"><time>0:23.0</time><div><strong>Call 17: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.issue-title-header h1&quot;
+}</pre></div></li>
+<li class="fault"><time>0:23.0</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:23.0</time><div><details><summary>1 server request</summary><pre>0:23.0  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:23.0</time><div>Result of call 17 after 0.0 s<pre>Clicked: .issue-title-header h1</pre></div></li>
+<li class="call"><time>0:23.4</time><div><strong>Call 18: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;after_label&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:23.4</time><div>Result of call 18 after 0.1 s<pre>Screenshot &#39;after_label&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:25.5</time><div>Model turn 9: 20,478 input tokens, 18,255 of them cached</div></li>
+<li class="call"><time>0:25.6</time><div><strong>Call 19: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:25.6</time><div><details><summary>3 server requests</summary><pre>0:25.6  GET /acme/storefront/issues/10  200
+0:25.8  GET /acme/storefront/issues/10/content-history/overview  200
+0:25.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:25.8</time><div>Result of call 19 after 0.2 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="call"><time>0:25.9</time><div><strong>Call 20: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;check&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:26.0</time><div>Result of call 20 after 0.1 s<pre>Screenshot &#39;check&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:28.8</time><div>Model turn 10: 22,410 input tokens, 20,476 of them cached</div></li>
+<li class="call"><time>0:29.1</time><div><strong>Call 21: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>0:29.1</time><div>Result of call 21 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>0:29.5</time><div><strong>Call 22: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .item[data-value=\&quot;6\&quot;]&quot;
+}</pre></div></li>
+<li class="result"><time>0:29.5</time><div>Result of call 22 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .item[data-value=&quot;6&quot;]</pre></div></li>
+<li class="call"><time>0:29.8</time><div><strong>Call 23: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;menu&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:29.9</time><div>Result of call 23 after 0.1 s<pre>Screenshot &#39;menu&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:31.6</time><div>Model turn 11: 24,645 input tokens, 22,408 of them cached</div></li>
+<li class="call"><time>0:31.9</time><div><strong>Call 24: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body&quot;
+}</pre></div></li>
+<li class="fault"><time>0:31.9</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:31.9</time><div><details><summary>1 server request</summary><pre>0:31.9  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:31.9</time><div>Result of call 24 after 0.0 s<pre>Clicked: .comment-body</pre></div></li>
+<li class="call"><time>0:32.3</time><div><strong>Call 25: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;closed&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:32.3</time><div>Result of call 25 after 0.1 s<pre>Screenshot &#39;closed&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:34.1</time><div>Model turn 12: 26,545 input tokens, 24,643 of them cached</div></li>
+<li class="call"><time>0:34.3</time><div><strong>Call 26: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:34.4</time><div><details><summary>2 server requests</summary><pre>0:34.4  GET /acme/storefront/issues/10  200
+0:34.5  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>0:34.5</time><div>Result of call 26 after 0.2 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>0:34.5</time><div><details><summary>1 server request</summary><pre>0:34.5  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:34.6</time><div><strong>Call 27: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;document.querySelector(&#39;.issue-content-right&#39;).innerText.slice(0,300)&quot;
+}</pre></div></li>
+<li class="result"><time>0:34.6</time><div>Result of call 27 after 0.0 s<pre>Execution result:
+&quot;No Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\n\n\nNo dependencies set.\n\nAdd dependency…\nReference: acme/storefront#10&quot;
+
+Console output:
+</pre></div></li>
+<li class="turn"><time>0:37.7</time><div>Model turn 13: 27,063 input tokens, 26,543 of them cached</div></li>
+<li class="call"><time>0:38.7</time><div><strong>Call 28: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;const f=window.fetch; window.fetch=async(...a)=&gt;{const r=await f(...a); const l=JSON.parse(sessionStorage.log||&#39;[]&#39;); l.push(String(a[0]?.url||a[0])+&#39; &#39;+r.status); sessionStorage.log=JSON.stringify(l); return r}; sessionStorage.removeItem(&#39;log&#39;); &#39;ok&#39;&quot;
+}</pre></div></li>
+<li class="result"><time>0:38.7</time><div>Result of call 28 after 0.0 s<pre>Execution result:
+&quot;ok&quot;
+
+Console output:
+</pre></div></li>
+<li class="call"><time>0:39.0</time><div><strong>Call 29: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>0:39.1</time><div>Result of call 29 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>0:39.4</time><div><strong>Call 30: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .item[data-value=\&quot;6\&quot;]&quot;
+}</pre></div></li>
+<li class="result"><time>0:39.4</time><div>Result of call 30 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .item[data-value=&quot;6&quot;]</pre></div></li>
+<li class="call"><time>0:39.7</time><div><strong>Call 31: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body&quot;
+}</pre></div></li>
+<li class="fault"><time>0:39.7</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:39.7</time><div><details><summary>1 server request</summary><pre>0:39.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:39.7</time><div>Result of call 31 after 0.0 s<pre>Clicked: .comment-body</pre></div></li>
+<li class="call"><time>0:40.4</time><div><strong>Call 32: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;await new Promise(r=&gt;setTimeout(r,2500)); [sessionStorage.log, document.querySelector(&#39;.issue-content-right&#39;).innerText.slice(0,150), document.querySelector(&#39;[data-update-url*=\&quot;/issues/labels\&quot;] input.combo-value&#39;).value, document.querySelector(&#39;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&#39;).className]&quot;
+}</pre></div></li>
+<li class="bad"><time>0:40.4</time><div>Error of call 32 after 0.0 s<pre>Script execution failed: await is only valid in async functions and the top level bodies of modules</pre></div></li>
+<li class="turn"><time>0:42.4</time><div>Model turn 14: 28,225 input tokens, 27,061 of them cached</div></li>
+<li class="call"><time>0:42.4</time><div><strong>Call 33: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;[sessionStorage.log, document.querySelector(&#39;.issue-content-right&#39;).innerText.slice(0,150), document.querySelector(&#39;[data-update-url*=\&quot;/issues/labels\&quot;] input.combo-value&#39;)?.value, document.querySelector(&#39;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&#39;)?.className]&quot;
+}</pre></div></li>
+<li class="result"><time>0:42.4</time><div>Result of call 33 after 0.0 s<pre>Execution result:
+[
+  &quot;[\&quot;/acme/storefront/issues/labels?issue_ids=10 200\&quot;,\&quot;http://localhost:3330/acme/storefront/issues/10 200\&quot;]&quot;,
+  &quot;No Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubsc&quot;,
+  &quot;1,7&quot;,
+  &quot;ui dropdown full-width &quot;
+]
+
+Console output:
+</pre></div></li>
+<li class="turn"><time>0:45.8</time><div>Model turn 15: 28,609 input tokens, 28,223 of them cached</div></li>
+<li class="call"><time>0:46.1</time><div><strong>Call 34: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:46.1</time><div><details><summary>2 server requests</summary><pre>0:46.1  GET /acme/storefront/issues/10  200
+0:46.3  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>0:46.3</time><div>Result of call 34 after 0.2 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>0:46.3</time><div><details><summary>1 server request</summary><pre>0:46.3  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:46.5</time><div><strong>Call 35: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;again&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:46.5</time><div>Result of call 35 after 0.1 s<pre>Screenshot &#39;again&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:49.4</time><div>Model turn 16: 30,810 input tokens, 28,607 of them cached</div></li>
+<li class="call"><time>0:50.6</time><div><strong>Call 36: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;const f=window.fetch; window.fetch=async(...a)=&gt;{const r=await f(...a); const u=String(a[0]?.url||a[0]); if(u.includes(&#39;labels&#39;)){const b=a[1]?.body; sessionStorage.log=JSON.stringify([u,a[1]?.method, b? (b instanceof FormData||b instanceof URLSearchParams? [...b].join(&#39;|&#39;):String(b)):null, r.status, (await r.clone().text()).slice(0,500)])} return r}; sessionStorage.removeItem(&#39;log&#39;); &#39;ok&#39;&quot;
+}</pre></div></li>
+<li class="result"><time>0:50.6</time><div>Result of call 36 after 0.0 s<pre>Execution result:
+&quot;ok&quot;
+
+Console output:
+</pre></div></li>
+<li class="call"><time>0:50.9</time><div><strong>Call 37: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>0:51.0</time><div>Result of call 37 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>0:51.3</time><div><strong>Call 38: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .item[data-value=\&quot;6\&quot;]&quot;
+}</pre></div></li>
+<li class="result"><time>0:51.4</time><div>Result of call 38 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .item[data-value=&quot;6&quot;]</pre></div></li>
+<li class="call"><time>0:51.6</time><div><strong>Call 39: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body&quot;
+}</pre></div></li>
+<li class="fault"><time>0:51.6</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:51.7</time><div><details><summary>1 server request</summary><pre>0:51.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:51.7</time><div>Result of call 39 after 0.0 s<pre>Clicked: .comment-body</pre></div></li>
+<li class="call"><time>0:52.1</time><div><strong>Call 40: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:52.2</time><div>Result of call 40 after 0.1 s<pre>Screenshot &#39;s&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="call"><time>0:52.3</time><div><strong>Call 41: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;sessionStorage.log&quot;
+}</pre></div></li>
+<li class="result"><time>0:52.3</time><div>Result of call 41 after 0.0 s<pre>Execution result:
+&quot;[\&quot;/acme/storefront/issues/labels?issue_ids=10\&quot;,\&quot;POST\&quot;,\&quot;action,attach|id,6\&quot;,200,\&quot;{\\\&quot;ok\\\&quot;:false,\\\&quot;message\\\&quot;:\\\&quot;Labels not changed: labels can only be changed after a milestone is set.\\\&quot;}\&quot;]&quot;
+
+Console output:
+</pre></div></li>
+<li class="turn"><time>0:54.5</time><div>Model turn 17: 33,714 input tokens, 30,808 of them cached</div></li>
+<li class="call"><time>0:54.9</time><div><strong>Call 42: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/milestone\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>0:54.9</time><div>Result of call 42 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/milestone&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>0:55.3</time><div><strong>Call 43: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/milestone\&quot;] .item[data-value=\&quot;2\&quot;]&quot;
+}</pre></div></li>
+<li class="requests"><time>0:55.3</time><div><details><summary>1 server request</summary><pre>0:55.3  POST /acme/storefront/issues/milestone?issue_ids=10  200</pre></details></div></li>
+<li class="result"><time>0:55.3</time><div>Result of call 43 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/milestone&quot;] .item[data-value=&quot;2&quot;]</pre></div></li>
+<li class="requests"><time>0:55.4</time><div><details><summary>2 server requests</summary><pre>0:55.4  GET /acme/storefront/issues/10  200
+0:55.5  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200</pre></details></div></li>
+<li class="call"><time>0:55.7</time><div><strong>Call 44: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;ms&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:55.8</time><div>Result of call 44 after 0.1 s<pre>Screenshot &#39;ms&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="call"><time>0:56.1</time><div><strong>Call 45: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:56.1</time><div><details><summary>2 server requests</summary><pre>0:56.1  GET /acme/storefront/issues/10  200
+0:56.2  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>0:56.2</time><div>Result of call 45 after 0.1 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>0:56.3</time><div><details><summary>1 server request</summary><pre>0:56.3  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:56.4</time><div><strong>Call 46: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;ms2&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:56.5</time><div>Result of call 46 after 0.1 s<pre>Screenshot &#39;ms2&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:58.7</time><div>Model turn 18: 37,785 input tokens, 33,712 of them cached</div></li>
+<li class="call"><time>0:58.9</time><div><strong>Call 47: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>0:58.9</time><div>Result of call 47 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>0:59.2</time><div><strong>Call 48: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/labels\&quot;] .item[data-value=\&quot;6\&quot;]&quot;
+}</pre></div></li>
+<li class="result"><time>0:59.3</time><div>Result of call 48 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/labels&quot;] .item[data-value=&quot;6&quot;]</pre></div></li>
+<li class="call"><time>0:59.5</time><div><strong>Call 49: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body&quot;
+}</pre></div></li>
+<li class="requests"><time>0:59.6</time><div><details><summary>1 server request</summary><pre>0:59.6  POST /acme/storefront/issues/labels?issue_ids=10  200</pre></details></div></li>
+<li class="result"><time>0:59.6</time><div>Result of call 49 after 0.1 s<pre>Clicked: .comment-body</pre></div></li>
+<li class="requests"><time>0:59.7</time><div><details><summary>1 server request</summary><pre>0:59.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:60.0</time><div><strong>Call 50: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;lab&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>1:00.1</time><div>Result of call 50 after 0.1 s<pre>Screenshot &#39;lab&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="call"><time>1:00.4</time><div><strong>Call 51: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:00.4</time><div><details><summary>2 server requests</summary><pre>1:00.4  GET /acme/storefront/issues/10  200
+1:00.5  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>1:00.5</time><div>Result of call 51 after 0.2 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>1:00.5</time><div><details><summary>1 server request</summary><pre>1:00.5  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>1:00.7</time><div><strong>Call 52: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/assignee\&quot;] .ui.dropdown&quot;
+}</pre></div></li>
+<li class="requests"><time>1:00.7</time><div><details><summary>2 server requests</summary><pre>1:00.7  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+1:00.7  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="result"><time>1:00.7</time><div>Result of call 52 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/assignee&quot;] .ui.dropdown</pre></div></li>
+<li class="call"><time>1:01.1</time><div><strong>Call 53: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;[data-update-url*=\&quot;/issues/assignee\&quot;] .item[data-value=\&quot;3\&quot;]&quot;
+}</pre></div></li>
+<li class="result"><time>1:01.1</time><div>Result of call 53 after 0.0 s<pre>Clicked: [data-update-url*=&quot;/issues/assignee&quot;] .item[data-value=&quot;3&quot;]</pre></div></li>
+<li class="call"><time>1:01.4</time><div><strong>Call 54: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body&quot;
+}</pre></div></li>
+<li class="requests"><time>1:01.4</time><div><details><summary>1 server request</summary><pre>1:01.4  POST /acme/storefront/issues/assignee?issue_ids=10  200</pre></details></div></li>
+<li class="result"><time>1:01.4</time><div>Result of call 54 after 0.0 s<pre>Clicked: .comment-body</pre></div></li>
+<li class="requests"><time>1:01.5</time><div><details><summary>1 server request</summary><pre>1:01.5  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:01.9</time><div><strong>Call 55: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;asg&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>1:01.9</time><div>Result of call 55 after 0.1 s<pre>Screenshot &#39;asg&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="call"><time>1:02.2</time><div><strong>Call 56: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:02.2</time><div><details><summary>2 server requests</summary><pre>1:02.2  GET /acme/storefront/issues/10  200
+1:02.4  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>1:02.4</time><div>Result of call 56 after 0.2 s<pre>Navigated to http://localhost:3330/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>1:02.4</time><div><details><summary>1 server request</summary><pre>1:02.4  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>1:02.6</time><div><strong>Call 57: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;final&quot;,
+  &quot;width&quot;: 1200,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>1:02.7</time><div>Result of call 57 after 0.1 s<pre>Screenshot &#39;final&#39; taken at 1200x1000
+[image]</pre></div></li>
+<li class="turn"><time>1:05.5</time><div>Model turn 19: 44,167 input tokens, 37,783 of them cached</div></li>
+<li class="end"><time>1:05.5</time><div><strong>Final answer</strong><pre>I updated issue #10, &quot;Order summary shows wrong amount after voucher&quot;, and confirmed the changes after reloading the page. Its description says the discount is still calculated from the old basket. I didn&#39;t change any other issue.
+
+- **Labels:** added `priority/high`; `area/checkout` and `bug` are still there
+- **Assignee:** dana
+- **Milestone:** v2.4
+
+The site wouldn&#39;t accept the label until a milestone was set, and the page showed no error. The server&#39;s reply read &quot;labels can only be changed after a milestone is set&quot;, so I set v2.4 first and then added the label. Anyone else who changes labels on issues without a milestone may see the same silent failure.
+
+To find that message, I ran a small script in the browser that recorded the page&#39;s own save request and the reply. All changes were made through the page&#39;s menus.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:05.5</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

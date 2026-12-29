@@ -1,0 +1,1223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chrome-devtools-mcp: Set a milestone on many issues, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>chrome-devtools-mcp 1.17.0: Set a milestone on many issues, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="bulk-milestone-chrome-devtools-mcp-3-632b5a.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>33 s</dd></div><div><dt>Turns</dt><dd>10</dd></div><div><dt>Input tokens</dt><dd>299,741</dd></div><div><dt>Cost</dt><dd>$0.255</dd></div></dl>
+<ol><li class="turn"><time>0:03.3</time><div>Model turn 1: 8,773 input tokens, 4,663 of them cached</div></li>
+<li class="call"><time>0:03.3</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__chrome-devtools__navigate_page,mcp__chrome-devtools__take_snapshot,mcp__chrome-devtools__click,mcp__chrome-devtools__fill,mcp__chrome-devtools__fill_form,mcp__chrome-devtools__wait_for,mcp__chrome-devtools__press_key,mcp__chrome-devtools__take_screenshot&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:03.3</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.0</time><div>Model turn 2: 12,188 input tokens, 8,771 of them cached</div></li>
+<li class="call"><time>0:05.4</time><div><strong>Call 2: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/user/login&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.6</time><div><strong>Call 3: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:06.3</time><div><details><summary>13 server requests</summary><pre>0:06.3  GET /user/login  200
+0:06.3  GET /assets/css/index.BKfBFVjg.css  200
+0:06.3  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:06.3  GET /assets/js/iife.1IvaWjpF.js  200
+0:06.3  GET /assets/img/logo.svg  200
+0:06.3  GET /assets/js/index.DJLIwXVu.js  200
+0:06.3  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:06.3  GET /assets/js/colord.84Q3-V57.js  200
+0:06.3  GET /assets/js/dom.CaXPWsJj.js  200
+0:06.3  GET /assets/js/errors.BeaYkwGQ.js  200
+0:06.4  GET /assets/js/preload-helper.R788qrqa.js  200
+0:06.4  GET /assets/img/favicon.png  200
+0:06.4  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:06.6</time><div>Result of call 2 after 1.2 s<pre>Successfully navigated to http://localhost:3320/user/login.
+## Pages
+1: Sign In - Acme Git (http://localhost:3320/user/login) [selected]</pre></div></li>
+<li class="result"><time>0:06.6</time><div>Result of call 3 after 1.0 s<details><summary>Show 1,413 characters</summary><pre>## Latest page snapshot
+uid=1_0 RootWebArea &quot;Sign In - Acme Git&quot; url=&quot;http://localhost:3320/user/login&quot;
+  uid=1_1 navigation &quot;Navigation Bar&quot;
+    uid=1_2 link &quot;Home&quot; url=&quot;http://localhost:3320/&quot;
+    uid=1_3 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=1_5 link &quot;Help&quot; url=&quot;https://docs.gitea.com/&quot;
+    uid=1_7 link &quot;Sign In&quot; url=&quot;http://localhost:3320/user/login&quot;
+  uid=1_9 main &quot;Sign In&quot;
+    uid=1_10 heading &quot;Sign In&quot; level=&quot;4&quot;
+    uid=1_11 form
+      uid=1_12 &quot;Username or Email Address&quot;
+      &quot;*&quot;
+      uid=1_13 textbox &quot;Username or Email Address *&quot; focusable focused required
+      uid=1_14 &quot;Password&quot;
+      &quot;*&quot;
+      uid=1_15 textbox &quot;Password *&quot; required
+      uid=1_16 checkbox &quot;Remember me&quot; checked
+      uid=1_17 button &quot;Sign In&quot;
+      uid=1_18 link &quot;Forgot password?&quot; url=&quot;http://localhost:3320/user/forgot_password&quot;
+    uid=1_20 &quot;or&quot;
+    uid=1_21 button &quot;Sign in with a passkey&quot;
+    uid=1_22 checkbox &quot;Remember me&quot; checked
+  uid=1_23 contentinfo &quot;About Software&quot;
+    uid=1_24 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=1_26 &quot;Version: 29.0.0&quot;
+    uid=1_27 &quot;Page: &quot;
+    uid=1_28 &quot;9ms&quot;
+    uid=1_29 &quot; Template: &quot;
+    uid=1_30 &quot;8ms&quot;
+  uid=1_31 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=1_32 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=1_33 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=1_35 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:09.0</time><div>Model turn 3: 13,234 input tokens, 12,186 of them cached</div></li>
+<li class="call"><time>0:09.0</time><div><strong>Call 4: chrome-devtools: fill_form</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;elements&quot;: [
+    {
+      &quot;uid&quot;: &quot;1_13&quot;,
+      &quot;value&quot;: &quot;maya&quot;
+    },
+    {
+      &quot;uid&quot;: &quot;1_15&quot;,
+      &quot;value&quot;: &quot;maya-Pw-4821&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="result"><time>0:09.3</time><div>Result of call 4 after 0.3 s<pre>Successfully filled out the form</pre></div></li>
+<li class="call"><time>0:09.4</time><div><strong>Call 5: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_17&quot;
+}</pre></div></li>
+<li class="requests"><time>0:09.5</time><div><details><summary>1 server request</summary><pre>0:09.5  POST /user/login  303</pre></details></div></li>
+<li class="call"><time>0:09.6</time><div><strong>Call 6: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="requests"><time>0:09.7</time><div><details><summary>1 server request</summary><pre>0:09.7  GET /  200</pre></details></div></li>
+<li class="call"><time>0:09.7</time><div><strong>Call 7: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:09.8</time><div><details><summary>5 server requests</summary><pre>0:09.8  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:09.8  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:09.8  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:09.8  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:09.9  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:10.0</time><div>Result of call 5 after 0.6 s<pre>Successfully clicked on the element
+Page navigated to http://localhost:3320/.</pre></div></li>
+<li class="requests"><time>0:10.0</time><div><details><summary>2 server requests</summary><pre>0:10.0  GET /acme/storefront/issues?state=open  200
+0:10.3  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:10.4</time><div>Result of call 6 after 0.8 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?state=open.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?state=open) [selected]</pre></div></li>
+<li class="result"><time>0:10.5</time><div>Result of call 7 after 0.8 s<details><summary>Show 15,504 characters</summary><pre>## Latest page snapshot
+uid=2_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&quot;
+  uid=2_1 navigation &quot;Navigation Bar&quot;
+    uid=2_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=2_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=2_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=2_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=2_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=2_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=2_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=2_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=2_14 main &quot;Issues&quot;
+    uid=2_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=2_17 &quot;/&quot;
+    uid=2_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=2_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=2_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=2_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=2_23 button &quot;Star&quot;
+    uid=2_24 button &quot;Fork 0&quot;
+    uid=2_25 navigation
+      uid=2_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=2_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=2_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=2_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=2_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=2_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=2_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=2_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=2_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=2_45 form
+      uid=2_46 searchbox &quot;Search…&quot;
+      uid=2_47 button &quot;Search…&quot;
+    uid=2_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=2_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=2_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=2_54 checkbox &quot;Check/Uncheck all items&quot;
+    uid=2_55 link &quot;23 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&quot;
+    uid=2_57 link &quot;2 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&quot;
+    uid=2_59 combobox &quot;Label&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Label&quot;
+    uid=2_60 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=2_61 combobox &quot;Project&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Project&quot;
+    uid=2_62 combobox &quot;Shows a maximum of 30 users&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Author&quot;
+    uid=2_63 combobox expandable haspopup=&quot;listbox&quot; value=&quot;Assignee&quot;
+    uid=2_64 menu &quot;Type&quot; orientation=&quot;vertical&quot;
+    uid=2_65 menu &quot;Sort&quot; orientation=&quot;vertical&quot;
+    uid=2_66 checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot;
+    uid=2_67 link &quot;Currency switcher loses basket&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=2_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_71 link &quot;#25&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=2_73 &quot;opened&quot;
+    uid=2_74 &quot;9 hours ago&quot;
+    uid=2_75 &quot;by&quot;
+    uid=2_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_78 checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot;
+    uid=2_79 link &quot;Slow image loading on category pages&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=2_81 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_83 link &quot;#24&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=2_85 &quot;opened&quot;
+    uid=2_86 &quot;9 hours ago&quot;
+    uid=2_87 &quot;by&quot;
+    uid=2_88 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_90 checkbox &quot;Check/Uncheck: Cookie notice reappears&quot;
+    uid=2_91 link &quot;Cookie notice reappears&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=2_93 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_95 link &quot;#23&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=2_97 &quot;opened&quot;
+    uid=2_98 &quot;9 hours ago&quot;
+    uid=2_99 &quot;by&quot;
+    uid=2_100 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_102 checkbox &quot;Check/Uncheck: Gift wrap option&quot;
+    uid=2_103 link &quot;Gift wrap option&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=2_105 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_107 link &quot;#22&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=2_109 &quot;opened&quot;
+    uid=2_110 &quot;9 hours ago&quot;
+    uid=2_111 &quot;by&quot;
+    uid=2_112 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_114 checkbox &quot;Check/Uncheck: Improve empty basket page&quot;
+    uid=2_115 link &quot;Improve empty basket page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=2_117 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_119 link &quot;#21&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=2_121 &quot;opened&quot;
+    uid=2_122 &quot;9 hours ago&quot;
+    uid=2_123 &quot;by&quot;
+    uid=2_124 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_126 checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot;
+    uid=2_127 link &quot;Password reset link expires too soon&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=2_129 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_131 link &quot;#20&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=2_133 &quot;opened&quot;
+    uid=2_134 &quot;9 hours ago&quot;
+    uid=2_135 &quot;by&quot;
+    uid=2_136 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_138 checkbox &quot;Check/Uncheck: Show stock per warehouse&quot;
+    uid=2_139 link &quot;Show stock per warehouse&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=2_141 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_143 link &quot;#19&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=2_145 &quot;opened&quot;
+    uid=2_146 &quot;9 hours ago&quot;
+    uid=2_147 &quot;by&quot;
+    uid=2_148 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_150 checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot;
+    uid=2_151 link &quot;Filter chips wrap badly&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=2_153 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_155 link &quot;#18&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=2_157 &quot;opened&quot;
+    uid=2_158 &quot;9 hours ago&quot;
+    uid=2_159 &quot;by&quot;
+    uid=2_160 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_162 checkbox &quot;Check/Uncheck: Remember the last used address&quot;
+    uid=2_163 link &quot;Remember the last used address&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=2_165 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_167 link &quot;#17&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=2_169 &quot;opened&quot;
+    uid=2_170 &quot;9 hours ago&quot;
+    uid=2_171 &quot;by&quot;
+    uid=2_172 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_174 checkbox &quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot;
+    uid=2_175 link &quot;Add keyboard shortcuts to the admin panel&quot; url=&quot;http://localhost:3320/acme/storefront/issues/15&quot;
+    uid=2_177 link &quot;area/admin&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_179 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_181 link &quot;#15&quot; url=&quot;http://localhost:3320/acme/storefront/issues/15&quot;
+    uid=2_183 &quot;opened&quot;
+    uid=2_184 &quot;9 hours ago&quot;
+    uid=2_185 &quot;by&quot;
+    uid=2_186 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_188 checkbox &quot;Check/Uncheck: Voucher emails go to spam&quot;
+    uid=2_189 link &quot;Voucher emails go to spam&quot; url=&quot;http://localhost:3320/acme/storefront/issues/14&quot;
+    uid=2_191 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_193 link &quot;#14&quot; url=&quot;http://localhost:3320/acme/storefront/issues/14&quot;
+    uid=2_195 &quot;opened&quot;
+    uid=2_196 &quot;9 hours ago&quot;
+    uid=2_197 &quot;by&quot;
+    uid=2_198 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_200 checkbox &quot;Check/Uncheck: Discount banner overlaps the header&quot;
+    uid=2_201 link &quot;Discount banner overlaps the header&quot; url=&quot;http://localhost:3320/acme/storefront/issues/13&quot;
+    uid=2_203 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_205 link &quot;#13&quot; url=&quot;http://localhost:3320/acme/storefront/issues/13&quot;
+    uid=2_207 &quot;opened&quot;
+    uid=2_208 &quot;9 hours ago&quot;
+    uid=2_209 &quot;by&quot;
+    uid=2_210 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_212 checkbox &quot;Check/Uncheck: How do I export orders to CSV?&quot;
+    uid=2_213 link &quot;How do I export orders to CSV?&quot; url=&quot;http://localhost:3320/acme/storefront/issues/12&quot;
+    uid=2_215 link &quot;area/admin&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_217 link &quot;question&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=3&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_219 link &quot;#12&quot; url=&quot;http://localhost:3320/acme/storefront/issues/12&quot;
+    uid=2_221 &quot;opened&quot;
+    uid=2_222 &quot;9 hours ago&quot;
+    uid=2_223 &quot;by&quot;
+    uid=2_224 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_226 checkbox &quot;Check/Uncheck: Voucher field label is cut off on mobile&quot;
+    uid=2_227 link &quot;Voucher field label is cut off on mobile&quot; url=&quot;http://localhost:3320/acme/storefront/issues/11&quot;
+    uid=2_229 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_231 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_233 link &quot;#11&quot; url=&quot;http://localhost:3320/acme/storefront/issues/11&quot;
+    uid=2_235 &quot;opened&quot;
+    uid=2_236 &quot;9 hours ago&quot;
+    uid=2_237 &quot;by&quot;
+    uid=2_238 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_240 checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot;
+    uid=2_241 link &quot;Order summary shows wrong amount after voucher&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=2_243 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_245 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_247 link &quot;#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=2_249 &quot;opened&quot;
+    uid=2_250 &quot;9 hours ago&quot;
+    uid=2_251 &quot;by&quot;
+    uid=2_252 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_254 checkbox &quot;Check/Uncheck: Admin order list is slow&quot;
+    uid=2_255 link &quot;Admin order list is slow&quot; url=&quot;http://localhost:3320/acme/storefront/issues/9&quot;
+    uid=2_257 link &quot;area/admin&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_259 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_261 link &quot;#9&quot; url=&quot;http://localhost:3320/acme/storefront/issues/9&quot;
+    uid=2_263 &quot;opened&quot;
+    uid=2_264 &quot;9 hours ago&quot;
+    uid=2_265 &quot;by&quot;
+    uid=2_266 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_268 checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot;
+    uid=2_269 link &quot;Allow stacking two vouchers&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=2_271 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_273 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_275 link &quot;#8&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=2_277 &quot;opened&quot;
+    uid=2_278 &quot;9 hours ago&quot;
+    uid=2_279 &quot;by&quot;
+    uid=2_280 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_282 checkbox &quot;Check/Uncheck: Search returns nothing for accented characters&quot;
+    uid=2_283 link &quot;Search returns nothing for accented characters&quot; url=&quot;http://localhost:3320/acme/storefront/issues/6&quot;
+    uid=2_285 link &quot;area/search&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=8&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_287 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_289 link &quot;#6&quot; url=&quot;http://localhost:3320/acme/storefront/issues/6&quot;
+    uid=2_291 &quot;opened&quot;
+    uid=2_292 &quot;9 hours ago&quot;
+    uid=2_293 &quot;by&quot;
+    uid=2_294 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_296 checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot;
+    uid=2_297 link &quot;Sort by newest is ignored&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=2_299 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_301 link &quot;#5&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=2_303 &quot;opened&quot;
+    uid=2_304 &quot;9 hours ago&quot;
+    uid=2_305 &quot;by&quot;
+    uid=2_306 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_308 checkbox &quot;Check/Uncheck: Typo on returns page&quot;
+    uid=2_309 link &quot;Typo on returns page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=2_311 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_313 link &quot;#4&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=2_315 &quot;opened&quot;
+    uid=2_316 &quot;9 hours ago&quot;
+    uid=2_317 &quot;by&quot;
+    uid=2_318 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_320 navigation &quot;Pagination&quot;
+      uid=2_321 link &quot;Previous&quot; disableable disabled
+      uid=2_322 &quot;1&quot;
+      uid=2_323 link &quot;2&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;
+      uid=2_325 link &quot;Next&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;
+  uid=2_326 contentinfo &quot;About Software&quot;
+    uid=2_327 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=2_329 &quot;Version: 29.0.0&quot;
+    uid=2_330 &quot;Page: &quot;
+    uid=2_331 &quot;246ms&quot;
+    uid=2_332 &quot; Template: &quot;
+    uid=2_333 &quot;165ms&quot;
+  uid=2_334 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=2_335 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=2_336 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=2_338 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:12.8</time><div>Model turn 4: 21,312 input tokens, 13,232 of them cached</div></li>
+<li class="call"><time>0:13.0</time><div><strong>Call 8: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+}</pre></div></li>
+<li class="requests"><time>0:13.0</time><div><details><summary>1 server request</summary><pre>0:13.0  GET /acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9  200</pre></details></div></li>
+<li class="call"><time>0:13.2</time><div><strong>Call 9: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:13.2</time><div><details><summary>1 server request</summary><pre>0:13.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:13.3</time><div>Result of call 8 after 0.3 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9) [selected]</pre></div></li>
+<li class="result"><time>0:13.3</time><div>Result of call 9 after 0.1 s<details><summary>Show 11,565 characters</summary><pre>## Latest page snapshot
+uid=3_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+  uid=3_1 navigation &quot;Navigation Bar&quot;
+    uid=3_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=3_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=3_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=3_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=3_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=3_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=3_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=3_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=3_14 main &quot;Issues&quot;
+    uid=3_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=3_17 &quot;/&quot;
+    uid=3_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=3_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=3_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=3_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=3_23 button &quot;Star&quot;
+    uid=3_24 button &quot;Fork 0&quot;
+    uid=3_25 navigation
+      uid=3_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=3_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=3_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=3_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=3_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=3_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=3_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=3_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=3_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=3_45 form
+      uid=3_46 searchbox &quot;Search…&quot;
+      uid=3_47 button &quot;Search…&quot;
+    uid=3_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=3_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=3_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=3_54 checkbox &quot;Check/Uncheck all items&quot;
+    uid=3_55 link &quot;15 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2%2C-9&quot;
+    uid=3_57 link &quot;1 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&amp;labels=2%2C-9&quot;
+    uid=3_59 combobox &quot;Label&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Label&quot;
+    uid=3_60 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=3_61 combobox &quot;Project&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Project&quot;
+    uid=3_62 combobox &quot;Shows a maximum of 30 users&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Author&quot;
+    uid=3_63 combobox expandable haspopup=&quot;listbox&quot; value=&quot;Assignee&quot;
+    uid=3_64 menu &quot;Type&quot; orientation=&quot;vertical&quot;
+    uid=3_65 menu &quot;Sort&quot; orientation=&quot;vertical&quot;
+    uid=3_66 checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot;
+    uid=3_67 link &quot;Currency switcher loses basket&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=3_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_71 link &quot;#25&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=3_73 &quot;opened&quot;
+    uid=3_74 &quot;9 hours ago&quot;
+    uid=3_75 &quot;by&quot;
+    uid=3_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_78 checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot;
+    uid=3_79 link &quot;Slow image loading on category pages&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=3_81 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_83 link &quot;#24&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=3_85 &quot;opened&quot;
+    uid=3_86 &quot;9 hours ago&quot;
+    uid=3_87 &quot;by&quot;
+    uid=3_88 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_90 checkbox &quot;Check/Uncheck: Cookie notice reappears&quot;
+    uid=3_91 link &quot;Cookie notice reappears&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=3_93 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_95 link &quot;#23&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=3_97 &quot;opened&quot;
+    uid=3_98 &quot;9 hours ago&quot;
+    uid=3_99 &quot;by&quot;
+    uid=3_100 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_102 checkbox &quot;Check/Uncheck: Gift wrap option&quot;
+    uid=3_103 link &quot;Gift wrap option&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=3_105 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_107 link &quot;#22&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=3_109 &quot;opened&quot;
+    uid=3_110 &quot;9 hours ago&quot;
+    uid=3_111 &quot;by&quot;
+    uid=3_112 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_114 checkbox &quot;Check/Uncheck: Improve empty basket page&quot;
+    uid=3_115 link &quot;Improve empty basket page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=3_117 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_119 link &quot;#21&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=3_121 &quot;opened&quot;
+    uid=3_122 &quot;9 hours ago&quot;
+    uid=3_123 &quot;by&quot;
+    uid=3_124 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_126 checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot;
+    uid=3_127 link &quot;Password reset link expires too soon&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=3_129 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_131 link &quot;#20&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=3_133 &quot;opened&quot;
+    uid=3_134 &quot;9 hours ago&quot;
+    uid=3_135 &quot;by&quot;
+    uid=3_136 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_138 checkbox &quot;Check/Uncheck: Show stock per warehouse&quot;
+    uid=3_139 link &quot;Show stock per warehouse&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=3_141 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_143 link &quot;#19&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=3_145 &quot;opened&quot;
+    uid=3_146 &quot;9 hours ago&quot;
+    uid=3_147 &quot;by&quot;
+    uid=3_148 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_150 checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot;
+    uid=3_151 link &quot;Filter chips wrap badly&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=3_153 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_155 link &quot;#18&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=3_157 &quot;opened&quot;
+    uid=3_158 &quot;9 hours ago&quot;
+    uid=3_159 &quot;by&quot;
+    uid=3_160 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_162 checkbox &quot;Check/Uncheck: Remember the last used address&quot;
+    uid=3_163 link &quot;Remember the last used address&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=3_165 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_167 link &quot;#17&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=3_169 &quot;opened&quot;
+    uid=3_170 &quot;9 hours ago&quot;
+    uid=3_171 &quot;by&quot;
+    uid=3_172 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_174 checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot;
+    uid=3_175 link &quot;Allow stacking two vouchers&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=3_177 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_179 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_181 link &quot;#8&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=3_183 &quot;opened&quot;
+    uid=3_184 &quot;9 hours ago&quot;
+    uid=3_185 &quot;by&quot;
+    uid=3_186 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_188 checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot;
+    uid=3_189 link &quot;Sort by newest is ignored&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=3_191 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_193 link &quot;#5&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=3_195 &quot;opened&quot;
+    uid=3_196 &quot;9 hours ago&quot;
+    uid=3_197 &quot;by&quot;
+    uid=3_198 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_200 checkbox &quot;Check/Uncheck: Typo on returns page&quot;
+    uid=3_201 link &quot;Typo on returns page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=3_203 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_205 link &quot;#4&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=3_207 &quot;opened&quot;
+    uid=3_208 &quot;9 hours ago&quot;
+    uid=3_209 &quot;by&quot;
+    uid=3_210 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_212 checkbox &quot;Check/Uncheck: Add size guide&quot;
+    uid=3_213 link &quot;Add size guide&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_215 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_217 link &quot;#3&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_219 &quot;opened&quot;
+    uid=3_220 &quot;9 hours ago&quot;
+    uid=3_221 &quot;by&quot;
+    uid=3_222 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_224 checkbox &quot;Check/Uncheck: Product image zoom is blurry&quot;
+    uid=3_225 link &quot;Product image zoom is blurry&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_227 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_229 link &quot;#2&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_231 &quot;opened&quot;
+    uid=3_232 &quot;9 hours ago&quot;
+    uid=3_233 &quot;by&quot;
+    uid=3_234 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_236 checkbox &quot;Check/Uncheck: Update footer links&quot;
+    uid=3_237 link &quot;Update footer links&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_239 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_241 link &quot;#1&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_243 &quot;opened&quot;
+    uid=3_244 &quot;9 hours ago&quot;
+    uid=3_245 &quot;by&quot;
+    uid=3_246 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+  uid=3_248 contentinfo &quot;About Software&quot;
+    uid=3_249 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=3_251 &quot;Version: 29.0.0&quot;
+    uid=3_252 &quot;Page: &quot;
+    uid=3_253 &quot;63ms&quot;
+    uid=3_254 &quot; Template: &quot;
+    uid=3_255 &quot;10ms&quot;
+  uid=3_256 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=3_257 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=3_258 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=3_260 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:15.8</time><div>Model turn 5: 27,339 input tokens, 21,310 of them cached</div></li>
+<li class="call"><time>0:16.0</time><div><strong>Call 10: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;3_54&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:16.3</time><div>Result of call 10 after 0.3 s<details><summary>Show 11,460 characters</summary><pre>Successfully clicked on the element
+## Latest page snapshot
+uid=3_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+  uid=3_1 navigation &quot;Navigation Bar&quot;
+    uid=3_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=3_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=3_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=3_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=3_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=3_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=3_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=3_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=3_14 main &quot;Issues&quot;
+    uid=3_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=3_17 &quot;/&quot;
+    uid=3_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=3_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=3_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=3_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=3_23 button &quot;Star&quot;
+    uid=3_24 button &quot;Fork 0&quot;
+    uid=3_25 navigation
+      uid=3_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=3_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=3_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=3_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=3_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=3_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=3_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=3_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=3_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=3_45 form
+      uid=3_46 searchbox &quot;Search…&quot;
+      uid=3_47 button &quot;Search…&quot;
+    uid=3_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=3_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=3_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=3_54 checkbox &quot;Check/Uncheck all items&quot; checked
+    uid=4_0 link &quot;15 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2%2C-9&quot;
+    uid=4_2 link &quot;1 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&amp;labels=2%2C-9&quot;
+    uid=4_4 button &quot;Close&quot;
+    uid=4_5 menu &quot;Label&quot; orientation=&quot;vertical&quot;
+    uid=4_6 menu &quot;Milestone&quot; orientation=&quot;vertical&quot;
+    uid=4_7 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=4_8 menu &quot;Assignee&quot; orientation=&quot;vertical&quot;
+    uid=3_66 checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot; checked
+    uid=3_67 link &quot;Currency switcher loses basket&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=3_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_71 link &quot;#25&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=3_73 &quot;opened&quot;
+    uid=3_74 &quot;9 hours ago&quot;
+    uid=3_75 &quot;by&quot;
+    uid=3_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_78 checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot; checked
+    uid=3_79 link &quot;Slow image loading on category pages&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=3_81 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_83 link &quot;#24&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=3_85 &quot;opened&quot;
+    uid=3_86 &quot;9 hours ago&quot;
+    uid=3_87 &quot;by&quot;
+    uid=3_88 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_90 checkbox &quot;Check/Uncheck: Cookie notice reappears&quot; checked
+    uid=3_91 link &quot;Cookie notice reappears&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=3_93 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_95 link &quot;#23&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=3_97 &quot;opened&quot;
+    uid=3_98 &quot;9 hours ago&quot;
+    uid=3_99 &quot;by&quot;
+    uid=3_100 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_102 checkbox &quot;Check/Uncheck: Gift wrap option&quot; checked
+    uid=3_103 link &quot;Gift wrap option&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=3_105 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_107 link &quot;#22&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=3_109 &quot;opened&quot;
+    uid=3_110 &quot;9 hours ago&quot;
+    uid=3_111 &quot;by&quot;
+    uid=3_112 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_114 checkbox &quot;Check/Uncheck: Improve empty basket page&quot; checked
+    uid=3_115 link &quot;Improve empty basket page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=3_117 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_119 link &quot;#21&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=3_121 &quot;opened&quot;
+    uid=3_122 &quot;9 hours ago&quot;
+    uid=3_123 &quot;by&quot;
+    uid=3_124 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_126 checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot; checked
+    uid=3_127 link &quot;Password reset link expires too soon&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=3_129 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_131 link &quot;#20&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=3_133 &quot;opened&quot;
+    uid=3_134 &quot;9 hours ago&quot;
+    uid=3_135 &quot;by&quot;
+    uid=3_136 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_138 checkbox &quot;Check/Uncheck: Show stock per warehouse&quot; checked
+    uid=3_139 link &quot;Show stock per warehouse&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=3_141 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_143 link &quot;#19&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=3_145 &quot;opened&quot;
+    uid=3_146 &quot;9 hours ago&quot;
+    uid=3_147 &quot;by&quot;
+    uid=3_148 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_150 checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot; checked
+    uid=3_151 link &quot;Filter chips wrap badly&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=3_153 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_155 link &quot;#18&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=3_157 &quot;opened&quot;
+    uid=3_158 &quot;9 hours ago&quot;
+    uid=3_159 &quot;by&quot;
+    uid=3_160 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_162 checkbox &quot;Check/Uncheck: Remember the last used address&quot; checked
+    uid=3_163 link &quot;Remember the last used address&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=3_165 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_167 link &quot;#17&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=3_169 &quot;opened&quot;
+    uid=3_170 &quot;9 hours ago&quot;
+    uid=3_171 &quot;by&quot;
+    uid=3_172 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_174 checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot; checked
+    uid=3_175 link &quot;Allow stacking two vouchers&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=3_177 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_179 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_181 link &quot;#8&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=3_183 &quot;opened&quot;
+    uid=3_184 &quot;9 hours ago&quot;
+    uid=3_185 &quot;by&quot;
+    uid=3_186 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_188 checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot; checked
+    uid=3_189 link &quot;Sort by newest is ignored&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=3_191 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_193 link &quot;#5&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=3_195 &quot;opened&quot;
+    uid=3_196 &quot;9 hours ago&quot;
+    uid=3_197 &quot;by&quot;
+    uid=3_198 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_200 checkbox &quot;Check/Uncheck: Typo on returns page&quot; checked
+    uid=3_201 link &quot;Typo on returns page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=3_203 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_205 link &quot;#4&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=3_207 &quot;opened&quot;
+    uid=3_208 &quot;9 hours ago&quot;
+    uid=3_209 &quot;by&quot;
+    uid=3_210 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_212 checkbox &quot;Check/Uncheck: Add size guide&quot; checked
+    uid=3_213 link &quot;Add size guide&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_215 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_217 link &quot;#3&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_219 &quot;opened&quot;
+    uid=3_220 &quot;9 hours ago&quot;
+    uid=3_221 &quot;by&quot;
+    uid=3_222 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_224 checkbox &quot;Check/Uncheck: Product image zoom is blurry&quot; checked
+    uid=3_225 link &quot;Product image zoom is blurry&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_227 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_229 link &quot;#2&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_231 &quot;opened&quot;
+    uid=3_232 &quot;9 hours ago&quot;
+    uid=3_233 &quot;by&quot;
+    uid=3_234 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_236 checkbox &quot;Check/Uncheck: Update footer links&quot; checked
+    uid=3_237 link &quot;Update footer links&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_239 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_241 link &quot;#1&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_243 &quot;opened&quot;
+    uid=3_244 &quot;9 hours ago&quot;
+    uid=3_245 &quot;by&quot;
+    uid=3_246 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+  uid=3_248 contentinfo &quot;About Software&quot;
+    uid=3_249 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=3_251 &quot;Version: 29.0.0&quot;
+    uid=3_252 &quot;Page: &quot;
+    uid=3_253 &quot;63ms&quot;
+    uid=3_254 &quot; Template: &quot;
+    uid=3_255 &quot;10ms&quot;
+  uid=3_256 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=3_257 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=3_258 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=3_260 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:18.0</time><div>Model turn 6: 33,117 input tokens, 27,337 of them cached</div></li>
+<li class="call"><time>0:18.3</time><div><strong>Call 11: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;4_6&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:18.5</time><div>Result of call 11 after 0.3 s<details><summary>Show 11,606 characters</summary><pre>Successfully clicked on the element
+## Latest page snapshot
+uid=3_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+  uid=3_1 navigation &quot;Navigation Bar&quot;
+    uid=3_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=3_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=3_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=3_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=3_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=3_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=3_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=3_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=3_14 main &quot;Issues&quot;
+    uid=3_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=3_17 &quot;/&quot;
+    uid=3_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=3_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=3_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=3_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=3_23 button &quot;Star&quot;
+    uid=3_24 button &quot;Fork 0&quot;
+    uid=3_25 navigation
+      uid=3_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=3_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=3_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=3_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=3_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=3_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=3_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=3_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=3_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=3_45 form
+      uid=3_46 searchbox &quot;Search…&quot;
+      uid=3_47 button &quot;Search…&quot;
+    uid=3_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=3_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=3_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=3_54 checkbox &quot;Check/Uncheck all items&quot; checked
+    uid=4_0 link &quot;15 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2%2C-9&quot;
+    uid=4_2 link &quot;1 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&amp;labels=2%2C-9&quot;
+    uid=4_4 button &quot;Close&quot;
+    uid=4_5 menu &quot;Label&quot; orientation=&quot;vertical&quot;
+    uid=4_6 menu &quot;Milestone&quot; focusable focused orientation=&quot;vertical&quot;
+      uid=5_0 menuitem &quot;No milestone&quot;
+      uid=5_1 menuitem &quot;v2.3&quot;
+      uid=5_2 menuitem &quot;v2.4&quot;
+      uid=5_3 menuitem &quot;v2.5&quot;
+    uid=4_7 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=4_8 menu &quot;Assignee&quot; orientation=&quot;vertical&quot;
+    uid=3_66 checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot; checked
+    uid=3_67 link &quot;Currency switcher loses basket&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=3_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_71 link &quot;#25&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=3_73 &quot;opened&quot;
+    uid=3_74 &quot;9 hours ago&quot;
+    uid=3_75 &quot;by&quot;
+    uid=3_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_78 checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot; checked
+    uid=3_79 link &quot;Slow image loading on category pages&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=3_81 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_83 link &quot;#24&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=3_85 &quot;opened&quot;
+    uid=3_86 &quot;9 hours ago&quot;
+    uid=3_87 &quot;by&quot;
+    uid=3_88 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_90 checkbox &quot;Check/Uncheck: Cookie notice reappears&quot; checked
+    uid=3_91 link &quot;Cookie notice reappears&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=3_93 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_95 link &quot;#23&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=3_97 &quot;opened&quot;
+    uid=3_98 &quot;9 hours ago&quot;
+    uid=3_99 &quot;by&quot;
+    uid=3_100 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_102 checkbox &quot;Check/Uncheck: Gift wrap option&quot; checked
+    uid=3_103 link &quot;Gift wrap option&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=3_105 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_107 link &quot;#22&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=3_109 &quot;opened&quot;
+    uid=3_110 &quot;9 hours ago&quot;
+    uid=3_111 &quot;by&quot;
+    uid=3_112 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_114 checkbox &quot;Check/Uncheck: Improve empty basket page&quot; checked
+    uid=3_115 link &quot;Improve empty basket page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=3_117 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_119 link &quot;#21&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=3_121 &quot;opened&quot;
+    uid=3_122 &quot;9 hours ago&quot;
+    uid=3_123 &quot;by&quot;
+    uid=3_124 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_126 checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot; checked
+    uid=3_127 link &quot;Password reset link expires too soon&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=3_129 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_131 link &quot;#20&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=3_133 &quot;opened&quot;
+    uid=3_134 &quot;9 hours ago&quot;
+    uid=3_135 &quot;by&quot;
+    uid=3_136 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_138 checkbox &quot;Check/Uncheck: Show stock per warehouse&quot; checked
+    uid=3_139 link &quot;Show stock per warehouse&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=3_141 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_143 link &quot;#19&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=3_145 &quot;opened&quot;
+    uid=3_146 &quot;9 hours ago&quot;
+    uid=3_147 &quot;by&quot;
+    uid=3_148 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_150 checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot; checked
+    uid=3_151 link &quot;Filter chips wrap badly&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=3_153 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_155 link &quot;#18&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=3_157 &quot;opened&quot;
+    uid=3_158 &quot;9 hours ago&quot;
+    uid=3_159 &quot;by&quot;
+    uid=3_160 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_162 checkbox &quot;Check/Uncheck: Remember the last used address&quot; checked
+    uid=3_163 link &quot;Remember the last used address&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=3_165 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_167 link &quot;#17&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=3_169 &quot;opened&quot;
+    uid=3_170 &quot;9 hours ago&quot;
+    uid=3_171 &quot;by&quot;
+    uid=3_172 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_174 checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot; checked
+    uid=3_175 link &quot;Allow stacking two vouchers&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=3_177 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_179 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_181 link &quot;#8&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=3_183 &quot;opened&quot;
+    uid=3_184 &quot;9 hours ago&quot;
+    uid=3_185 &quot;by&quot;
+    uid=3_186 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_188 checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot; checked
+    uid=3_189 link &quot;Sort by newest is ignored&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=3_191 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_193 link &quot;#5&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=3_195 &quot;opened&quot;
+    uid=3_196 &quot;9 hours ago&quot;
+    uid=3_197 &quot;by&quot;
+    uid=3_198 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_200 checkbox &quot;Check/Uncheck: Typo on returns page&quot; checked
+    uid=3_201 link &quot;Typo on returns page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=3_203 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_205 link &quot;#4&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=3_207 &quot;opened&quot;
+    uid=3_208 &quot;9 hours ago&quot;
+    uid=3_209 &quot;by&quot;
+    uid=3_210 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_212 checkbox &quot;Check/Uncheck: Add size guide&quot; checked
+    uid=3_213 link &quot;Add size guide&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_215 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_217 link &quot;#3&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_219 &quot;opened&quot;
+    uid=3_220 &quot;9 hours ago&quot;
+    uid=3_221 &quot;by&quot;
+    uid=3_222 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_224 checkbox &quot;Check/Uncheck: Product image zoom is blurry&quot; checked
+    uid=3_225 link &quot;Product image zoom is blurry&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_227 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_229 link &quot;#2&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_231 &quot;opened&quot;
+    uid=3_232 &quot;9 hours ago&quot;
+    uid=3_233 &quot;by&quot;
+    uid=3_234 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_236 checkbox &quot;Check/Uncheck: Update footer links&quot; checked
+    uid=3_237 link &quot;Update footer links&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_239 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_241 link &quot;#1&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_243 &quot;opened&quot;
+    uid=3_244 &quot;9 hours ago&quot;
+    uid=3_245 &quot;by&quot;
+    uid=3_246 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+  uid=3_248 contentinfo &quot;About Software&quot;
+    uid=3_249 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=3_251 &quot;Version: 29.0.0&quot;
+    uid=3_252 &quot;Page: &quot;
+    uid=3_253 &quot;63ms&quot;
+    uid=3_254 &quot; Template: &quot;
+    uid=3_255 &quot;10ms&quot;
+  uid=3_256 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=3_257 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=3_258 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=3_260 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:20.8</time><div>Model turn 7: 38,872 input tokens, 33,115 of them cached</div></li>
+<li class="call"><time>0:20.8</time><div><strong>Call 12: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;5_3&quot;
+}</pre></div></li>
+<li class="requests"><time>0:20.8</time><div><details><summary>1 server request</summary><pre>0:20.8  POST /acme/storefront/issues/milestone  200</pre></details></div></li>
+<li class="call"><time>0:21.0</time><div><strong>Call 13: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2&amp;milestone=0&quot;
+}</pre></div></li>
+<li class="result"><time>0:21.0</time><div>Result of call 12 after 0.3 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="requests"><time>0:21.1</time><div><details><summary>1 server request</summary><pre>0:21.1  GET /acme/storefront/issues?type=all&amp;state=open&amp;labels=2&amp;milestone=0  200</pre></details></div></li>
+<li class="call"><time>0:21.2</time><div><strong>Call 14: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;fullPage&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:21.3</time><div><details><summary>1 server request</summary><pre>0:21.3  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:21.4</time><div>Result of call 13 after 0.5 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2&amp;milestone=0.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2&amp;milestone=0) [selected]</pre></div></li>
+<li class="result"><time>0:21.6</time><div>Result of call 14 after 0.3 s<pre>Took a screenshot of the full current page.
+[image]</pre></div></li>
+<li class="turn"><time>0:24.7</time><div>Model turn 8: 41,796 input tokens, 38,870 of them cached</div></li>
+<li class="call"><time>0:25.0</time><div><strong>Call 15: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+}</pre></div></li>
+<li class="requests"><time>0:25.0</time><div><details><summary>1 server request</summary><pre>0:25.0  GET /acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9  200</pre></details></div></li>
+<li class="call"><time>0:25.2</time><div><strong>Call 16: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:25.2</time><div><details><summary>1 server request</summary><pre>0:25.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:25.3</time><div>Result of call 15 after 0.3 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9) [selected]</pre></div></li>
+<li class="result"><time>0:25.4</time><div>Result of call 16 after 0.2 s<details><summary>Show 12,796 characters</summary><pre>## Latest page snapshot
+uid=6_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+  uid=6_1 navigation &quot;Navigation Bar&quot;
+    uid=6_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=6_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=6_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=6_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=6_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=6_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=6_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=6_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=6_14 main &quot;Issues&quot;
+    uid=6_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=6_17 &quot;/&quot;
+    uid=6_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=6_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=6_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=6_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=6_23 button &quot;Star&quot;
+    uid=6_24 button &quot;Fork 0&quot;
+    uid=6_25 navigation
+      uid=6_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=6_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=6_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=6_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=6_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=6_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=6_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=6_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=6_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=6_45 form
+      uid=6_46 searchbox &quot;Search…&quot;
+      uid=6_47 button &quot;Search…&quot;
+    uid=6_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=6_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=6_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=6_54 checkbox &quot;Check/Uncheck all items&quot;
+    uid=6_55 link &quot;15 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2%2C-9&quot;
+    uid=6_57 link &quot;1 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&amp;labels=2%2C-9&quot;
+    uid=6_59 combobox &quot;Label&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Label&quot;
+    uid=6_60 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=6_61 combobox &quot;Project&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Project&quot;
+    uid=6_62 combobox &quot;Shows a maximum of 30 users&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Author&quot;
+    uid=6_63 combobox expandable haspopup=&quot;listbox&quot; value=&quot;Assignee&quot;
+    uid=6_64 menu &quot;Type&quot; orientation=&quot;vertical&quot;
+    uid=6_65 menu &quot;Sort&quot; orientation=&quot;vertical&quot;
+    uid=6_66 checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot;
+    uid=6_67 link &quot;Currency switcher loses basket&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=6_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_71 link &quot;#25&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=6_73 &quot;opened&quot;
+    uid=6_74 &quot;9 hours ago&quot;
+    uid=6_75 &quot;by&quot;
+    uid=6_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_78 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_80 checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot;
+    uid=6_81 link &quot;Slow image loading on category pages&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=6_83 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_85 link &quot;#24&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=6_87 &quot;opened&quot;
+    uid=6_88 &quot;9 hours ago&quot;
+    uid=6_89 &quot;by&quot;
+    uid=6_90 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_92 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_94 checkbox &quot;Check/Uncheck: Cookie notice reappears&quot;
+    uid=6_95 link &quot;Cookie notice reappears&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=6_97 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_99 link &quot;#23&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=6_101 &quot;opened&quot;
+    uid=6_102 &quot;9 hours ago&quot;
+    uid=6_103 &quot;by&quot;
+    uid=6_104 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_106 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_108 checkbox &quot;Check/Uncheck: Gift wrap option&quot;
+    uid=6_109 link &quot;Gift wrap option&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=6_111 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_113 link &quot;#22&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=6_115 &quot;opened&quot;
+    uid=6_116 &quot;9 hours ago&quot;
+    uid=6_117 &quot;by&quot;
+    uid=6_118 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_120 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_122 checkbox &quot;Check/Uncheck: Improve empty basket page&quot;
+    uid=6_123 link &quot;Improve empty basket page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=6_125 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_127 link &quot;#21&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=6_129 &quot;opened&quot;
+    uid=6_130 &quot;9 hours ago&quot;
+    uid=6_131 &quot;by&quot;
+    uid=6_132 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_134 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_136 checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot;
+    uid=6_137 link &quot;Password reset link expires too soon&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=6_139 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_141 link &quot;#20&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=6_143 &quot;opened&quot;
+    uid=6_144 &quot;9 hours ago&quot;
+    uid=6_145 &quot;by&quot;
+    uid=6_146 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_148 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_150 checkbox &quot;Check/Uncheck: Show stock per warehouse&quot;
+    uid=6_151 link &quot;Show stock per warehouse&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=6_153 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_155 link &quot;#19&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=6_157 &quot;opened&quot;
+    uid=6_158 &quot;9 hours ago&quot;
+    uid=6_159 &quot;by&quot;
+    uid=6_160 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_162 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_164 checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot;
+    uid=6_165 link &quot;Filter chips wrap badly&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=6_167 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_169 link &quot;#18&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=6_171 &quot;opened&quot;
+    uid=6_172 &quot;9 hours ago&quot;
+    uid=6_173 &quot;by&quot;
+    uid=6_174 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_176 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_178 checkbox &quot;Check/Uncheck: Remember the last used address&quot;
+    uid=6_179 link &quot;Remember the last used address&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=6_181 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_183 link &quot;#17&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=6_185 &quot;opened&quot;
+    uid=6_186 &quot;9 hours ago&quot;
+    uid=6_187 &quot;by&quot;
+    uid=6_188 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_190 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_192 checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot;
+    uid=6_193 link &quot;Allow stacking two vouchers&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=6_195 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_197 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_199 link &quot;#8&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=6_201 &quot;opened&quot;
+    uid=6_202 &quot;9 hours ago&quot;
+    uid=6_203 &quot;by&quot;
+    uid=6_204 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_206 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_208 checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot;
+    uid=6_209 link &quot;Sort by newest is ignored&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=6_211 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_213 link &quot;#5&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=6_215 &quot;opened&quot;
+    uid=6_216 &quot;9 hours ago&quot;
+    uid=6_217 &quot;by&quot;
+    uid=6_218 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_220 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_222 checkbox &quot;Check/Uncheck: Typo on returns page&quot;
+    uid=6_223 link &quot;Typo on returns page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=6_225 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_227 link &quot;#4&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=6_229 &quot;opened&quot;
+    uid=6_230 &quot;9 hours ago&quot;
+    uid=6_231 &quot;by&quot;
+    uid=6_232 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_234 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_236 checkbox &quot;Check/Uncheck: Add size guide&quot;
+    uid=6_237 link &quot;Add size guide&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=6_239 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_241 link &quot;#3&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=6_243 &quot;opened&quot;
+    uid=6_244 &quot;9 hours ago&quot;
+    uid=6_245 &quot;by&quot;
+    uid=6_246 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_248 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_250 checkbox &quot;Check/Uncheck: Product image zoom is blurry&quot;
+    uid=6_251 link &quot;Product image zoom is blurry&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=6_253 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_255 link &quot;#2&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=6_257 &quot;opened&quot;
+    uid=6_258 &quot;9 hours ago&quot;
+    uid=6_259 &quot;by&quot;
+    uid=6_260 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_262 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+    uid=6_264 checkbox &quot;Check/Uncheck: Update footer links&quot;
+    uid=6_265 link &quot;Update footer links&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=6_267 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=6_269 link &quot;#1&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=6_271 &quot;opened&quot;
+    uid=6_272 &quot;9 hours ago&quot;
+    uid=6_273 &quot;by&quot;
+    uid=6_274 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_276 link &quot;v2.5&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/3&quot;
+  uid=6_278 contentinfo &quot;About Software&quot;
+    uid=6_279 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=6_281 &quot;Version: 29.0.0&quot;
+    uid=6_282 &quot;Page: &quot;
+    uid=6_283 &quot;76ms&quot;
+    uid=6_284 &quot; Template: &quot;
+    uid=6_285 &quot;19ms&quot;
+  uid=6_286 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=6_287 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=6_288 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=6_290 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:29.4</time><div>Model turn 9: 48,548 input tokens, 41,794 of them cached</div></li>
+<li class="call"><time>0:29.4</time><div><strong>Call 17: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2&amp;milestone=3&quot;
+}</pre></div></li>
+<li class="requests"><time>0:29.5</time><div><details><summary>2 server requests</summary><pre>0:29.5  GET /acme/storefront/issues?type=all&amp;state=all&amp;labels=2&amp;milestone=3  200
+0:29.7  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:29.7</time><div><strong>Call 18: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;fullPage&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:29.8</time><div>Result of call 17 after 0.3 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2&amp;milestone=3.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&amp;labels=2&amp;milestone=3) [selected]</pre></div></li>
+<li class="result"><time>0:29.9</time><div>Result of call 18 after 0.2 s<pre>Took a screenshot of the full current page.
+[image]</pre></div></li>
+<li class="call"><time>0:30.2</time><div><strong>Call 19: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&quot;
+}</pre></div></li>
+<li class="requests"><time>0:30.2</time><div><details><summary>2 server requests</summary><pre>0:30.2  GET /acme/storefront/issues?type=all&amp;state=closed  200
+0:30.4  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:30.5</time><div>Result of call 19 after 0.3 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed) [selected]</pre></div></li>
+<li class="call"><time>0:30.5</time><div><strong>Call 20: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="call"><time>0:30.5</time><div><strong>Call 21: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=9&quot;
+}</pre></div></li>
+<li class="result"><time>0:30.6</time><div>Result of call 20 after 0.1 s<pre>Took a screenshot of the current page&#39;s viewport.
+[image]</pre></div></li>
+<li class="requests"><time>0:30.6</time><div><details><summary>1 server request</summary><pre>0:30.6  GET /acme/storefront/issues?type=all&amp;state=open&amp;labels=9  200</pre></details></div></li>
+<li class="call"><time>0:30.7</time><div><strong>Call 22: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:30.7</time><div><details><summary>1 server request</summary><pre>0:30.7  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:30.8</time><div>Result of call 21 after 0.3 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=9.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?type=all&amp;state=open&amp;labels=9) [selected]</pre></div></li>
+<li class="result"><time>0:30.9</time><div>Result of call 22 after 0.2 s<pre>Took a screenshot of the current page&#39;s viewport.
+[image]</pre></div></li>
+<li class="turn"><time>0:33.4</time><div>Model turn 10: 54,562 input tokens, 48,546 of them cached</div></li>
+<li class="end"><time>0:33.4</time><div><strong>Final answer</strong><pre>I set milestone v2.5 on all 15 open `enhancement` issues in acme/storefront that aren&#39;t labelled `area/admin`: #1, #2, #3, #4, #5, #8, #17, #18, #19, #20, #21, #22, #23, #24 and #25. The filtered list confirms all 15 now show v2.5.
+
+These were left alone and show no milestone:
+- **#15:** it has both `enhancement` and `area/admin`.
+- **#16:** it is a closed `enhancement` issue.
+
+I applied the change as one bulk edit from the issue list, with only those 15 issues selected.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:33.4</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: milestoneSet</li><li>✓ Passed: closedUntouched</li><li>✓ Passed: adminUntouched</li><li>✓ Passed: othersUntouched</li><li>✓ Passed: nothingElseChanged</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

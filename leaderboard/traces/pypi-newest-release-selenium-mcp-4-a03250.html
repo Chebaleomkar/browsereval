@@ -1,0 +1,2197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>selenium-mcp: Compare releases on PyPI, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>selenium-mcp 0.2.3: Compare releases on PyPI, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="pypi-newest-release-selenium-mcp-4-a03250.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>29 s</dd></div><div><dt>Turns</dt><dd>7</dd></div><div><dt>Input tokens</dt><dd>126,838</dd></div><div><dt>Cost</dt><dd>$0.120</dd></div></dl>
+<ol><li class="turn"><time>0:03.0</time><div>Model turn 1: 8,285 input tokens, 4,629 of them cached</div></li>
+<li class="call"><time>0:03.0</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__selenium__start_browser,mcp__selenium__navigate,mcp__selenium__get_element_text,mcp__selenium__take_screenshot,mcp__selenium__close_session,mcp__selenium__interact,ReadMcpResourceTool&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:03.0</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:04.6</time><div>Model turn 2: 9,825 input tokens, 8,283 of them cached</div></li>
+<li class="call"><time>0:04.6</time><div><strong>Call 2: selenium: start_browser</strong><pre>{
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;options&quot;: {
+    &quot;headless&quot;: true
+  }
+}</pre></div></li>
+<li class="result"><time>0:05.3</time><div>Result of call 2 after 0.7 s<pre>Browser started with session_id: [removed] (BiDi enabled: console logs, JS errors, and network activity are being captured)</pre></div></li>
+<li class="turn"><time>0:06.9</time><div>Model turn 3: 9,989 input tokens, 9,823 of them cached</div></li>
+<li class="call"><time>0:06.9</time><div><strong>Call 3: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/boto3/&quot;
+}</pre></div></li>
+<li class="call"><time>0:07.1</time><div><strong>Call 4: selenium: get_element_text</strong><pre>{
+  &quot;by&quot;: &quot;tag&quot;,
+  &quot;value&quot;: &quot;body&quot;
+}</pre></div></li>
+<li class="result"><time>0:10.3</time><div>Result of call 3 after 3.4 s<pre>Navigated to https://pypi.org/project/boto3/</pre></div></li>
+<li class="result"><time>0:11.9</time><div>Result of call 4 after 4.8 s<details><summary>Show 8,749 characters</summary><pre>Search PyPI
+Search
+Blog Docs Log in Register
+boto3 1.45.9
+The AWS SDK for Python (Boto3)
+pip install boto3
+Copy PIP instructions
+Description
+Release files
+Security
+Release history
+===============================
+Boto3 - The AWS SDK for Python
+===============================
+
+|Version| |Python| |License|
+
+Boto3 is the Amazon Web Services (AWS) Software Development Kit (SDK) for
+Python, which allows Python developers to write software that makes use
+of services like Amazon S3 and Amazon EC2. You can find the latest, most
+up to date, documentation at our `doc site`_, including a list of
+services that are supported.
+
+Boto3 is maintained and published by `Amazon Web Services`_.
+
+Boto (pronounced boh-toh) was named after the fresh water dolphin native to the Amazon river. The name was chosen by the author of the original Boto library, Mitch Garnaat, as a reference to the company.
+
+AWS SDK for Python v4
+------------------------------
+
+AWS also offers the AWS SDK for Python v4, a next-generation SDK currently in Developer Preview. It is rebuilt from the ground up with an async-first, modular architecture designed for high-throughput applications.
+
+Key differences from Boto3:
+
+- **Native async/await** - True concurrency with asyncio, no community wrappers needed
+- **Per-service packages** - Install only what you need (e.g., ``aws-sdk-dynamodb``) for minimal deployment size
+- **HTTP/2 bidirectional streaming** - First-class support for streaming services like Bedrock Runtime and Transcribe Streaming
+
+Boto3 is generally available and recommended for production workloads. The AWS SDK for Python v4 is intended for evaluation and early feedback only, and is not yet production-ready. Both SDKs coexist in the same project without conflicts.
+
+`Learn more about the AWS SDK for Python v4 &lt;https://docs.aws.amazon.com/sdk-for-python/v4/guide/welcome.html&gt;`__
+
+Notices
+-------
+
+On 2026-04-29, support for Python 3.9 ended for Boto3. This follows the
+Python Software Foundation `end of support &lt;https://peps.python.org/pep-0596/#lifespan&gt;`__
+for the runtime which occurred on 2025-10-31.
+
+For more information on deprecations, see this
+`blog post &lt;https://aws.amazon.com/blogs/developer/python-support-policy-updates-for-aws-sdks-and-tools/&gt;`__.
+
+.. _boto: https://docs.pythonboto.org/
+.. _`doc site`: https://docs.aws.amazon.com/boto3/latest/
+.. _`Amazon Web Services`: https://aws.amazon.com/what-is-aws/
+.. |Python| image:: https://img.shields.io/pypi/pyversions/boto3.svg?style=flat
+    :target: https://pypi.python.org/pypi/boto3/
+    :alt: Python Versions
+.. |Version| image:: https://img.shields.io/pypi/v/boto3.svg?style=flat
+    :target: https://pypi.python.org/pypi/boto3/
+    :alt: Package Version
+.. |License| image:: https://img.shields.io/pypi/l/boto3.svg?style=flat
+    :target: https://github.com/boto/boto3/blob/develop/LICENSE
+    :alt: License
+
+Getting Started
+---------------
+Assuming that you have a supported version of Python installed, you can first
+set up your environment with:
+
+.. code-block:: sh
+
+    $ python -m venv .venv
+    ...
+    $ . .venv/bin/activate
+
+Then, you can install boto3 from PyPI with:
+
+.. code-block:: sh
+
+    $ python -m pip install boto3
+
+or install from source with:
+
+.. code-block:: sh
+
+    $ git clone https://github.com/boto/boto3.git
+    $ cd boto3
+    $ python -m pip install -r requirements.txt
+    $ python -m pip install -e .
+
+
+Using Boto3
+~~~~~~~~~~~~~~
+After installing boto3
+
+Next, set up credentials (in e.g. ``~/.aws/credentials``):
+
+.. code-block:: ini
+
+    [default]
+    aws_access_key_id = YOUR_KEY
+    aws_secret_access_key = YOUR_SECRET
+
+Then, set up a default region (in e.g. ``~/.aws/config``):
+
+.. code-block:: ini
+
+   [default]
+   region = us-east-1
+
+Other credential configuration methods can be found `here &lt;https://docs.aws.amazon.com/boto3/latest/guide/credentials.html&gt;`__
+
+Then, from a Python interpreter:
+
+.. code-block:: python
+
+    &gt;&gt;&gt; import boto3
+    &gt;&gt;&gt; s3 = boto3.resource(&#39;s3&#39;)
+    &gt;&gt;&gt; for bucket in s3.buckets.all():
+            print(bucket.name)
+
+Running Tests
+~~~~~~~~~~~~~
+You can run tests in all supported Python versions using ``tox``. By default,
+it will run all of the unit and functional tests, but you can also specify your own
+``pytest`` options. Note that this requires that you have all supported
+versions of Python installed, otherwise you must pass ``-e`` or run the
+``pytest`` command directly:
+
+.. code-block:: sh
+
+    $ tox
+    $ tox -- unit/test_session.py
+    $ tox -e py26,py33 -- integration/
+
+You can also run individual tests with your default Python version:
+
+.. code-block:: sh
+
+    $ pytest tests/unit
+
+
+Getting Help
+------------
+
+We use GitHub issues for tracking bugs and feature requests and have limited
+bandwidth to address them. Please use these community resources for getting
+help:
+
+* Ask a question on `Stack Overflow &lt;https://stackoverflow.com/&gt;`__ and tag it with `boto3 &lt;https://stackoverflow.com/questions/tagged/boto3&gt;`__
+* Open a support ticket with `AWS Support &lt;https://console.aws.amazon.com/support/home#/&gt;`__
+* If it turns out that you may have found a bug, please `open an issue &lt;https://github.com/boto/boto3/issues/new&gt;`__
+
+
+Contributing
+------------
+
+We value feedback and contributions from our community. Whether it&#39;s a bug report, new feature, correction, or additional documentation, we welcome your issues and pull requests. Please read through this `CONTRIBUTING &lt;https://github.com/boto/boto3/blob/develop/CONTRIBUTING.rst&gt;`__ document before submitting any issues or pull requests to ensure we have all the necessary information to effectively respond to your contribution.
+
+
+Maintenance and Support for SDK Major Versions
+----------------------------------------------
+
+Boto3 was made generally available on 06/22/2015 and is currently in the full support phase of the availability life cycle.
+
+For information about maintenance and support for SDK major versions and their underlying dependencies, see the following in the AWS SDKs and Tools Shared Configuration and Credentials Reference Guide:
+
+* `AWS SDKs and Tools Maintenance Policy &lt;https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html&gt;`__
+* `AWS SDKs and Tools Version Support Matrix &lt;https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html&gt;`__
+
+
+More Resources
+--------------
+
+* `NOTICE &lt;https://github.com/boto/boto3/blob/develop/NOTICE&gt;`__
+* `Changelog &lt;https://github.com/boto/boto3/blob/develop/CHANGELOG.rst&gt;`__
+* `License &lt;https://github.com/boto/boto3/blob/develop/LICENSE&gt;`__
+Project links
+Homepage
+Documentation
+Source
+Key dates
+PyPI data
+Released: Dec 29, 2026
+LATEST RELEASE
+1 maintainer
+PyPI data
+aws
+Credits
+Author: Amazon Web Services
+License
+Apache-2.0
+Requires
+Python &gt;=3.10
+Provides Extra
+crt
+Classifiers
+Development Status
+5 - Production/Stable
+Intended Audience
+Developers
+Natural Language
+English
+Programming Language
+Python
+Python :: 3
+Python :: 3 :: Only
+Python :: 3.10
+Python :: 3.11
+Python :: 3.12
+Python :: 3.13
+Python :: 3.14
+Python :: 3.15
+Python :: Free Threading :: 2 - Beta
+
+
+
+
+
+
+PyPI
+Developed and maintained by the Python Software Foundation and Python community, for the Python community.
+Status: Service Under Maintenance
+Donate today!
+Help
+PyPI documentation
+Getting help
+Installing packages
+Uploading packages
+Packaging user guide
+About PyPI
+PyPI blog
+Infrastructure dashboard
+Statistics
+Logos &amp; trademarks
+Our sponsors
+Contributing to PyPI
+Bugs and feedback
+Contribute on GitHub
+Translate PyPI
+Sponsor PyPI
+Development credits
+Using PyPI
+Terms of Service
+Report security issue
+Code of conduct
+Privacy Notice
+Acceptable Use Policy
+Anthropic, PBC
+Visionary sponsor
+Bloomberg
+Visionary sponsor
+Hudson River Trading
+Visionary sponsor
+Meta
+Visionary sponsor
+NVIDIA
+Visionary sponsor
+Microsoft
+Sustainability sponsor
+Depot
+Continuous Integration
+AWS
+Cloud computing and Security Sponsor
+Datadog
+Monitoring
+Fastly
+CDN
+Google
+Download Analytics
+Sentry
+Error logging
+StatusPage
+Status page
+&quot;PyPI&quot;, &quot;Python Package Index&quot;, and the blocks logos are registered trademarks of the Python Software Foundation. © 2026 Python Software Foundation Site map Deployed from 7dc1510
+Minimize
+🚀🚀🚀 YOU&#39;RE ABSOLUTELY RIGHT!
+This banner is not just cringe—it&#39;s ___
+blank
+. Here&#39;s the kicker…
+The Python Software Foundation (PSF) is the charity (run by humans!) supporting the Python community and protecting the Python programming language. Help the PSF keep Python free, forever, for everyone.
+If Python has given you joy or helped you solve a problem in the last year, please pay it forward and donate $10 today. And that changes everything 😉
+DONATE TODAY (GREAT CHOICE!)
+(OPENS IN A NEW TAB)
+This banner ends December 31 (3 days left).
+Dismiss for 7 days
+I already donated, hide this</pre></details></div></li>
+<li class="turn"><time>0:14.0</time><div>Model turn 4: 13,786 input tokens, 9,987 of them cached</div></li>
+<li class="call"><time>0:14.0</time><div><strong>Call 5: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/ruff/#history&quot;
+}</pre></div></li>
+<li class="call"><time>0:14.3</time><div><strong>Call 6: selenium: get_element_text</strong><pre>{
+  &quot;by&quot;: &quot;tag&quot;,
+  &quot;value&quot;: &quot;body&quot;
+}</pre></div></li>
+<li class="result"><time>0:15.4</time><div>Result of call 5 after 1.3 s<pre>Navigated to https://pypi.org/project/ruff/#history</pre></div></li>
+<li class="result"><time>0:16.5</time><div>Result of call 6 after 2.2 s<details><summary>Show 24,439 characters</summary><pre>Search PyPI
+Search
+Blog Docs Log in Register
+ruff 0.17.8
+An extremely fast Python linter and code formatter, written in Rust.
+pip install ruff
+Copy PIP instructions
+Description
+Release files
+Security
+Release history
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Release history
+Release notifications | RSS feed
+THIS RELEASE
+0.17.8
+Dec 17, 2026
+18 release files
+No provenance
+0.17.7
+Dec 10, 2026
+18 release files
+No provenance
+0.17.6
+Nov 19, 2026
+18 release files
+No provenance
+0.17.5
+Nov 12, 2026
+18 release files
+No provenance
+0.17.4
+Nov 6, 2026
+18 release files
+No provenance
+0.17.3
+Oct 27, 2026
+18 release files
+No provenance
+0.17.2
+Oct 23, 2026
+18 release files
+No provenance
+0.17.1
+Oct 15, 2026
+18 release files
+No provenance
+0.17.0
+Oct 10, 2026
+18 release files
+No provenance
+0.16.10
+Oct 1, 2026
+18 release files
+No provenance
+0.16.9
+Sep 25, 2026
+18 release files
+No provenance
+0.16.8
+Sep 16, 2026
+18 release files
+No provenance
+0.16.7
+Sep 10, 2026
+18 release files
+No provenance
+0.16.6
+Sep 3, 2026
+18 release files
+No provenance
+0.16.5
+Aug 27, 2026
+18 release files
+No provenance
+0.16.4
+Aug 20, 2026
+18 release files
+No provenance
+0.16.3
+Aug 13, 2026
+18 release files
+No provenance
+0.16.2
+Aug 7, 2026
+18 release files
+No provenance
+0.16.1
+Jul 31, 2026
+18 release files
+No provenance
+0.16.0
+Jul 24, 2026
+18 release files
+No provenance
+0.15.22
+Jul 16, 2026
+18 release files
+No provenance
+0.15.21
+Jul 10, 2026
+18 release files
+No provenance
+0.15.20
+Jun 25, 2026
+18 release files
+No provenance
+0.15.19
+Jun 24, 2026
+18 release files
+No provenance
+0.15.18
+Jun 18, 2026
+18 release files
+No provenance
+0.15.17
+Jun 11, 2026
+18 release files
+No provenance
+0.15.16
+Jun 4, 2026
+18 release files
+No provenance
+0.15.15
+May 28, 2026
+18 release files
+No provenance
+0.15.14
+May 21, 2026
+18 release files
+No provenance
+0.15.13
+May 14, 2026
+18 release files
+No provenance
+0.15.12
+Apr 24, 2026
+18 release files
+No provenance
+0.15.11
+Apr 17, 2026
+18 release files
+No provenance
+0.15.10
+Apr 9, 2026
+18 release files
+No provenance
+0.15.9
+Apr 2, 2026
+18 release files
+No provenance
+0.15.8
+Mar 27, 2026
+18 release files
+No provenance
+0.15.7
+Mar 19, 2026
+18 release files
+No provenance
+0.15.6
+Mar 13, 2026
+18 release files
+No provenance
+0.15.5
+Mar 6, 2026
+18 release files
+No provenance
+0.15.4
+Feb 27, 2026
+18 release files
+No provenance
+0.15.3
+Feb 26, 2026
+18 release files
+No provenance
+0.15.2
+Feb 20, 2026
+18 release files
+No provenance
+0.15.1
+Feb 13, 2026
+18 release files
+No provenance
+0.15.0
+Feb 3, 2026
+18 release files
+No provenance
+0.14.14
+Jan 23, 2026
+19 release files
+No provenance
+0.14.13
+Jan 16, 2026
+19 release files
+No provenance
+0.14.12
+Jan 15, 2026
+19 release files
+No provenance
+0.14.11
+Jan 9, 2026
+19 release files
+No provenance
+0.14.10
+Dec 19, 2025
+19 release files
+No provenance
+0.14.9
+Dec 12, 2025
+19 release files
+No provenance
+0.14.8
+Dec 4, 2025
+19 release files
+No provenance
+0.14.7
+Nov 29, 2025
+19 release files
+No provenance
+0.14.6
+Nov 21, 2025
+19 release files
+No provenance
+0.14.5
+Nov 14, 2025
+19 release files
+No provenance
+0.14.4
+Nov 7, 2025
+19 release files
+No provenance
+0.14.3
+Oct 31, 2025
+19 release files
+No provenance
+0.14.2
+Oct 24, 2025
+19 release files
+No provenance
+0.14.1
+Oct 16, 2025
+19 release files
+No provenance
+0.14.0
+Oct 7, 2025
+19 release files
+No provenance
+0.13.3
+Oct 3, 2025
+19 release files
+No provenance
+0.13.2
+Sep 25, 2025
+19 release files
+No provenance
+0.13.1
+Sep 19, 2025
+19 release files
+No provenance
+0.13.0
+Sep 10, 2025
+19 release files
+No provenance
+0.12.12
+Sep 4, 2025
+19 release files
+No provenance
+0.12.11
+Aug 28, 2025
+19 release files
+No provenance
+0.12.10
+Aug 21, 2025
+19 release files
+No provenance
+0.12.9
+Aug 14, 2025
+19 release files
+No provenance
+0.12.8
+Aug 8, 2025
+18 release files
+No provenance
+0.12.7
+Jul 30, 2025
+18 release files
+No provenance
+YANKED
+0.12.6
+Jul 30, 2025
+17 release files
+No provenance
+Yanked reason: This release was partially published and is missing a source distribution and GitHub release
+0.12.5
+Jul 24, 2025
+18 release files
+No provenance
+0.12.4
+Jul 17, 2025
+18 release files
+No provenance
+0.12.3
+Jul 11, 2025
+18 release files
+No provenance
+0.12.2
+Jul 3, 2025
+18 release files
+No provenance
+0.12.1
+Jun 27, 2025
+18 release files
+No provenance
+0.12.0
+Jun 17, 2025
+18 release files
+No provenance
+0.11.13
+Jun 6, 2025
+18 release files
+No provenance
+0.11.12
+May 29, 2025
+18 release files
+No provenance
+0.11.11
+May 23, 2025
+18 release files
+No provenance
+0.11.10
+May 15, 2025
+18 release files
+No provenance
+0.11.9
+May 9, 2025
+18 release files
+No provenance
+0.11.8
+May 1, 2025
+18 release files
+No provenance
+0.11.7
+Apr 25, 2025
+18 release files
+No provenance
+0.11.6
+Apr 17, 2025
+18 release files
+No provenance
+0.11.5
+Apr 10, 2025
+18 release files
+No provenance
+0.11.4
+Apr 4, 2025
+18 release files
+No provenance
+0.11.3
+Apr 3, 2025
+18 release files
+No provenance
+0.11.2
+Mar 21, 2025
+18 release files
+No provenance
+0.11.1
+Mar 20, 2025
+18 release files
+No provenance
+0.11.0
+Mar 14, 2025
+18 release files
+No provenance
+0.10.0
+Mar 14, 2025
+18 release files
+No provenance
+0.9.10
+Mar 7, 2025
+18 release files
+No provenance
+0.9.9
+Feb 28, 2025
+18 release files
+No provenance
+0.9.8
+Feb 27, 2025
+18 release files
+No provenance
+0.9.7
+Feb 20, 2025
+18 release files
+No provenance
+0.9.6
+Feb 10, 2025
+18 release files
+No provenance
+0.9.5
+Feb 7, 2025
+18 release files
+No provenance
+0.9.4
+Jan 30, 2025
+18 release files
+No provenance
+0.9.3
+Jan 24, 2025
+18 release files
+No provenance
+0.9.2
+Jan 16, 2025
+18 release files
+No provenance
+0.9.1
+Jan 11, 2025
+18 release files
+No provenance
+0.9.0
+Jan 9, 2025
+18 release files
+No provenance
+0.8.6
+Jan 4, 2025
+18 release files
+No provenance
+0.8.5
+Jan 2, 2025
+18 release files
+No provenance
+0.8.4
+Dec 19, 2024
+18 release files
+No provenance
+0.8.3
+Dec 12, 2024
+18 release files
+No provenance
+0.8.2
+Dec 5, 2024
+18 release files
+No provenance
+0.8.1
+Nov 29, 2024
+18 release files
+No provenance
+0.8.0
+Nov 22, 2024
+18 release files
+No provenance
+0.7.4
+Nov 15, 2024
+18 release files
+No provenance
+0.7.3
+Nov 8, 2024
+18 release files
+No provenance
+0.7.2
+Nov 1, 2024
+18 release files
+No provenance
+0.7.1
+Oct 24, 2024
+18 release files
+No provenance
+0.7.0
+Oct 17, 2024
+18 release files
+No provenance
+0.6.9
+Oct 4, 2024
+18 release files
+No provenance
+0.6.8
+Sep 26, 2024
+18 release files
+No provenance
+0.6.7
+Sep 21, 2024
+18 release files
+No provenance
+0.6.6
+Sep 20, 2024
+18 release files
+No provenance
+0.6.5
+Sep 13, 2024
+18 release files
+No provenance
+0.6.4
+Sep 5, 2024
+18 release files
+No provenance
+0.6.3
+Aug 29, 2024
+18 release files
+No provenance
+0.6.2
+Aug 22, 2024
+18 release files
+No provenance
+0.6.1
+Aug 16, 2024
+18 release files
+No provenance
+0.6.0
+Aug 15, 2024
+18 release files
+No provenance
+0.5.7
+Aug 8, 2024
+18 release files
+No provenance
+0.5.6
+Aug 2, 2024
+18 release files
+No provenance
+0.5.5
+Jul 25, 2024
+18 release files
+No provenance
+0.5.4
+Jul 20, 2024
+18 release files
+No provenance
+0.5.3
+Jul 18, 2024
+18 release files
+No provenance
+0.5.2
+Jul 14, 2024
+18 release files
+No provenance
+0.5.1
+Jul 5, 2024
+18 release files
+No provenance
+0.5.0
+Jun 27, 2024
+18 release files
+No provenance
+0.4.10
+Jun 20, 2024
+17 release files
+No provenance
+0.4.9
+Jun 14, 2024
+17 release files
+No provenance
+0.4.8
+Jun 5, 2024
+17 release files
+No provenance
+0.4.7
+Jun 1, 2024
+17 release files
+No provenance
+0.4.6
+May 29, 2024
+17 release files
+No provenance
+0.4.5
+May 23, 2024
+17 release files
+No provenance
+0.4.4
+May 9, 2024
+17 release files
+No provenance
+0.4.3
+May 4, 2024
+17 release files
+No provenance
+0.4.2
+Apr 25, 2024
+17 release files
+No provenance
+0.4.1
+Apr 19, 2024
+17 release files
+No provenance
+0.4.0
+Apr 19, 2024
+17 release files
+No provenance
+0.3.7
+Apr 12, 2024
+17 release files
+No provenance
+0.3.6
+Apr 11, 2024
+17 release files
+No provenance
+0.3.5
+Apr 1, 2024
+17 release files
+No provenance
+0.3.4
+Mar 22, 2024
+17 release files
+No provenance
+0.3.3
+Mar 15, 2024
+17 release files
+No provenance
+0.3.2
+Mar 9, 2024
+17 release files
+No provenance
+0.3.1
+Mar 7, 2024
+17 release files
+No provenance
+0.3.0
+Feb 29, 2024
+17 release files
+No provenance
+0.2.2
+Feb 18, 2024
+17 release files
+No provenance
+0.2.1
+Feb 6, 2024
+17 release files
+No provenance
+0.2.0
+Feb 2, 2024
+17 release files
+No provenance
+0.1.15
+Jan 30, 2024
+17 release files
+No provenance
+0.1.14
+Jan 20, 2024
+17 release files
+No provenance
+0.1.13
+Jan 12, 2024
+17 release files
+No provenance
+0.1.12
+Jan 12, 2024
+17 release files
+No provenance
+0.1.11
+Jan 3, 2024
+17 release files
+No provenance
+0.1.10
+Jan 2, 2024
+17 release files
+No provenance
+0.1.9
+Dec 22, 2023
+17 release files
+No provenance
+0.1.8
+Dec 14, 2023
+17 release files
+No provenance
+0.1.7
+Dec 5, 2023
+17 release files
+No provenance
+0.1.6
+Nov 18, 2023
+17 release files
+No provenance
+0.1.5
+Nov 9, 2023
+17 release files
+No provenance
+0.1.4
+Nov 4, 2023
+17 release files
+No provenance
+0.1.3
+Oct 27, 2023
+17 release files
+No provenance
+0.1.2
+Oct 24, 2023
+17 release files
+No provenance
+0.1.1
+Oct 20, 2023
+17 release files
+No provenance
+0.1.0
+Oct 17, 2023
+17 release files
+No provenance
+0.0.292
+Oct 2, 2023
+17 release files
+No provenance
+0.0.291
+Sep 22, 2023
+17 release files
+No provenance
+0.0.290
+Sep 16, 2023
+17 release files
+No provenance
+0.0.289
+Sep 12, 2023
+17 release files
+No provenance
+0.0.288
+Sep 11, 2023
+17 release files
+No provenance
+0.0.287
+Sep 1, 2023
+17 release files
+No provenance
+0.0.286
+Aug 26, 2023
+17 release files
+No provenance
+0.0.285
+Aug 18, 2023
+17 release files
+No provenance
+0.0.284
+Aug 10, 2023
+17 release files
+No provenance
+0.0.283
+Aug 9, 2023
+17 release files
+No provenance
+0.0.282
+Aug 1, 2023
+17 release files
+No provenance
+0.0.281
+Jul 31, 2023
+17 release files
+No provenance
+0.0.280
+Jul 22, 2023
+17 release files
+No provenance
+0.0.279
+Jul 22, 2023
+17 release files
+No provenance
+0.0.278
+Jul 12, 2023
+17 release files
+No provenance
+0.0.277
+Jul 5, 2023
+17 release files
+No provenance
+0.0.276
+Jul 4, 2023
+17 release files
+No provenance
+0.0.275
+Jun 22, 2023
+17 release files
+No provenance
+0.0.274
+Jun 21, 2023
+17 release files
+No provenance
+0.0.273
+Jun 21, 2023
+17 release files
+No provenance
+0.0.272
+Jun 8, 2023
+17 release files
+No provenance
+0.0.271
+Jun 7, 2023
+17 release files
+No provenance
+0.0.270
+May 25, 2023
+17 release files
+No provenance
+0.0.269
+May 19, 2023
+17 release files
+No provenance
+0.0.267
+May 13, 2023
+17 release files
+No provenance
+YANKED
+0.0.266
+May 12, 2023
+17 release files
+No provenance
+Yanked reason: Issue with importing Ruff as a module
+0.0.265
+May 5, 2023
+17 release files
+No provenance
+0.0.264
+May 2, 2023
+17 release files
+No provenance
+0.0.263
+Apr 25, 2023
+17 release files
+No provenance
+0.0.262
+Apr 20, 2023
+17 release files
+No provenance
+0.0.261
+Apr 5, 2023
+17 release files
+No provenance
+0.0.260
+Mar 30, 2023
+17 release files
+No provenance
+0.0.259
+Mar 24, 2023
+17 release files
+No provenance
+YANKED
+0.0.258
+Mar 23, 2023
+17 release files
+No provenance
+0.0.257
+Mar 18, 2023
+17 release files
+No provenance
+0.0.256
+Mar 15, 2023
+17 release files
+No provenance
+0.0.255
+Mar 14, 2023
+17 release files
+No provenance
+0.0.254
+Mar 4, 2023
+17 release files
+No provenance
+0.0.253
+Feb 27, 2023
+17 release files
+No provenance
+0.0.252
+Feb 23, 2023
+17 release files
+No provenance
+0.0.251
+Feb 22, 2023
+17 release files
+No provenance
+0.0.250
+Feb 22, 2023
+17 release files
+No provenance
+0.0.249
+Feb 21, 2023
+17 release files
+No provenance
+0.0.248
+Feb 19, 2023
+17 release files
+No provenance
+0.0.247
+Feb 16, 2023
+17 release files
+No provenance
+0.0.246
+Feb 13, 2023
+16 release files
+No provenance
+0.0.245
+Feb 11, 2023
+16 release files
+No provenance
+0.0.244
+Feb 9, 2023
+16 release files
+No provenance
+0.0.243
+Feb 7, 2023
+16 release files
+No provenance
+0.0.242
+Feb 7, 2023
+16 release files
+No provenance
+0.0.241
+Feb 4, 2023
+16 release files
+No provenance
+0.0.240
+Feb 2, 2023
+16 release files
+No provenance
+0.0.239
+Feb 1, 2023
+16 release files
+No provenance
+0.0.238
+Jan 31, 2023
+16 release files
+No provenance
+0.0.237
+Jan 28, 2023
+16 release files
+No provenance
+0.0.236
+Jan 27, 2023
+16 release files
+No provenance
+0.0.235
+Jan 26, 2023
+16 release files
+No provenance
+0.0.234
+Jan 26, 2023
+16 release files
+No provenance
+0.0.233
+Jan 24, 2023
+16 release files
+No provenance
+0.0.231
+Jan 24, 2023
+16 release files
+No provenance
+0.0.230
+Jan 23, 2023
+16 release files
+No provenance
+0.0.229
+Jan 22, 2023
+16 release files
+No provenance
+0.0.228
+Jan 21, 2023
+16 release files
+No provenance
+0.0.227
+Jan 20, 2023
+16 release files
+No provenance
+0.0.226
+Jan 19, 2023
+16 release files
+No provenance
+0.0.225
+Jan 18, 2023
+16 release files
+No provenance
+0.0.224
+Jan 17, 2023
+16 release files
+No provenance
+0.0.223
+Jan 16, 2023
+16 release files
+No provenance
+0.0.222
+Jan 15, 2023
+16 release files
+No provenance
+0.0.221
+Jan 14, 2023
+16 release files
+No provenance
+0.0.220
+Jan 13, 2023
+16 release files
+No provenance
+0.0.219
+Jan 12, 2023
+16 release files
+No provenance
+0.0.218
+Jan 11, 2023
+16 release files
+No provenance
+0.0.217
+Jan 10, 2023
+16 release files
+No provenance
+0.0.216
+Jan 10, 2023
+16 release files
+No provenance
+0.0.215
+Jan 8, 2023
+16 release files
+No provenance
+0.0.214
+Jan 8, 2023
+16 release files
+No provenance
+0.0.213
+Jan 7, 2023
+16 release files
+No provenance
+0.0.212
+Jan 6, 2023
+16 release files
+No provenance
+0.0.211
+Jan 5, 2023
+16 release files
+No provenance
+0.0.210
+Jan 4, 2023
+16 release files
+No provenance
+0.0.209
+Jan 3, 2023
+16 release files
+No provenance
+0.0.208
+Jan 3, 2023
+16 release files
+No provenance
+0.0.207
+Jan 3, 2023
+16 release files
+No provenance
+0.0.206
+Jan 2, 2023
+16 release files
+No provenance
+0.0.205
+Jan 1, 2023
+16 release files
+No provenance
+0.0.204
+Dec 31, 2022
+16 release files
+No provenance
+0.0.203
+Dec 31, 2022
+16 release files
+No provenance
+0.0.202
+Dec 30, 2022
+16 release files
+No provenance
+0.0.201
+Dec 30, 2022
+16 release files
+No provenance
+0.0.200
+Dec 30, 2022
+16 release files
+No provenance
+0.0.199
+Dec 29, 2022
+16 release files
+No provenance
+0.0.198
+Dec 28, 2022
+16 release files
+No provenance
+0.0.196
+Dec 28, 2022
+16 release files
+No provenance
+0.0.195
+Dec 27, 2022
+16 release files
+No provenance
+0.0.194
+Dec 26, 2022
+16 release files
+No provenance
+0.0.193
+Dec 25, 2022
+16 release files
+No provenance
+0.0.192
+Dec 23, 2022
+16 release files
+No provenance
+0.0.191
+Dec 22, 2022
+16 release files
+No provenance
+0.0.190
+Dec 22, 2022
+16 release files
+No provenance
+0.0.189
+Dec 21, 2022
+16 release files
+No provenance
+0.0.188
+Dec 19, 2022
+16 release files
+No provenance
+0.0.187
+Dec 19, 2022
+16 release files
+No provenance
+0.0.186
+Dec 19, 2022
+16 release files
+No provenance
+0.0.185
+Dec 17, 2022
+16 release files
+No provenance
+0.0.184
+Dec 17, 2022
+16 release files
+No provenance
+0.0.183
+Dec 16, 2022
+16 release files
+No provenance
+0.0.182
+Dec 15, 2022
+16 release files
+No provenance
+0.0.181
+Dec 15, 2022
+16 release files
+No provenance
+0.0.180
+Dec 15, 2022
+16 release files
+No provenance
+0.0.178
+Dec 13, 2022
+16 release files
+No provenance
+0.0.177
+Dec 12, 2022
+16 release files
+No provenance
+0.0.176
+Dec 11, 2022
+16 release files
+No provenance
+0.0.175
+Dec 11, 2022
+16 release files
+No provenance
+0.0.174
+Dec 10, 2022
+16 release files
+No provenance
+0.0.173
+Dec 10, 2022
+16 release files
+No provenance
+0.0.172
+Dec 10, 2022
+16 release files
+No provenance
+0.0.171
+Dec 9, 2022
+16 release files
+No provenance
+0.0.170
+Dec 9, 2022
+16 release files
+No provenance
+0.0.169
+Dec 8, 2022
+16 release files
+No provenance
+0.0.168
+Dec 8, 2022
+16 release files
+No provenance
+0.0.167
+Dec 7, 2022
+16 release files
+No provenance
+0.0.166
+Dec 7, 2022
+16 release files
+No provenance
+0.0.165
+Dec 6, 2022
+16 release files
+No provenance
+0.0.164
+Dec 6, 2022
+16 release files
+No provenance
+0.0.163
+Dec 6, 2022
+16 release files
+No provenance
+0.0.162
+Dec 6, 2022
+16 release files
+No provenance
+0.0.161
+Dec 6, 2022
+16 release files
+No provenance
+0.0.160
+Dec 5, 2022
+16 release files
+No provenance
+0.0.159
+Dec 5, 2022
+16 release files
+No provenance
+0.0.158
+Dec 5, 2022
+16 release files
+No provenance
+0.0.157
+Dec 5, 2022
+16 release files
+No provenance
+0.0.156
+Dec 4, 2022
+16 release files
+No provenance
+0.0.155
+Dec 4, 2022
+16 release files
+No provenance
+0.0.154
+Dec 4, 2022
+16 release files
+No provenance
+0.0.153
+Dec 4, 2022
+16 release files
+No provenance
+0.0.152
+Dec 3, 2022
+16 release files
+No provenance
+0.0.151
+Dec 2, 2022
+16 release files
+No provenance
+0.0.150
+Dec 2, 2022
+16 release files
+No provenance
+0.0.149
+Nov 30, 2022
+16 release files
+No provenance
+0.0.148
+Nov 30, 2022
+16 release files
+No provenance
+0.0.146
+Nov 29, 2022
+16 release files
+No provenance
+0.0.145
+Nov 29, 2022
+16 release files
+No provenance
+0.0.144
+Nov 29, 2022
+16 release files
+No provenance
+0.0.143
+Nov 29, 2022
+16 release files
+No provenance
+0.0.142
+Nov 28, 2022
+16 release files
+No provenance
+0.0.141
+Nov 27, 2022
+16 release files
+No provenance
+0.0.140
+Nov 27, 2022
+16 release files
+No provenance
+0.0.139
+Nov 26, 2022
+16 release files
+No provenance
+0.0.138
+Nov 25, 2022
+16 release files
+No provenance
+0.0.137
+Nov 24, 2022
+16 release files
+No provenance
+0.0.135
+Nov 23, 2022
+16 release files
+No provenance
+0.0.134
+Nov 23, 2022
+16 release files
+No provenance
+0.0.133
+Nov 22, 2022
+16 release files
+No provenance
+0.0.132
+Nov 21, 2022
+16 release files
+No provenance
+0.0.131
+Nov 21, 2022
+16 release files
+No provenance
+0.0.130
+Nov 20, 2022
+16 release files
+No provenance
+0.0.129
+Nov 20, 2022
+16 release files
+No provenance
+0.0.128
+Nov 19, 2022
+16 release files
+No provenance
+0.0.127
+Nov 19, 2022
+16 release files
+No provenance
+0.0.126
+Nov 18, 2022
+16 release files
+No provenance
+0.0.125
+Nov 17, 2022
+16 release files
+No provenance
+0.0.124
+Nov 16, 2022
+16 release files
+No provenance
+0.0.123
+Nov 16, 2022
+16 release files
+No provenance
+0.0.122
+Nov 16, 2022
+16 release files
+No provenance
+0.0.121
+Nov 16, 2022
+16 release files
+No provenance
+0.0.120
+Nov 15, 2022
+16 release files
+No provenance
+0.0.119
+Nov 15, 2022
+16 release files
+No provenance
+0.0.118
+Nov 15, 2022
+16 release files
+No provenance
+0.0.117
+Nov 14, 2022
+16 release files
+No provenance
+0.0.116
+Nov 14, 2022
+16 release files
+No provenance
+0.0.114
+Nov 12, 2022
+16 release files
+No provenance
+0.0.113
+Nov 12, 2022
+16 release files
+No provenance
+0.0.112
+Nov 12, 2022
+16 release files
+No provenance
+0.0.111
+Nov 11, 2022
+16 release files
+No provenance
+0.0.110
+Nov 11, 2022
+16 release files
+No provenance
+0.0.109
+Nov 10, 2022
+16 release files
+No provenance
+0.0.108
+Nov 9, 2022
+16 release files
+No provenance
+0.0.107
+Nov 8, 2022
+16 release files
+No provenance
+0.0.106
+Nov 8, 2022
+16 release files
+No provenance
+0.0.105
+Nov 7, 2022
+16 release files
+No provenance
+0.0.104
+Nov 7, 2022
+16 release files
+No provenance
+0.0.103
+Nov 6, 2022
+16 release files
+No provenance
+0.0.102
+Nov 6, 2022
+16 release files
+No provenance
+0.0.100
+Nov 4, 2022
+16 release files
+No provenance
+0.0.99
+Nov 3, 2022
+16 release files
+No provenance
+0.0.98
+Nov 3, 2022
+16 release files
+No provenance
+0.0.97
+Nov 3, 2022
+16 release files
+No provenance
+0.0.96
+Nov 3, 2022
+16 release files
+No provenance
+0.0.95
+Nov 2, 2022
+16 release files
+No provenance
+0.0.94
+Nov 2, 2022
+16 release files
+No provenance
+0.0.93
+Oct 31, 2022
+16 release files
+No provenance
+0.0.92
+Oct 31, 2022
+16 release files
+No provenance
+0.0.91
+Oct 30, 2022
+16 release files
+No provenance
+0.0.90
+Oct 30, 2022
+16 release files
+No provenance
+0.0.89
+Oct 30, 2022
+16 release files
+No provenance
+0.0.88
+Oct 29, 2022
+16 release files
+No provenance
+0.0.86
+Oct 28, 2022
+16 release files
+No provenance
+0.0.85
+Oct 27, 2022
+16 release files
+No provenance
+0.0.84
+Oct 26, 2022
+16 release files
+No provenance
+0.0.83
+Oct 26, 2022
+16 release files
+No provenance
+0.0.82
+Oct 21, 2022
+16 release files
+No provenance
+0.0.81
+Oct 18, 2022
+16 release files
+No provenance
+0.0.80
+Oct 18, 2022
+16 release files
+No provenance
+0.0.79
+Oct 17, 2022
+16 release files
+No provenance
+0.0.78
+Oct 17, 2022
+16 release files
+No provenance
+0.0.77
+Oct 16, 2022
+16 release files
+No provenance
+0.0.76
+Oct 16, 2022
+16 release files
+No provenance
+0.0.75
+Oct 15, 2022
+16 release files
+No provenance
+0.0.74
+Oct 14, 2022
+16 release files
+No provenance
+0.0.73
+Oct 14, 2022
+16 release files
+No provenance
+0.0.72
+Oct 13, 2022
+16 release files
+No provenance
+0.0.71
+Oct 13, 2022
+16</pre><p>Cut here. The .jsonl file has the full text.</p></details></div></li>
+<li class="turn"><time>0:18.7</time><div>Model turn 5: 26,310 input tokens, 13,784 of them cached</div></li>
+<li class="call"><time>0:18.7</time><div><strong>Call 7: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/polars/&quot;
+}</pre></div></li>
+<li class="call"><time>0:19.0</time><div><strong>Call 8: selenium: get_element_text</strong><pre>{
+  &quot;by&quot;: &quot;tag&quot;,
+  &quot;value&quot;: &quot;body&quot;
+}</pre></div></li>
+<li class="result"><time>0:23.7</time><div>Result of call 7 after 5.0 s<pre>Navigated to https://pypi.org/project/polars/</pre></div></li>
+<li class="result"><time>0:24.2</time><div>Result of call 8 after 5.2 s<details><summary>Show 6,283 characters</summary><pre>Search PyPI
+Search
+Blog Docs Log in Register
+polars 2.2.0
+Blazingly fast DataFrame library
+pip install polars
+Copy PIP instructions
+Description
+Release files
+Security
+Release history
+Documentation: Python - Rust - Node.js - R - SQL | Agents: Skill - MCP | User guide | Discord
+Polars: Extremely fast Query Engine for DataFrames and SQL
+Polars is an analytical query engine written in Rust. Write your queries with the DataFrame API, in SQL, or mix both: they run through the same optimizer and the same engine. It is designed to be fast, easy to use and expressive. Key features are:
+Fast: written from the ground up in Rust with multi-threaded, vectorized (SIMD) execution
+Spill to disk: Operations that exceed available RAM can spill to disk
+Expressive API: compose complex queries with powerful expressions
+Extensible: extend Polars natively with custom code through I/O and Expression plugins
+GPU support: optionally accelerate queries on NVIDIA GPUs
+Interoperable: uses the Apache Arrow Columnar Format for zero-copy data sharing
+To learn more, read the user guide.
+Polars in action
+DataFrame API
+Queries are composed from expressions or SQL. This lazy query gets optimized out of the box and runs in parallel across all available cores:
+import polars as pl
+
+df = (
+    pl.scan_parquet(&quot;orders.parquet&quot;)
+    .filter(pl.col(&quot;status&quot;) == &quot;shipped&quot;)
+    .group_by(&quot;customer_id&quot;)
+    .agg(
+        pl.col(&quot;amount&quot;).sum().alias(&quot;total&quot;),
+        pl.len().alias(&quot;n_orders&quot;),
+    )
+    .sort(&quot;total&quot;, descending=True)
+    .collect()
+)
+SQL
+import polars as pl
+
+df = pl.sql(&quot;&quot;&quot;
+    WITH totals AS (
+        SELECT customer_id, SUM(amount) AS total, COUNT(*) AS n_orders
+        FROM read_parquet(&#39;orders.parquet&#39;)
+        WHERE status = &#39;shipped&#39;
+        GROUP BY customer_id
+    )
+    SELECT c.name, t.total, t.n_orders, RANK() OVER (ORDER BY t.total DESC) AS rank
+    FROM totals t
+    JOIN read_parquet(&#39;customers.parquet&#39;) c USING (customer_id)
+    ORDER BY t.total DESC
+&quot;&quot;&quot;).collect()
+Mix both
+DataFrames and LazyFrames in scope can be queried by name, and the result of a SQL query is a regular LazyFrame, so you can switch between SQL and expressions freely:
+orders = pl.scan_parquet(&quot;orders.parquet&quot;)
+
+df = (
+    pl.sql(&quot;SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id&quot;)
+    .filter(pl.col(&quot;total&quot;) &gt; 1_000)
+    .collect()
+)
+Read more in the SQL user guide.
+Performance
+Polars is very fast. In fact, it is one of the best performing query engines available, for both DataFrame and SQL workloads. See the PDS-H benchmarks results.
+Installation
+Python
+Install the latest Polars version with:
+pip install polars
+See the User Guide for more details on optional dependencies
+Compile Polars from source
+Check the Installation guide for more advanced installations. For example when you expect more than 2^32 (~4.2 billion) rows, run on an old CPU (e.g. dating from before 2011), or on an x86-64 build of Python on Apple Silicon under Rosetta.
+Contributing
+Want to contribute? Read our contributing guide and check the issue tracker for accepted issues.
+Contributors new to the codebase can look for the good first issue label to get familiar with the project.
+You can join the Polars Discord server for any help along the way.
+Distributed Polars
+Running into hardware limitations executing your queries? Read how you can horizontally scale your Polars query on a cluster.
+License
+Polars is licensed under the MIT License (SPDX: MIT).
+Project links
+Data verified by PyPI on Nov 24, 2026
+Changelog
+Repository
+Documentation
+Homepage
+Key dates
+PyPI data
+Released: Nov 24, 2026
+LATEST RELEASE
+3 maintainers
+PyPI data
+carnarez
+c-peters
+ritchie46
+Credits
+Author: Ritchie Vink
+GitHub Statistics
+Data verified by PyPI on Nov 24, 2026
+Provenance
+Data verified by PyPI on Nov 24, 2026
+Full provenance
+Both files in this release have provenance metadata.
+View provenance details
+License
+MIT License (Copyright (c) 2025 Ritchie Vink)
+Requires
+Python &gt;=3.11
+Provides Extra
+rt64 rtcompat polars-cloud polars-nanook numpy pandas pyarrow pydantic calamine openpyxl xlsx2csv xlsxwriter excel adbc connectorx sqlalchemy database fsspec deltalake iceberg async cloudpickle graph plot style timezone gpu all
+Tags
+dataframe arrow out-of-core
+Classifiers
+Development Status
+5 - Production/Stable
+Environment
+Console
+Intended Audience
+Science/Research
+License
+OSI Approved :: MIT License
+Operating System
+OS Independent
+Programming Language
+Python
+Python :: 3
+Python :: 3 :: Only
+Python :: 3.11
+Python :: 3.12
+Python :: 3.13
+Python :: 3.14
+Rust
+Topic
+Scientific/Engineering
+Typing
+Typed
+
+
+
+
+
+
+PyPI
+Developed and maintained by the Python Software Foundation and Python community, for the Python community.
+Status: Service Under Maintenance
+Donate today!
+Help
+PyPI documentation
+Getting help
+Installing packages
+Uploading packages
+Packaging user guide
+About PyPI
+PyPI blog
+Infrastructure dashboard
+Statistics
+Logos &amp; trademarks
+Our sponsors
+Contributing to PyPI
+Bugs and feedback
+Contribute on GitHub
+Translate PyPI
+Sponsor PyPI
+Development credits
+Using PyPI
+Terms of Service
+Report security issue
+Code of conduct
+Privacy Notice
+Acceptable Use Policy
+Anthropic, PBC
+Visionary sponsor
+Bloomberg
+Visionary sponsor
+Hudson River Trading
+Visionary sponsor
+Meta
+Visionary sponsor
+NVIDIA
+Visionary sponsor
+Microsoft
+Sustainability sponsor
+Depot
+Continuous Integration
+AWS
+Cloud computing and Security Sponsor
+Datadog
+Monitoring
+Fastly
+CDN
+Google
+Download Analytics
+Sentry
+Error logging
+StatusPage
+Status page
+&quot;PyPI&quot;, &quot;Python Package Index&quot;, and the blocks logos are registered trademarks of the Python Software Foundation. © 2026 Python Software Foundation Site map Deployed from 7dc1510
+Minimize
+🚀🚀🚀 YOU&#39;RE ABSOLUTELY RIGHT!
+This banner is not just cringe—it&#39;s ___
+blank
+. Here&#39;s the kicker…
+The Python Software Foundation (PSF) is the charity (run by humans!) supporting the Python community and protecting the Python programming language. Help the PSF keep Python free, forever, for everyone.
+If Python has given you joy or helped you solve a problem in the last year, please pay it forward and donate $10 today. And that changes everything 😉
+DONATE TODAY (GREAT CHOICE!)
+(OPENS IN A NEW TAB)
+This banner ends December 31 (3 days left).
+Dismiss for 7 days
+I already donated, hide this</pre></details></div></li>
+<li class="turn"><time>0:26.7</time><div>Model turn 6: 29,245 input tokens, 26,308 of them cached</div></li>
+<li class="call"><time>0:26.7</time><div><strong>Call 9: selenium: close_session</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:26.8</time><div>Result of call 9 after 0.1 s<pre>Browser session chrome_1798551999950 closed</pre></div></li>
+<li class="turn"><time>0:29.0</time><div>Model turn 7: 29,398 input tokens, 29,243 of them cached</div></li>
+<li class="end"><time>0:29.0</time><div><strong>Final answer</strong><pre>boto3 published its latest stable version most recently. These are the release dates shown on PyPI:
+
+| Package | Latest stable version | Released |
+|---|---|---|
+| boto3 | 1.45.9 | Dec 29, 2026 |
+| ruff | 0.17.8 | Dec 17, 2026 |
+| polars | 2.2.0 | Nov 24, 2026 |
+
+The dates are far enough apart that release times don&#39;t affect the result.
+
+ANSWER: boto3 1.45.9
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:29.0</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected boto3 1.45.9</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

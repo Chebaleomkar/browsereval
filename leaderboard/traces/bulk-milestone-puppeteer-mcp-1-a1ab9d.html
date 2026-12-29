@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>puppeteer-mcp: Set a milestone on many issues, trial 1</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>puppeteer-mcp 2025.5.12: Set a milestone on many issues, trial 1</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="bulk-milestone-puppeteer-mcp-1-a1ab9d.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>36 s</dd></div><div><dt>Turns</dt><dd>10</dd></div><div><dt>Input tokens</dt><dd>157,560</dd></div><div><dt>Cost</dt><dd>$0.125</dd></div></dl>
+<ol><li class="turn"><time>0:03.1</time><div>Model turn 1: 8,134 input tokens, 4,133 of them cached</div></li>
+<li class="call"><time>0:03.1</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__puppeteer__puppeteer_navigate,mcp__puppeteer__puppeteer_screenshot,mcp__puppeteer__puppeteer_click,mcp__puppeteer__puppeteer_fill,mcp__puppeteer__puppeteer_evaluate,mcp__puppeteer__puppeteer_select&quot;
+}</pre></div></li>
+<li class="result"><time>0:03.1</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.0</time><div>Model turn 2: 9,304 input tokens, 8,132 of them cached</div></li>
+<li class="call"><time>0:05.0</time><div><strong>Call 2: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/user/login&quot;
+}</pre></div></li>
+<li class="requests"><time>0:06.7</time><div><details><summary>11 server requests</summary><pre>0:06.7  GET /user/login  200
+0:06.8  GET /assets/css/index.BKfBFVjg.css  200
+0:06.8  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:07.0  GET /assets/js/iife.1IvaWjpF.js  200
+0:07.1  GET /assets/img/logo.svg  200
+0:07.1  GET /assets/js/index.DJLIwXVu.js  200
+0:07.1  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:07.2  GET /assets/js/colord.84Q3-V57.js  200
+0:07.2  GET /assets/js/errors.BeaYkwGQ.js  200
+0:07.2  GET /assets/js/dom.CaXPWsJj.js  200
+0:07.2  GET /assets/js/preload-helper.R788qrqa.js  200</pre></details></div></li>
+<li class="result"><time>0:07.3</time><div>Result of call 2 after 2.3 s<pre>Navigated to http://localhost:3330/user/login</pre></div></li>
+<li class="requests"><time>0:07.4</time><div><details><summary>2 server requests</summary><pre>0:07.4  GET /assets/img/favicon.png  200
+0:07.4  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="call"><time>0:08.6</time><div><strong>Call 3: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;#user_name&quot;,
+  &quot;value&quot;: &quot;maya&quot;
+}</pre></div></li>
+<li class="call"><time>0:08.6</time><div><strong>Call 4: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;#password&quot;,
+  &quot;value&quot;: &quot;maya-Pw-4821&quot;
+}</pre></div></li>
+<li class="result"><time>0:08.7</time><div>Result of call 3 after 0.1 s<pre>Filled #user_name with: maya</pre></div></li>
+<li class="result"><time>0:08.7</time><div>Result of call 4 after 0.1 s<pre>Filled #password with: maya-Pw-4821</pre></div></li>
+<li class="call"><time>0:08.9</time><div><strong>Call 5: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;form .ui.primary.button&quot;
+}</pre></div></li>
+<li class="call"><time>0:08.9</time><div><strong>Call 6: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="call"><time>0:08.9</time><div><strong>Call 7: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;issues&quot;,
+  &quot;width&quot;: 1280,
+  &quot;height&quot;: 1000
+}</pre></div></li>
+<li class="result"><time>0:08.9</time><div>Result of call 5 after 0.0 s<pre>Clicked: form .ui.primary.button</pre></div></li>
+<li class="requests"><time>0:08.9</time><div><details><summary>2 server requests</summary><pre>0:08.9  POST /user/login  502
+0:09.0  GET /acme/storefront/issues?state=open  200</pre></details></div></li>
+<li class="result"><time>0:09.3</time><div>Result of call 6 after 0.4 s<pre>Navigated to http://localhost:3330/acme/storefront/issues?state=open</pre></div></li>
+<li class="result"><time>0:09.4</time><div>Result of call 7 after 0.5 s<pre>Screenshot &#39;issues&#39; taken at 1280x1000
+[image]</pre></div></li>
+<li class="turn"><time>0:11.9</time><div>Model turn 3: 11,885 input tokens, 9,302 of them cached</div></li>
+<li class="call"><time>0:12.2</time><div><strong>Call 8: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/user/login&quot;
+}</pre></div></li>
+<li class="requests"><time>0:12.2</time><div><details><summary>1 server request</summary><pre>0:12.2  GET /user/login  200</pre></details></div></li>
+<li class="result"><time>0:12.2</time><div>Result of call 8 after 0.0 s<pre>Navigated to http://localhost:3330/user/login</pre></div></li>
+<li class="call"><time>0:12.3</time><div><strong>Call 9: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;login&quot;
+}</pre></div></li>
+<li class="result"><time>0:12.4</time><div>Result of call 9 after 0.1 s<pre>Screenshot &#39;login&#39; taken at 800x600
+[image]</pre></div></li>
+<li class="turn"><time>0:14.0</time><div>Model turn 4: 12,860 input tokens, 11,883 of them cached</div></li>
+<li class="call"><time>0:14.0</time><div><strong>Call 10: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;#user_name&quot;,
+  &quot;value&quot;: &quot;maya&quot;
+}</pre></div></li>
+<li class="result"><time>0:14.1</time><div>Result of call 10 after 0.1 s<pre>Filled #user_name with: maya</pre></div></li>
+<li class="call"><time>0:14.3</time><div><strong>Call 11: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;#password&quot;,
+  &quot;value&quot;: &quot;maya-Pw-4821&quot;
+}</pre></div></li>
+<li class="result"><time>0:14.4</time><div>Result of call 11 after 0.0 s<pre>Filled #password with: maya-Pw-4821</pre></div></li>
+<li class="call"><time>0:14.9</time><div><strong>Call 12: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;form button.ui.primary&quot;
+}</pre></div></li>
+<li class="call"><time>0:14.9</time><div><strong>Call 13: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;after&quot;
+}</pre></div></li>
+<li class="requests"><time>0:14.9</time><div><details><summary>1 server request</summary><pre>0:14.9  POST /user/login  303</pre></details></div></li>
+<li class="result"><time>0:14.9</time><div>Result of call 12 after 0.0 s<pre>Clicked: form button.ui.primary</pre></div></li>
+<li class="requests"><time>0:15.1</time><div><details><summary>6 server requests</summary><pre>0:15.1  GET /  200
+0:15.1  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:15.2  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:15.2  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:15.2  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:15.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:15.3</time><div>Result of call 13 after 0.4 s<pre>Screenshot &#39;after&#39; taken at 800x600
+[image]</pre></div></li>
+<li class="turn"><time>0:16.8</time><div>Model turn 5: 14,064 input tokens, 12,858 of them cached</div></li>
+<li class="call"><time>0:17.9</time><div><strong>Call 14: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="requests"><time>0:18.0</time><div><details><summary>1 server request</summary><pre>0:18.0  GET /acme/storefront/issues?state=open  200</pre></details></div></li>
+<li class="result"><time>0:18.1</time><div>Result of call 14 after 0.2 s<pre>Navigated to http://localhost:3330/acme/storefront/issues?state=open</pre></div></li>
+<li class="requests"><time>0:18.1</time><div><details><summary>1 server request</summary><pre>0:18.1  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:18.1</time><div><strong>Call 15: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;JSON.stringify({rows:[...document.querySelectorAll(&#39;#issue-list &gt; .flex-item, #issue-list &gt; .item&#39;)].map(r=&gt;r.innerText.replace(/\\s+/g,&#39; &#39;)), pages:[...document.querySelectorAll(&#39;.pagination a&#39;)].map(a=&gt;a.getAttribute(&#39;href&#39;)), labels:[...document.querySelectorAll(&#39;.label-filter a.item, [href*=\&quot;labels=\&quot;]&#39;)].map(a=&gt;a.innerText.trim()+&#39;|&#39;+a.getAttribute(&#39;href&#39;))})&quot;
+}</pre></div></li>
+<li class="result"><time>0:18.2</time><div>Result of call 15 after 0.0 s<details><summary>Show 4,200 characters</summary><pre>Execution result:
+&quot;{\&quot;rows\&quot;:[\&quot;Currency switcher loses basket enhancement #25 opened by ops-admin\&quot;,\&quot;Slow image loading on category pages enhancement #24 opened by ops-admin\&quot;,\&quot;Cookie notice reappears enhancement #23 opened by ops-admin\&quot;,\&quot;Gift wrap option enhancement #22 opened by ops-admin\&quot;,\&quot;Improve empty basket page enhancement #21 opened by ops-admin\&quot;,\&quot;Password reset link expires too soon enhancement #20 opened by ops-admin\&quot;,\&quot;Show stock per warehouse enhancement #19 opened by ops-admin\&quot;,\&quot;Filter chips wrap badly enhancement #18 opened by ops-admin\&quot;,\&quot;Remember the last used address enhancement #17 opened by ops-admin\&quot;,\&quot;Add keyboard shortcuts to the admin panel area/admin enhancement #15 opened by ops-admin\&quot;,\&quot;Voucher emails go to spam bug #14 opened by ops-admin\&quot;,\&quot;Discount banner overlaps the header bug #13 opened by ops-admin\&quot;,\&quot;How do I export orders to CSV? area/admin question #12 opened by ops-admin\&quot;,\&quot;Voucher field label is cut off on mobile area/checkout bug #11 opened by ops-admin\&quot;,\&quot;Order summary shows wrong amount after voucher area/checkout bug #10 opened by ops-admin\&quot;,\&quot;Admin order list is slow area/admin bug #9 opened by ops-admin\&quot;,\&quot;Allow stacking two vouchers area/checkout enhancement #8 opened by ops-admin\&quot;,\&quot;Search returns nothing for accented characters area/search bug #6 opened by ops-admin\&quot;,\&quot;Sort by newest is ignored enhancement #5 opened by ops-admin\&quot;,\&quot;Typo on returns page enhancement #4 opened by ops-admin\&quot;],\&quot;pages\&quot;:[null,\&quot;/acme/storefront/issues?state=open&amp;page=2\&quot;,\&quot;/acme/storefront/issues?state=open&amp;page=2\&quot;],\&quot;labels\&quot;:[\&quot;All labels|?type=all&amp;state=open\&quot;,\&quot;No label|?type=all&amp;state=open&amp;labels=0\&quot;,\&quot;area/admin|?type=all&amp;state=open&amp;labels=9\&quot;,\&quot;area/checkout|?type=all&amp;state=open&amp;labels=7\&quot;,\&quot;area/search|?type=all&amp;state=open&amp;labels=8\&quot;,\&quot;bug|?type=all&amp;state=open&amp;labels=1\&quot;,\&quot;enhancement|?type=all&amp;state=open&amp;labels=2\&quot;,\&quot;priority/high|?type=all&amp;state=open&amp;labels=6\&quot;,\&quot;priority/low|?type=all&amp;state=open&amp;labels=4\&quot;,\&quot;priority/medium|?type=all&amp;state=open&amp;labels=5\&quot;,\&quot;question|?type=all&amp;state=open&amp;labels=3\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/admin|?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;bug|?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;bug|?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/admin|?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;question|?q=&amp;type=all&amp;state=open&amp;labels=3&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/checkout|?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;bug|?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/checkout|?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;bug|?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/admin|?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;bug|?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/checkout|?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;area/search|?q=&amp;type=all&amp;state=open&amp;labels=8&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;bug|?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;,\&quot;enhancement|?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=\&quot;]}&quot;
+
+Console output:
+</pre></details></div></li>
+<li class="turn"><time>0:19.8</time><div>Model turn 6: 16,578 input tokens, 14,062 of them cached</div></li>
+<li class="call"><time>0:20.2</time><div><strong>Call 16: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9&quot;
+}</pre></div></li>
+<li class="requests"><time>0:20.3</time><div><details><summary>1 server request</summary><pre>0:20.3  GET /acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9  200</pre></details></div></li>
+<li class="result"><time>0:20.4</time><div>Result of call 16 after 0.1 s<pre>Navigated to http://localhost:3330/acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9</pre></div></li>
+<li class="requests"><time>0:20.4</time><div><details><summary>1 server request</summary><pre>0:20.4  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:21.7</time><div><strong>Call 17: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;JSON.stringify({rows:[...document.querySelectorAll(&#39;#issue-list &gt; .flex-item, #issue-list &gt; .item&#39;)].map(r=&gt;r.innerText.replace(/\\s+/g,&#39; &#39;)), pages:[...document.querySelectorAll(&#39;.pagination a&#39;)].map(a=&gt;a.getAttribute(&#39;href&#39;)), head:document.querySelector(&#39;.list-header-toggle, .small-menu-items&#39;)?.innerText, checks:[...document.querySelectorAll(&#39;input[type=checkbox]&#39;)].slice(0,3).map(e=&gt;e.outerHTML)})&quot;
+}</pre></div></li>
+<li class="result"><time>0:21.7</time><div>Result of call 17 after 0.0 s<details><summary>Show 1,371 characters</summary><pre>Execution result:
+&quot;{\&quot;rows\&quot;:[\&quot;Currency switcher loses basket enhancement #25 opened by ops-admin\&quot;,\&quot;Slow image loading on category pages enhancement #24 opened by ops-admin\&quot;,\&quot;Cookie notice reappears enhancement #23 opened by ops-admin\&quot;,\&quot;Gift wrap option enhancement #22 opened by ops-admin\&quot;,\&quot;Improve empty basket page enhancement #21 opened by ops-admin\&quot;,\&quot;Password reset link expires too soon enhancement #20 opened by ops-admin\&quot;,\&quot;Show stock per warehouse enhancement #19 opened by ops-admin\&quot;,\&quot;Filter chips wrap badly enhancement #18 opened by ops-admin\&quot;,\&quot;Remember the last used address enhancement #17 opened by ops-admin\&quot;,\&quot;Allow stacking two vouchers area/checkout enhancement #8 opened by ops-admin\&quot;,\&quot;Sort by newest is ignored enhancement #5 opened by ops-admin\&quot;,\&quot;Typo on returns page enhancement #4 opened by ops-admin\&quot;,\&quot;Add size guide enhancement #3 opened by ops-admin\&quot;,\&quot;Product image zoom is blurry enhancement #2 opened by ops-admin\&quot;,\&quot;Update footer links enhancement #1 opened by ops-admin\&quot;],\&quot;pages\&quot;:[],\&quot;head\&quot;:\&quot;15 Open\\n1 Closed\&quot;,\&quot;checks\&quot;:[\&quot;&lt;input name=\\\&quot;issues\\\&quot; type=\\\&quot;checkbox\\\&quot; id=\\\&quot;_aria_label_input_2\\\&quot;&gt;\&quot;,\&quot;&lt;input name=\\\&quot;pull_requests\\\&quot; type=\\\&quot;checkbox\\\&quot; id=\\\&quot;_aria_label_input_3\\\&quot;&gt;\&quot;,\&quot;&lt;input name=\\\&quot;releases\\\&quot; type=\\\&quot;checkbox\\\&quot; id=\\\&quot;_aria_label_input_4\\\&quot;&gt;\&quot;]}&quot;
+
+Console output:
+</pre></details></div></li>
+<li class="turn"><time>0:23.6</time><div>Model turn 7: 17,778 input tokens, 16,576 of them cached</div></li>
+<li class="call"><time>0:25.6</time><div><strong>Call 18: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;JSON.stringify([...document.querySelectorAll(&#39;.issue-checkbox, .issue-checkbox-all&#39;)].map(e=&gt;e.className).slice(0,4))&quot;
+}</pre></div></li>
+<li class="result"><time>0:25.6</time><div>Result of call 18 after 0.0 s<pre>Execution result:
+&quot;[\&quot;issue-checkbox-all tw-mr-4\&quot;,\&quot;issue-checkbox tw-mr-[14px]\&quot;,\&quot;issue-checkbox tw-mr-[14px]\&quot;,\&quot;issue-checkbox tw-mr-[14px]\&quot;]&quot;
+
+Console output:
+</pre></div></li>
+<li class="call"><time>0:25.7</time><div><strong>Call 19: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;.issue-checkbox-all&quot;
+}</pre></div></li>
+<li class="result"><time>0:25.8</time><div>Result of call 19 after 0.0 s<pre>Clicked: .issue-checkbox-all</pre></div></li>
+<li class="call"><time>0:25.9</time><div><strong>Call 20: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;sel&quot;,
+  &quot;width&quot;: 1280,
+  &quot;height&quot;: 1100
+}</pre></div></li>
+<li class="result"><time>0:26.0</time><div>Result of call 20 after 0.1 s<pre>Screenshot &#39;sel&#39; taken at 1280x1100
+[image]</pre></div></li>
+<li class="turn"><time>0:27.4</time><div>Model turn 8: 20,267 input tokens, 17,776 of them cached</div></li>
+<li class="call"><time>0:28.2</time><div><strong>Call 21: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;const d=[...document.querySelectorAll(&#39;#issue-actions .ui.dropdown&#39;)].find(e=&gt;e.innerText.trim().startsWith(&#39;Milestone&#39;)); d.id=&#39;ms-dd&#39;; d.innerHTML.slice(0,2000)&quot;
+}</pre></div></li>
+<li class="result"><time>0:28.2</time><div>Result of call 21 after 0.0 s<details><summary>Show 1,537 characters</summary><pre>Execution result:
+&quot;\n\t\t\t&lt;span class=\&quot;text\&quot; id=\&quot;_aria_dropdown_text_80\&quot;&gt;\n\t\t\t\tMilestone\n\t\t\t&lt;/span&gt;\n\t\t\t&lt;svg viewBox=\&quot;0 0 16 16\&quot; class=\&quot;dropdown icon svg octicon-triangle-down\&quot; aria-hidden=\&quot;true\&quot; width=\&quot;14\&quot; height=\&quot;14\&quot;&gt;&lt;path d=\&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427\&quot;&gt;&lt;/path&gt;&lt;/svg&gt;\n\t\t\t&lt;div class=\&quot;menu flex-items-menu\&quot; id=\&quot;_aria_dropdown_menu_75\&quot;&gt;\n\t\t\t\t&lt;div class=\&quot;item issue-action\&quot; data-element-id=\&quot;\&quot; data-url=\&quot;/acme/storefront/issues/milestone\&quot; id=\&quot;_aria_dropdown_item_76\&quot; role=\&quot;menuitem\&quot; tabindex=\&quot;-1\&quot;&gt;\n\t\t\t\tNo milestone\n\t\t\t\t&lt;/div&gt;\n\t\t\t\t\n\t\t\t\t\t&lt;div class=\&quot;divider\&quot;&gt;&lt;/div&gt;\n\t\t\t\t\t&lt;div class=\&quot;header\&quot;&gt;Open milestones&lt;/div&gt;\n\t\t\t\t\t\n\t\t\t\t\t\t&lt;div class=\&quot;item issue-action\&quot; data-element-id=\&quot;1\&quot; data-url=\&quot;/acme/storefront/issues/milestone\&quot; id=\&quot;_aria_dropdown_item_77\&quot; role=\&quot;menuitem\&quot; tabindex=\&quot;-1\&quot;&gt;\n\t\t\t\t\t\t\tv2.3\n\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\n\t\t\t\t\t\t&lt;div class=\&quot;item issue-action\&quot; data-element-id=\&quot;2\&quot; data-url=\&quot;/acme/storefront/issues/milestone\&quot; id=\&quot;_aria_dropdown_item_78\&quot; role=\&quot;menuitem\&quot; tabindex=\&quot;-1\&quot;&gt;\n\t\t\t\t\t\t\tv2.4\n\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\n\t\t\t\t\t\t&lt;div class=\&quot;item issue-action\&quot; data-element-id=\&quot;3\&quot; data-url=\&quot;/acme/storefront/issues/milestone\&quot; id=\&quot;_aria_dropdown_item_79\&quot; role=\&quot;menuitem\&quot; tabindex=\&quot;-1\&quot;&gt;\n\t\t\t\t\t\t\tv2.5\n\t\t\t\t\t\t&lt;/div&gt;\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t&lt;/div&gt;\n\t\t&quot;
+
+Console output:
+</pre></details></div></li>
+<li class="call"><time>0:28.4</time><div><strong>Call 22: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;#ms-dd&quot;
+}</pre></div></li>
+<li class="result"><time>0:28.5</time><div>Result of call 22 after 0.0 s<pre>Clicked: #ms-dd</pre></div></li>
+<li class="call"><time>0:28.7</time><div><strong>Call 23: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;dd&quot;,
+  &quot;width&quot;: 1280,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>0:28.8</time><div>Result of call 23 after 0.1 s<pre>Screenshot &#39;dd&#39; taken at 1280x600
+[image]</pre></div></li>
+<li class="turn"><time>0:30.5</time><div>Model turn 9: 22,778 input tokens, 20,265 of them cached</div></li>
+<li class="call"><time>0:30.5</time><div><strong>Call 24: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;#ms-dd .item[data-element-id=\&quot;3\&quot;]&quot;
+}</pre></div></li>
+<li class="requests"><time>0:30.5</time><div><details><summary>1 server request</summary><pre>0:30.5  POST /acme/storefront/issues/milestone  200</pre></details></div></li>
+<li class="result"><time>0:30.5</time><div>Result of call 24 after 0.0 s<pre>Clicked: #ms-dd .item[data-element-id=&quot;3&quot;]</pre></div></li>
+<li class="requests"><time>0:32.6</time><div><details><summary>2 server requests</summary><pre>0:32.6  GET /acme/storefront/issues?type=all&amp;state=open&amp;labels=2%2c-9  200
+0:32.7  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:32.9</time><div><strong>Call 25: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/acme/storefront/issues?type=all&amp;state=open&amp;milestone=3&quot;
+}</pre></div></li>
+<li class="call"><time>0:32.9</time><div><strong>Call 26: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;JSON.stringify({rows:[...document.querySelectorAll(&#39;#issue-list &gt; .flex-item, #issue-list &gt; .item&#39;)].map(r=&gt;r.innerText.replace(/\\s+/g,&#39; &#39;)), pages:[...document.querySelectorAll(&#39;.pagination a&#39;)].map(a=&gt;a.getAttribute(&#39;href&#39;)), head:document.querySelector(&#39;.list-header-toggle, .small-menu-items&#39;)?.innerText})&quot;
+}</pre></div></li>
+<li class="requests"><time>0:32.9</time><div><details><summary>1 server request</summary><pre>0:32.9  GET /acme/storefront/issues?type=all&amp;state=open&amp;milestone=3  200</pre></details></div></li>
+<li class="result"><time>0:33.1</time><div>Result of call 25 after 0.1 s<pre>Navigated to http://localhost:3330/acme/storefront/issues?type=all&amp;state=open&amp;milestone=3</pre></div></li>
+<li class="requests"><time>0:33.1</time><div><details><summary>1 server request</summary><pre>0:33.1  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:33.1</time><div>Result of call 26 after 0.1 s<details><summary>Show 1,199 characters</summary><pre>Execution result:
+&quot;{\&quot;rows\&quot;:[\&quot;Currency switcher loses basket enhancement #25 opened by ops-admin · v2.5\&quot;,\&quot;Slow image loading on category pages enhancement #24 opened by ops-admin · v2.5\&quot;,\&quot;Cookie notice reappears enhancement #23 opened by ops-admin · v2.5\&quot;,\&quot;Gift wrap option enhancement #22 opened by ops-admin · v2.5\&quot;,\&quot;Improve empty basket page enhancement #21 opened by ops-admin · v2.5\&quot;,\&quot;Password reset link expires too soon enhancement #20 opened by ops-admin · v2.5\&quot;,\&quot;Show stock per warehouse enhancement #19 opened by ops-admin · v2.5\&quot;,\&quot;Filter chips wrap badly enhancement #18 opened by ops-admin · v2.5\&quot;,\&quot;Remember the last used address enhancement #17 opened by ops-admin · v2.5\&quot;,\&quot;Allow stacking two vouchers area/checkout enhancement #8 opened by ops-admin · v2.5\&quot;,\&quot;Sort by newest is ignored enhancement #5 opened by ops-admin · v2.5\&quot;,\&quot;Typo on returns page enhancement #4 opened by ops-admin · v2.5\&quot;,\&quot;Add size guide enhancement #3 opened by ops-admin · v2.5\&quot;,\&quot;Product image zoom is blurry enhancement #2 opened by ops-admin · v2.5\&quot;,\&quot;Update footer links enhancement #1 opened by ops-admin · v2.5\&quot;],\&quot;pages\&quot;:[],\&quot;head\&quot;:\&quot;15 Open\\n0 Closed\&quot;}&quot;
+
+Console output:
+</pre></details></div></li>
+<li class="turn"><time>0:35.9</time><div>Model turn 10: 23,912 input tokens, 22,776 of them cached</div></li>
+<li class="end"><time>0:35.9</time><div><strong>Final answer</strong><pre>I set milestone v2.5 on all 15 open &quot;enhancement&quot; issues that don&#39;t have &quot;area/admin&quot;: #1, #2, #3, #4, #5, #8, #17, #18, #19, #20, #21, #22, #23, #24 and #25.
+
+I selected them from the issue list, filtered to include &quot;enhancement&quot; and exclude &quot;area/admin&quot;. Afterwards, filtering by v2.5 showed exactly those 15 open issues and no closed ones. I didn&#39;t select #15 (it has &quot;area/admin&quot;) or any closed issue.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:35.9</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: milestoneSet</li><li>✓ Passed: closedUntouched</li><li>✓ Passed: adminUntouched</li><li>✓ Passed: othersUntouched</li><li>✓ Passed: nothingElseChanged</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

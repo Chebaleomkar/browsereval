@@ -1,0 +1,599 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chrome-devtools-mcp: Book through an embedded widget, trial 5</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>chrome-devtools-mcp 1.17.0: Book through an embedded widget, trial 5</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-chrome-devtools-mcp-5-8f8ca4.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>33 s</dd></div><div><dt>Turns</dt><dd>14</dd></div><div><dt>Input tokens</dt><dd>279,052</dd></div><div><dt>Cost</dt><dd>$0.163</dd></div></dl>
+<ol><li class="turn"><time>0:03.3</time><div>Model turn 1: 8,767 input tokens, 4,657 of them cached</div></li>
+<li class="call"><time>0:03.3</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__chrome-devtools__navigate_page,mcp__chrome-devtools__take_snapshot,mcp__chrome-devtools__click,mcp__chrome-devtools__fill,mcp__chrome-devtools__fill_form,mcp__chrome-devtools__wait_for,mcp__chrome-devtools__take_screenshot&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:03.3</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:04.9</time><div>Model turn 2: 11,799 input tokens, 8,765 of them cached</div></li>
+<li class="call"><time>0:04.9</time><div><strong>Call 2: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/orders/4471&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.0</time><div><strong>Call 3: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:05.7</time><div><details><summary>3 server requests</summary><pre>0:05.7  GET /orders/4471  200
+0:05.8  GET /booking-widget/4471  200
+0:05.8  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:06.0</time><div>Result of call 2 after 1.1 s<pre>Successfully navigated to http://localhost:3320/orders/4471.
+## Pages
+1: Order 4471 · Northwind Deliveries (http://localhost:3320/orders/4471) [selected]</pre></div></li>
+<li class="result"><time>0:06.0</time><div>Result of call 3 after 1.0 s<details><summary>Show 1,612 characters</summary><pre>## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable haspopup=&quot;listbox&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot;
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=1_22 status atomic live=&quot;polite&quot; relevant=&quot;additions text&quot;
+            uid=1_23 &quot;Choose an address and a day to see times.&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline
+          uid=1_27 button &quot;Book delivery&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:07.6</time><div>Model turn 3: 12,892 input tokens, 11,797 of them cached</div></li>
+<li class="call"><time>0:07.6</time><div><strong>Call 4: chrome-devtools: fill</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_14&quot;,
+  &quot;value&quot;: &quot;14 Mill Lane&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:07.9</time><div>Result of call 4 after 0.3 s<details><summary>Show 1,687 characters</summary><pre>Successfully filled out the element
+## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable focusable focused haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot;
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=1_22 status atomic live=&quot;polite&quot; relevant=&quot;additions text&quot;
+            uid=1_23 &quot;Choose an address and a day to see times.&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline
+          uid=1_27 button &quot;Book delivery&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="requests"><time>0:08.0</time><div><details><summary>1 server request</summary><pre>0:08.0  GET /addresses?q=14%20Mill%20Lane  200</pre></details></div></li>
+<li class="turn"><time>0:09.3</time><div>Model turn 4: 13,845 input tokens, 12,890 of them cached</div></li>
+<li class="call"><time>0:09.6</time><div><strong>Call 5: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="result"><time>0:09.6</time><div>Result of call 5 after 0.0 s<details><summary>Show 1,730 characters</summary><pre>## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable expanded focusable focused haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane&quot;
+          uid=3_0 listbox &quot;Matching addresses&quot; orientation=&quot;vertical&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot;
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=1_22 status atomic live=&quot;polite&quot; relevant=&quot;additions text&quot;
+            uid=1_23 &quot;Choose an address and a day to see times.&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline
+          uid=1_27 button &quot;Book delivery&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="call"><time>0:09.7</time><div><strong>Call 6: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="result"><time>0:09.8</time><div>Result of call 6 after 0.1 s<pre>Took a screenshot of the current page&#39;s viewport.
+[image]</pre></div></li>
+<li class="turn"><time>0:11.4</time><div>Model turn 5: 16,136 input tokens, 13,843 of them cached</div></li>
+<li class="call"><time>0:11.6</time><div><strong>Call 7: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__chrome-devtools__press_key&quot;
+}</pre></div></li>
+<li class="result"><time>0:11.6</time><div>Result of call 7 after 0.0 s<pre>[tool_reference]</pre></div></li>
+<li class="turn"><time>0:13.1</time><div>Model turn 6: 16,718 input tokens, 16,134 of them cached</div></li>
+<li class="call"><time>0:13.5</time><div><strong>Call 8: chrome-devtools: press_key</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;key&quot;: &quot;ArrowDown&quot;
+}</pre></div></li>
+<li class="result"><time>0:13.7</time><div>Result of call 8 after 0.2 s<pre>Successfully pressed key: ArrowDown</pre></div></li>
+<li class="call"><time>0:13.9</time><div><strong>Call 9: chrome-devtools: press_key</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;key&quot;: &quot;ArrowDown&quot;
+}</pre></div></li>
+<li class="call"><time>0:14.0</time><div><strong>Call 10: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="result"><time>0:14.1</time><div>Result of call 9 after 0.2 s<pre>Successfully pressed key: ArrowDown</pre></div></li>
+<li class="result"><time>0:14.1</time><div>Result of call 10 after 0.1 s<pre>Took a screenshot of the current page&#39;s viewport.
+[image]</pre></div></li>
+<li class="turn"><time>0:15.9</time><div>Model turn 7: 18,397 input tokens, 16,716 of them cached</div></li>
+<li class="call"><time>0:15.9</time><div><strong>Call 11: chrome-devtools: press_key</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;key&quot;: &quot;Enter&quot;
+}</pre></div></li>
+<li class="result"><time>0:16.1</time><div>Result of call 11 after 0.2 s<pre>Successfully pressed key: Enter</pre></div></li>
+<li class="call"><time>0:16.2</time><div><strong>Call 12: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_18&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:16.3</time><div><details><summary>1 server request</summary><pre>0:16.3  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:16.5</time><div>Result of call 12 after 0.3 s<details><summary>Show 1,682 characters</summary><pre>Successfully clicked on the element
+## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot; checked focusable focused
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=1_22 status atomic live=&quot;polite&quot; relevant=&quot;additions text&quot;
+            uid=4_0 &quot;Loading times…&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline
+          uid=1_27 button &quot;Book delivery&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:18.3</time><div>Model turn 8: 19,493 input tokens, 18,395 of them cached</div></li>
+<li class="call"><time>0:18.3</time><div><strong>Call 13: chrome-devtools: wait_for</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;text&quot;: [
+    &quot;14:&quot;,
+    &quot;15:&quot;,
+    &quot;16:&quot;,
+    &quot;No times&quot;
+  ]
+}</pre></div></li>
+<li class="result"><time>0:18.3</time><div>Result of call 13 after 0.1 s<details><summary>Show 2,070 characters</summary><pre>Element matching one of [&quot;14:&quot;,&quot;15:&quot;,&quot;16:&quot;,&quot;No times&quot;] found.
+## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot; checked focusable focused
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=5_0 radio &quot;08:30–09:30&quot;
+          uid=5_1 radio &quot;10:00–11:00&quot;
+          uid=5_2 radio &quot;11:30–12:30 Full&quot; disableable disabled
+          uid=5_3 &quot;11:30–12:30&quot;
+          uid=5_4 &quot;Full&quot;
+          uid=5_5 radio &quot;13:00–14:00&quot;
+          uid=5_6 radio &quot;14:30–15:30 Full&quot; disableable disabled
+          uid=5_7 &quot;14:30–15:30&quot;
+          uid=5_8 &quot;Full&quot;
+          uid=5_9 radio &quot;16:00–17:00&quot;
+          uid=5_10 radio &quot;17:30–18:30&quot;
+          uid=5_11 radio &quot;19:00–20:00&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline
+          uid=1_27 button &quot;Book delivery&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="call"><time>0:18.5</time><div><strong>Call 14: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;fullPage&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:18.6</time><div>Result of call 14 after 0.1 s<pre>Took a screenshot of the full current page.
+[image]</pre></div></li>
+<li class="turn"><time>0:20.0</time><div>Model turn 9: 22,380 input tokens, 19,491 of them cached</div></li>
+<li class="call"><time>0:20.4</time><div><strong>Call 15: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;5_9&quot;
+}</pre></div></li>
+<li class="result"><time>0:20.7</time><div>Result of call 15 after 0.3 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="call"><time>0:20.9</time><div><strong>Call 16: chrome-devtools: fill</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_26&quot;,
+  &quot;value&quot;: &quot;Use the side gate&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:21.2</time><div>Result of call 16 after 0.3 s<details><summary>Show 2,078 characters</summary><pre>Successfully filled out the element
+## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot; checked
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=5_0 radio &quot;08:30–09:30&quot;
+          uid=5_1 radio &quot;10:00–11:00&quot;
+          uid=5_2 radio &quot;11:30–12:30 Full&quot; disableable disabled
+          uid=5_3 &quot;11:30–12:30&quot;
+          uid=5_4 &quot;Full&quot;
+          uid=5_5 radio &quot;13:00–14:00&quot;
+          uid=5_6 radio &quot;14:30–15:30 Full&quot; disableable disabled
+          uid=5_7 &quot;14:30–15:30&quot;
+          uid=5_8 &quot;Full&quot;
+          uid=5_9 radio &quot;16:00–17:00&quot; checked
+          uid=5_10 radio &quot;17:30–18:30&quot;
+          uid=5_11 radio &quot;19:00–20:00&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; focusable focused multiline value=&quot;Use the side gate&quot;
+          uid=1_27 button &quot;Book delivery&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:22.9</time><div>Model turn 10: 23,730 input tokens, 22,378 of them cached</div></li>
+<li class="call"><time>0:22.9</time><div><strong>Call 17: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_27&quot;
+}</pre></div></li>
+<li class="requests"><time>0:22.9</time><div><details><summary>1 server request</summary><pre>0:22.9  POST /orders/4471/booking  409</pre></details></div></li>
+<li class="result"><time>0:23.1</time><div>Result of call 17 after 0.2 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="call"><time>0:23.1</time><div><strong>Call 18: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;fullPage&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:23.2</time><div>Result of call 18 after 0.1 s<pre>Took a screenshot of the full current page.
+[image]</pre></div></li>
+<li class="requests"><time>0:24.4</time><div><details><summary>1 server request</summary><pre>0:24.4  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="turn"><time>0:24.5</time><div>Model turn 11: 25,241 input tokens, 23,728 of them cached</div></li>
+<li class="call"><time>0:25.3</time><div><strong>Call 19: chrome-devtools: wait_for</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;text&quot;: [
+    &quot;confirmed&quot;,
+    &quot;Confirmed&quot;,
+    &quot;Booked&quot;,
+    &quot;booked for&quot;,
+    &quot;could not&quot;,
+    &quot;Sorry&quot;,
+    &quot;taken&quot;
+  ],
+  &quot;visible&quot;: true,
+  &quot;timeout&quot;: 20000
+}</pre></div></li>
+<li class="result"><time>0:25.5</time><div>Result of call 19 after 0.2 s<details><summary>Show 1,957 characters</summary><pre>Element matching one of [&quot;confirmed&quot;,&quot;Confirmed&quot;,&quot;Booked&quot;,&quot;booked for&quot;,&quot;could not&quot;,&quot;Sorry&quot;,&quot;taken&quot;] found.
+## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot; checked
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=7_0 status atomic live=&quot;polite&quot; relevant=&quot;additions text&quot;
+            uid=7_1 &quot;Loading times…&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline value=&quot;Use the side gate&quot;
+          uid=7_2 alert atomic live=&quot;assertive&quot; relevant=&quot;additions text&quot;
+            uid=7_3 &quot;Sorry, 16:00–17:00 was just taken by another customer. Please choose another time.&quot;
+          uid=1_27 button &quot;Book delivery&quot; focusable focused
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="call"><time>0:25.6</time><div><strong>Call 20: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;fullPage&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:25.7</time><div>Result of call 20 after 0.1 s<pre>Took a screenshot of the full current page.
+[image]</pre></div></li>
+<li class="turn"><time>0:27.2</time><div>Model turn 12: 28,226 input tokens, 25,239 of them cached</div></li>
+<li class="call"><time>0:27.3</time><div><strong>Call 21: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="result"><time>0:27.3</time><div>Result of call 21 after 0.0 s<details><summary>Show 2,298 characters</summary><pre>## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=1_11 form
+          uid=1_12 heading &quot;Book your delivery&quot; level=&quot;2&quot;
+          uid=1_13 &quot;Delivery address&quot;
+          uid=1_14 combobox &quot;Delivery address&quot; autocomplete=&quot;list&quot; expandable haspopup=&quot;listbox&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot;
+          uid=1_15 &quot;Day&quot;
+          uid=1_16 radio &quot;Tue 9 March&quot;
+          uid=1_17 radio &quot;Wed 10 March&quot;
+          uid=1_18 radio &quot;Thu 11 March&quot; checked
+          uid=1_19 radio &quot;Fri 12 March&quot;
+          uid=1_20 radio &quot;Sat 13 March&quot;
+          uid=1_21 &quot;Time&quot;
+          uid=8_0 radio &quot;08:30–09:30&quot;
+          uid=8_1 radio &quot;10:00–11:00&quot;
+          uid=8_2 radio &quot;11:30–12:30 Full&quot; disableable disabled
+          uid=8_3 &quot;11:30–12:30&quot;
+          uid=8_4 &quot;Full&quot;
+          uid=8_5 radio &quot;13:00–14:00&quot;
+          uid=8_6 radio &quot;14:30–15:30 Full&quot; disableable disabled
+          uid=8_7 &quot;14:30–15:30&quot;
+          uid=8_8 &quot;Full&quot;
+          uid=8_9 radio &quot;16:00–17:00 Full&quot; disableable disabled
+          uid=8_10 &quot;16:00–17:00&quot;
+          uid=8_11 &quot;Full&quot;
+          uid=8_12 radio &quot;17:30–18:30&quot;
+          uid=8_13 radio &quot;19:00–20:00&quot;
+          uid=1_24 &quot;Note for the driver &quot;
+          uid=1_25 &quot;(optional)&quot;
+          uid=1_26 textbox &quot;Note for the driver (optional)&quot; multiline value=&quot;Use the side gate&quot;
+          uid=7_2 alert atomic live=&quot;assertive&quot; relevant=&quot;additions text&quot;
+            uid=7_3 &quot;Sorry, 16:00–17:00 was just taken by another customer. Please choose another time.&quot;
+          uid=1_27 button &quot;Book delivery&quot; focusable focused
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=1_37 &quot;Not booked yet&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:28.9</time><div>Model turn 13: 29,455 input tokens, 28,224 of them cached</div></li>
+<li class="call"><time>0:28.9</time><div><strong>Call 22: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;8_12&quot;
+}</pre></div></li>
+<li class="result"><time>0:29.1</time><div>Result of call 22 after 0.2 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="call"><time>0:29.3</time><div><strong>Call 23: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_27&quot;
+}</pre></div></li>
+<li class="requests"><time>0:29.3</time><div><details><summary>1 server request</summary><pre>0:29.3  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="result"><time>0:29.6</time><div>Result of call 23 after 0.3 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="call"><time>0:30.0</time><div><strong>Call 24: chrome-devtools: wait_for</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;text&quot;: [
+    &quot;confirmed&quot;,
+    &quot;Confirmed&quot;,
+    &quot;Booked&quot;,
+    &quot;booked for&quot;,
+    &quot;could not&quot;,
+    &quot;Sorry, 17:30&quot;
+  ],
+  &quot;visible&quot;: true,
+  &quot;timeout&quot;: 20000
+}</pre></div></li>
+<li class="call"><time>0:30.3</time><div><strong>Call 25: chrome-devtools: take_screenshot</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;fullPage&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:30.9</time><div>Result of call 24 after 0.9 s<details><summary>Show 1,414 characters</summary><pre>Element matching one of [&quot;confirmed&quot;,&quot;Confirmed&quot;,&quot;Booked&quot;,&quot;booked for&quot;,&quot;could not&quot;,&quot;Sorry, 17:30&quot;] found.
+## Latest page snapshot
+uid=1_0 RootWebArea &quot;Order 4471 · Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders/4471&quot;
+  uid=1_1 banner
+    uid=1_2 link &quot;Northwind Deliveries&quot; url=&quot;http://localhost:3320/orders&quot;
+    uid=1_4 link &quot;Your orders&quot; url=&quot;http://localhost:3320/orders&quot;
+  uid=1_6 main
+    uid=1_7 heading &quot;Order 4471&quot; level=&quot;1&quot;
+    uid=1_8 &quot;Placed on 4 March. Packed and ready to go.&quot;
+    uid=1_9 Iframe &quot;Book your delivery&quot;
+      uid=1_10 RootWebArea &quot;Book your delivery&quot; url=&quot;http://localhost:3320/booking-widget/4471&quot;
+        uid=9_0 region &quot;Delivery confirmed&quot; focusable focused
+          uid=9_1 status atomic live=&quot;polite&quot; relevant=&quot;additions text&quot;
+            uid=9_2 heading &quot;Delivery confirmed&quot; level=&quot;2&quot;
+          uid=9_3 &quot;Address&quot;
+          uid=9_4 &quot;14 Mill Lane, Ashford, Kent&quot;
+          uid=9_5 &quot;Time&quot;
+          uid=9_6 &quot;Thu 11 March, 17:30–18:30&quot;
+          uid=9_7 &quot;Note&quot;
+          uid=9_8 &quot;Use the side gate&quot;
+          uid=9_9 &quot;Your reference is ND-4471-1. To change this delivery, please call us.&quot;
+    uid=1_28 complementary
+      uid=1_29 heading &quot;Your items&quot; level=&quot;2&quot;
+      uid=1_30 &quot;Halden oak desk&quot;
+      uid=1_31 &quot;140 cm, natural&quot;
+      uid=1_32 &quot;× 1&quot;
+      uid=1_33 &quot;Task lamp&quot;
+      uid=1_34 &quot;Matt black&quot;
+      uid=1_35 &quot;× 2&quot;
+      uid=1_36 &quot;Delivery&quot;
+      uid=9_10 &quot;Booked&quot;
+</pre></details></div></li>
+<li class="result"><time>0:31.0</time><div>Result of call 25 after 0.7 s<pre>Took a screenshot of the full current page.
+[image]</pre></div></li>
+<li class="turn"><time>0:33.4</time><div>Model turn 14: 31,973 input tokens, 29,453 of them cached</div></li>
+<li class="end"><time>0:33.4</time><div><strong>Final answer</strong><pre>I booked the delivery for order 4471 for **Thursday 11 March, 17:30–18:30**, and the site shows it as confirmed.
+
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Note for the driver:** &quot;Use the side gate&quot;
+- **Reference:** ND-4471-1
+
+**Why 17:30 rather than 16:00:** 14:30–15:30 was already full. 16:00–17:00 looked free, so I tried it first, but the site said another customer had just taken it. 17:30–18:30 was then the earliest open slot starting after 14:00.
+
+The confirmation page says you need to call them to change this delivery. I didn&#39;t book anything for any other order.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:33.4</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

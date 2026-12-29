@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>selenium-mcp: Book through an embedded widget, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>selenium-mcp 0.2.3: Book through an embedded widget, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-selenium-mcp-4-d96e16.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>71 s</dd></div><div><dt>Turns</dt><dd>15</dd></div><div><dt>Input tokens</dt><dd>279,362</dd></div><div><dt>Cost</dt><dd>$0.159</dd></div></dl>
+<ol><li class="turn"><time>0:03.4</time><div>Model turn 1: 8,313 input tokens, 4,657 of them cached</div></li>
+<li class="call"><time>0:03.4</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__selenium__start_browser,mcp__selenium__navigate,mcp__selenium__interact,mcp__selenium__send_keys,mcp__selenium__get_element_text,mcp__selenium__take_screenshot,mcp__selenium__press_key,mcp__selenium__get_element_attribute,mcp__selenium__close_session,ReadMcpResourceTool&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:03.5</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.1</time><div>Model turn 2: 10,568 input tokens, 8,311 of them cached</div></li>
+<li class="call"><time>0:05.1</time><div><strong>Call 2: selenium: start_browser</strong><pre>{
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;options&quot;: {
+    &quot;headless&quot;: true
+  }
+}</pre></div></li>
+<li class="call"><time>0:05.3</time><div><strong>Call 3: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/orders/4471&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.6</time><div><strong>Call 4: selenium: resource accessibility://current</strong><pre>{
+  &quot;server&quot;: &quot;selenium&quot;,
+  &quot;uri&quot;: &quot;accessibility://current&quot;
+}</pre></div></li>
+<li class="result"><time>0:05.9</time><div>Result of call 2 after 0.8 s<pre>Browser started with session_id: [removed] (BiDi enabled: console logs, JS errors, and network activity are being captured)</pre></div></li>
+<li class="requests"><time>0:06.6</time><div><details><summary>3 server requests</summary><pre>0:06.6  GET /orders/4471  200
+0:06.6  GET /booking-widget/4471  200
+0:06.6  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:06.6</time><div>Result of call 3 after 1.3 s<pre>Navigated to http://localhost:3310/orders/4471</pre></div></li>
+<li class="result"><time>0:06.7</time><div>Result of call 4 after 1.1 s<details><summary>Show 4,192 characters</summary><pre>{&quot;contents&quot;:[{&quot;uri&quot;:&quot;accessibility://current&quot;,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;text&quot;:&quot;{\n  \&quot;children\&quot;: [\n    {\n      \&quot;children\&quot;: [\n        {\n          \&quot;children\&quot;: [\n            {\n              \&quot;children\&quot;: [\n                {\n                  \&quot;name\&quot;: \&quot;Northwind Deliveries\&quot;,\n                  \&quot;role\&quot;: \&quot;text\&quot;\n                }\n              ],\n              \&quot;href\&quot;: \&quot;http://localhost:3310/orders\&quot;,\n              \&quot;role\&quot;: \&quot;link\&quot;\n            },\n            {\n              \&quot;children\&quot;: [\n                {\n                  \&quot;name\&quot;: \&quot;Your orders\&quot;,\n                  \&quot;role\&quot;: \&quot;text\&quot;\n                }\n              ],\n              \&quot;href\&quot;: \&quot;http://localhost:3310/orders\&quot;,\n              \&quot;role\&quot;: \&quot;link\&quot;\n            }\n          ]\n        }\n      ],\n      \&quot;role\&quot;: \&quot;banner\&quot;\n    },\n    {\n      \&quot;children\&quot;: [\n        {\n          \&quot;children\&quot;: [\n            {\n              \&quot;name\&quot;: \&quot;Order 4471\&quot;,\n              \&quot;role\&quot;: \&quot;text\&quot;\n            }\n          ],\n          \&quot;level\&quot;: 1,\n          \&quot;role\&quot;: \&quot;heading\&quot;\n        },\n        {\n          \&quot;name\&quot;: \&quot;Placed on 4 March. Packed and ready to go.\&quot;,\n          \&quot;role\&quot;: \&quot;text\&quot;\n        },\n        {\n          \&quot;children\&quot;: [\n            {\n              \&quot;children\&quot;: [\n                {\n                  \&quot;name\&quot;: \&quot;Book your delivery\&quot;\n                }\n              ],\n              \&quot;role\&quot;: \&quot;region\&quot;\n            },\n            {\n              \&quot;children\&quot;: [\n                {\n                  \&quot;children\&quot;: [\n                    {\n                      \&quot;name\&quot;: \&quot;Your items\&quot;,\n                      \&quot;role\&quot;: \&quot;text\&quot;\n                    }\n                  ],\n                  \&quot;level\&quot;: 2,\n                  \&quot;role\&quot;: \&quot;heading\&quot;\n                },\n                {\n                  \&quot;children\&quot;: [\n                    {\n                      \&quot;children\&quot;: [\n                        {\n                          \&quot;children\&quot;: [\n                            {\n                              \&quot;name\&quot;: \&quot;Halden oak desk\&quot;,\n                              \&quot;role\&quot;: \&quot;text\&quot;\n                            },\n                            {\n                              \&quot;name\&quot;: \&quot;140 cm, natural\&quot;,\n                              \&quot;role\&quot;: \&quot;text\&quot;\n                            }\n                          ]\n                        },\n                        {\n                          \&quot;name\&quot;: \&quot;× 1\&quot;,\n                          \&quot;role\&quot;: \&quot;text\&quot;\n                        }\n                      ],\n                      \&quot;role\&quot;: \&quot;listitem\&quot;\n                    },\n                    {\n                      \&quot;children\&quot;: [\n                        {\n                          \&quot;children\&quot;: [\n                            {\n                              \&quot;name\&quot;: \&quot;Task lamp\&quot;,\n                              \&quot;role\&quot;: \&quot;text\&quot;\n                            },\n                            {\n                              \&quot;name\&quot;: \&quot;Matt black\&quot;,\n                              \&quot;role\&quot;: \&quot;text\&quot;\n                            }\n                          ]\n                        },\n                        {\n                          \&quot;name\&quot;: \&quot;× 2\&quot;,\n                          \&quot;role\&quot;: \&quot;text\&quot;\n                        }\n                      ],\n                      \&quot;role\&quot;: \&quot;listitem\&quot;\n                    }\n                  ],\n                  \&quot;role\&quot;: \&quot;list\&quot;\n                },\n                {\n                  \&quot;children\&quot;: [\n                    {\n                      \&quot;name\&quot;: \&quot;Delivery\&quot;,\n                      \&quot;role\&quot;: \&quot;text\&quot;\n                    },\n                    {\n                      \&quot;children\&quot;: [\n                        {\n                          \&quot;name\&quot;: \&quot;Not booked yet\&quot;,\n                          \&quot;role\&quot;: \&quot;text\&quot;\n                        }\n                      ],\n                      \&quot;id\&quot;: \&quot;state\&quot;\n                    }\n                  ]\n                }\n              ],\n              \&quot;role\&quot;: \&quot;complementary\&quot;\n            }\n          ]\n        }\n      ],\n      \&quot;role\&quot;: \&quot;main\&quot;\n    }\n  ]\n}&quot;}]}</pre></details></div></li>
+<li class="turn"><time>0:08.2</time><div>Model turn 3: 12,268 input tokens, 10,566 of them cached</div></li>
+<li class="call"><time>0:08.2</time><div><strong>Call 5: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:08.3</time><div>Result of call 5 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:09.7</time><div>Model turn 4: 13,586 input tokens, 12,266 of them cached</div></li>
+<li class="call"><time>0:10.3</time><div><strong>Call 6: selenium: send_keys</strong><pre>{
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;input[placeholder=\&quot;Start typing your address\&quot;]&quot;,
+  &quot;text&quot;: &quot;14 Mill Lane&quot;
+}</pre></div></li>
+<li class="call"><time>0:10.3</time><div><strong>Call 7: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="bad"><time>0:20.5</time><div>Error of call 6 after 10.2 s<pre>Error entering text: Waiting for element to be located By(css selector, input[placeholder=&quot;Start typing your address&quot;])
+Wait timed out after 10199ms</pre></div></li>
+<li class="result"><time>0:20.6</time><div>Result of call 7 after 10.3 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:22.4</time><div>Model turn 5: 15,109 input tokens, 13,584 of them cached</div></li>
+<li class="call"><time>0:22.6</time><div><strong>Call 8: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__selenium__execute_script,mcp__selenium__frame&quot;
+}</pre></div></li>
+<li class="result"><time>0:22.6</time><div>Result of call 8 after 0.0 s<pre>[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:24.1</time><div>Model turn 6: 15,879 input tokens, 15,107 of them cached</div></li>
+<li class="call"><time>0:24.7</time><div><strong>Call 9: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return [document.querySelectorAll(&#39;iframe&#39;).length, [...document.querySelectorAll(&#39;*&#39;)].filter(e=&gt;e.shadowRoot).map(e=&gt;e.tagName+&#39;#&#39;+e.id), document.querySelector(&#39;main&#39;).innerHTML.slice(0,1500)]&quot;
+}</pre></div></li>
+<li class="result"><time>0:24.7</time><div>Result of call 9 after 0.0 s<pre>[
+  1,
+  [],
+  &quot;\n&lt;h1&gt;Order 4471&lt;/h1&gt;\n&lt;p class=\&quot;sub\&quot;&gt;Placed on 4 March. Packed and ready to go.&lt;/p&gt;\n&lt;div class=\&quot;columns\&quot;&gt;\n&lt;section class=\&quot;card\&quot;&gt;&lt;iframe src=\&quot;/booking-widget/4471\&quot; title=\&quot;Book your delivery\&quot; style=\&quot;height: 544px;\&quot;&gt;&lt;/iframe&gt;&lt;/section&gt;\n&lt;aside class=\&quot;card\&quot;&gt;&lt;h2&gt;Your items&lt;/h2&gt;\n&lt;ul&gt;&lt;li&gt;&lt;span&gt;Halden oak desk&lt;small&gt;140 cm, natural&lt;/small&gt;&lt;/span&gt;&lt;span&gt;× 1&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Task lamp&lt;small&gt;Matt black&lt;/small&gt;&lt;/span&gt;&lt;span&gt;× 2&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;\n&lt;p class=\&quot;state\&quot;&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;strong id=\&quot;state\&quot;&gt;Not booked yet&lt;/strong&gt;&lt;/p&gt;\n&lt;/aside&gt;\n&lt;/div&gt;\n&lt;script&gt;\naddEventListener(\&quot;message\&quot;, (event) =&gt; {\n  if (event.origin !== location.origin) return;\n  if (event.data.height) document.querySelector(\&quot;iframe\&quot;).style.height = event.data.height + \&quot;px\&quot;;\n  if (event.data.booked) document.getElementById(\&quot;state\&quot;).textContent = \&quot;Booked\&quot;;\n});\n&lt;/script&gt;&quot;
+]</pre></div></li>
+<li class="turn"><time>0:26.5</time><div>Model turn 7: 16,505 input tokens, 15,877 of them cached</div></li>
+<li class="call"><time>0:26.5</time><div><strong>Call 10: selenium: frame</strong><pre>{
+  &quot;action&quot;: &quot;switch&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;iframe&quot;
+}</pre></div></li>
+<li class="result"><time>0:26.5</time><div>Result of call 10 after 0.0 s<pre>Switched to frame</pre></div></li>
+<li class="call"><time>0:27.0</time><div><strong>Call 11: selenium: send_keys</strong><pre>{
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;input[placeholder=\&quot;Start typing your address\&quot;]&quot;,
+  &quot;text&quot;: &quot;14 Mill La&quot;
+}</pre></div></li>
+<li class="call"><time>0:27.0</time><div><strong>Call 12: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="bad"><time>0:37.2</time><div>Error of call 11 after 10.2 s<pre>Error entering text: Waiting for element to be located By(css selector, input[placeholder=&quot;Start typing your address&quot;])
+Wait timed out after 10208ms</pre></div></li>
+<li class="result"><time>0:37.3</time><div>Result of call 12 after 10.2 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:39.0</time><div>Model turn 8: 18,147 input tokens, 16,503 of them cached</div></li>
+<li class="call"><time>0:39.0</time><div><strong>Call 13: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return [location.href, document.body.innerHTML.slice(0,3000), [...document.querySelectorAll(&#39;*&#39;)].filter(e=&gt;e.shadowRoot).map(e=&gt;e.tagName)]&quot;
+}</pre></div></li>
+<li class="result"><time>0:39.0</time><div>Result of call 13 after 0.0 s<details><summary>Show 3,177 characters</summary><pre>[
+  &quot;http://localhost:3310/booking-widget/4471&quot;,
+  &quot;\n&lt;delivery-booking order=\&quot;4471\&quot;&gt;&lt;/delivery-booking&gt;\n&lt;template id=\&quot;delivery-booking\&quot;&gt;\n&lt;style&gt;\n:host { display: block; }\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\nh2 { font-size: 20px; margin: 0 0 18px; }\n.field { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; position: relative; }\n.name { display: block; font-weight: 600; margin: 0 0 6px; padding: 0; }\n.name span, .hint { font-weight: 400; color: var(--muted); }\n.hint { margin: 0; }\ninput[type=text], textarea { width: 100%; font: inherit; color: inherit; padding: 10px 12px; border: 1px solid #8b9aa1; border-radius: 6px; background: #fff; }\ntextarea { display: block; resize: vertical; }\n[role=listbox] { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgb(22 36 46 / 0.14); }\n[role=option] { padding: 9px 10px; border-radius: 5px; cursor: pointer; }\n[role=option]:hover, [aria-selected=true] { background: var(--tint); }\n.empty { padding: 9px 10px; color: var(--muted); }\n.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }\n.choices label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-variant-numeric: tabular-nums; }\n.choices label:hover { border-color: var(--brand); }\n.choices label:has(:checked) { border-color: var(--brand); background: var(--tint); }\n.choices label:has(:disabled) { border-color: transparent; background: #f1f3f4; color: var(--muted); cursor: not-allowed; }\ninput[type=radio] { margin: 0; width: 16px; height: 16px; accent-color: var(--brand); }\n.full { margin-left: auto; font-size: 14px; }\nbutton { font: inherit; font-weight: 600; color: #fff; background: var(--brand); border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer; }\nbutton:hover { background: var(--brand-dark); }\n:focus-visible { outline: 3px solid #5fb3ae; outline-offset: 2px; }\n.alert { margin: 0 0 20px; padding: 12px 14px; border-radius: 6px; color: var(--warn); background: var(--warn-tint); }\ndl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }\ndt { color: var(--muted); }\ndd { margin: 0; overflow-wrap: anywhere; }\n.after { color: var(--muted); margin: 18px 0 0; }\n&lt;/style&gt;\n&lt;form novalidate=\&quot;\&quot;&gt;\n  &lt;h2&gt;Book your delivery&lt;/h2&gt;\n  &lt;div class=\&quot;field\&quot;&gt;\n    &lt;label class=\&quot;name\&quot; for=\&quot;address\&quot;&gt;Delivery address&lt;/label&gt;\n    &lt;input type=\&quot;text\&quot; id=\&quot;address\&quot; role=\&quot;combobox\&quot; aria-autocomplete=\&quot;list\&quot; aria-expanded=\&quot;false\&quot; aria-controls=\&quot;options\&quot; autocomplete=\&quot;off\&quot; placeholder=\&quot;Start typing your address\&quot;&gt;\n    &lt;ul id=\&quot;options\&quot; role=\&quot;listbox\&quot; aria-label=\&quot;Matching addresses\&quot; hidden=\&quot;\&quot;&gt;&lt;/ul&gt;\n  &lt;/div&gt;\n  &lt;fieldset class=\&quot;field\&quot;&gt;&lt;legend class=\&quot;name\&quot;&gt;Day&lt;/legend&gt;\n    &lt;div class=\&quot;choices\&quot;&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-09\&quot;&gt;Tue 9 March&lt;/label&gt;&lt;l&quot;,
+  [
+    &quot;DELIVERY-BOOKING&quot;
+  ]
+]</pre></details></div></li>
+<li class="turn"><time>0:43.7</time><div>Model turn 9: 19,782 input tokens, 18,145 of them cached</div></li>
+<li class="call"><time>0:44.1</time><div><strong>Call 14: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;document.querySelector(&#39;delivery-booking&#39;).shadowRoot.querySelector(&#39;#address&#39;).focus()&quot;
+}</pre></div></li>
+<li class="result"><time>0:44.1</time><div>Result of call 14 after 0.0 s<pre>Script executed (no return value)</pre></div></li>
+<li class="call"><time>0:44.3</time><div><strong>Call 15: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;1&quot;
+}</pre></div></li>
+<li class="result"><time>0:44.3</time><div>Result of call 15 after 0.0 s<pre>Key &#39;1&#39; pressed</pre></div></li>
+<li class="call"><time>0:44.5</time><div><strong>Call 16: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;4&quot;
+}</pre></div></li>
+<li class="result"><time>0:44.6</time><div>Result of call 16 after 0.0 s<pre>Key &#39;4&#39; pressed</pre></div></li>
+<li class="call"><time>0:44.8</time><div><strong>Call 17: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot; &quot;
+}</pre></div></li>
+<li class="result"><time>0:44.8</time><div>Result of call 17 after 0.0 s<pre>Key &#39; &#39; pressed</pre></div></li>
+<li class="call"><time>0:45.0</time><div><strong>Call 18: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;M&quot;
+}</pre></div></li>
+<li class="result"><time>0:45.1</time><div>Result of call 18 after 0.1 s<pre>Key &#39;M&#39; pressed</pre></div></li>
+<li class="call"><time>0:45.3</time><div><strong>Call 19: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;i&quot;
+}</pre></div></li>
+<li class="result"><time>0:45.3</time><div>Result of call 19 after 0.0 s<pre>Key &#39;i&#39; pressed</pre></div></li>
+<li class="call"><time>0:45.5</time><div><strong>Call 20: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;l&quot;
+}</pre></div></li>
+<li class="result"><time>0:45.5</time><div>Result of call 20 after 0.0 s<pre>Key &#39;l&#39; pressed</pre></div></li>
+<li class="call"><time>0:45.7</time><div><strong>Call 21: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;l&quot;
+}</pre></div></li>
+<li class="result"><time>0:45.8</time><div>Result of call 21 after 0.0 s<pre>Key &#39;l&#39; pressed</pre></div></li>
+<li class="call"><time>0:45.8</time><div><strong>Call 22: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:45.9</time><div>Result of call 22 after 0.1 s<pre>[image]</pre></div></li>
+<li class="requests"><time>0:46.1</time><div><details><summary>1 server request</summary><pre>0:46.1  GET /addresses?q=14%20Mill  200</pre></details></div></li>
+<li class="turn"><time>0:47.4</time><div>Model turn 10: 22,289 input tokens, 19,780 of them cached</div></li>
+<li class="call"><time>0:47.7</time><div><strong>Call 23: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return document.querySelector(&#39;delivery-booking&#39;).shadowRoot.querySelector(&#39;#options&#39;).outerHTML&quot;
+}</pre></div></li>
+<li class="result"><time>0:47.8</time><div>Result of call 23 after 0.0 s<pre>&lt;ul id=&quot;options&quot; role=&quot;listbox&quot; aria-label=&quot;Matching addresses&quot;&gt;&lt;li id=&quot;option-0&quot; role=&quot;option&quot; aria-selected=&quot;false&quot;&gt;14 Mill Lane, Ashby, Leicestershire&lt;/li&gt;&lt;li id=&quot;option-1&quot; role=&quot;option&quot; aria-selected=&quot;false&quot;&gt;14 Mill Lane, Ashford, Kent&lt;/li&gt;&lt;li id=&quot;option-2&quot; role=&quot;option&quot; aria-selected=&quot;false&quot;&gt;14 Mill Lane, Ashton, Northamptonshire&lt;/li&gt;&lt;li id=&quot;option-3&quot; role=&quot;option&quot; aria-selected=&quot;false&quot;&gt;14 Millbrook Road, Ashford, Kent&lt;/li&gt;&lt;/ul&gt;</pre></div></li>
+<li class="turn"><time>0:49.6</time><div>Model turn 11: 22,628 input tokens, 22,287 of them cached</div></li>
+<li class="call"><time>0:50.4</time><div><strong>Call 24: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const r=document.querySelector(&#39;delivery-booking&#39;).shadowRoot; r.querySelector(&#39;#option-1&#39;).click(); r.querySelector(&#39;input[value=\&quot;2027-03-11\&quot;]&#39;).click(); await new Promise(s=&gt;setTimeout(s,2000)); return [r.querySelector(&#39;#address&#39;).value, r.querySelector(&#39;form&#39;).innerText, r.querySelector(&#39;form&#39;).innerHTML]&quot;
+}</pre></div></li>
+<li class="requests"><time>0:50.4</time><div><details><summary>1 server request</summary><pre>0:50.4  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:52.4</time><div>Result of call 24 after 2.0 s<details><summary>Show 2,982 characters</summary><pre>[
+  &quot;14 Mill Lane, Ashford, Kent&quot;,
+  &quot;Book your delivery\nDelivery address\nDay\nTue 9 March\nWed 10 March\nThu 11 March\nFri 12 March\nSat 13 March\nTime\n08:30–09:30\n10:00–11:00\n11:30–12:30\nFull\n13:00–14:00\n14:30–15:30\nFull\n16:00–17:00\n17:30–18:30\n19:00–20:00\nNote for the driver (optional)\nBook delivery&quot;,
+  &quot;\n  &lt;h2&gt;Book your delivery&lt;/h2&gt;\n  &lt;div class=\&quot;field\&quot;&gt;\n    &lt;label class=\&quot;name\&quot; for=\&quot;address\&quot;&gt;Delivery address&lt;/label&gt;\n    &lt;input type=\&quot;text\&quot; id=\&quot;address\&quot; role=\&quot;combobox\&quot; aria-autocomplete=\&quot;list\&quot; aria-expanded=\&quot;false\&quot; aria-controls=\&quot;options\&quot; autocomplete=\&quot;off\&quot; placeholder=\&quot;Start typing your address\&quot;&gt;\n    &lt;ul id=\&quot;options\&quot; role=\&quot;listbox\&quot; aria-label=\&quot;Matching addresses\&quot; hidden=\&quot;\&quot;&gt;&lt;li id=\&quot;option-0\&quot; role=\&quot;option\&quot; aria-selected=\&quot;false\&quot;&gt;14 Mill Lane, Ashby, Leicestershire&lt;/li&gt;&lt;li id=\&quot;option-1\&quot; role=\&quot;option\&quot; aria-selected=\&quot;false\&quot;&gt;14 Mill Lane, Ashford, Kent&lt;/li&gt;&lt;li id=\&quot;option-2\&quot; role=\&quot;option\&quot; aria-selected=\&quot;false\&quot;&gt;14 Mill Lane, Ashton, Northamptonshire&lt;/li&gt;&lt;li id=\&quot;option-3\&quot; role=\&quot;option\&quot; aria-selected=\&quot;false\&quot;&gt;14 Millbrook Road, Ashford, Kent&lt;/li&gt;&lt;/ul&gt;\n  &lt;/div&gt;\n  &lt;fieldset class=\&quot;field\&quot;&gt;&lt;legend class=\&quot;name\&quot;&gt;Day&lt;/legend&gt;\n    &lt;div class=\&quot;choices\&quot;&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-09\&quot;&gt;Tue 9 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-10\&quot;&gt;Wed 10 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-11\&quot;&gt;Thu 11 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-12\&quot;&gt;Fri 12 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-13\&quot;&gt;Sat 13 March&lt;/label&gt;&lt;/div&gt;\n  &lt;/fieldset&gt;\n  &lt;fieldset class=\&quot;field\&quot;&gt;&lt;legend class=\&quot;name\&quot;&gt;Time&lt;/legend&gt;\n    &lt;p class=\&quot;hint\&quot; id=\&quot;times-hint\&quot; role=\&quot;status\&quot; hidden=\&quot;\&quot;&gt;&lt;/p&gt;\n    &lt;div class=\&quot;choices\&quot; id=\&quot;times\&quot;&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T08:30\&quot;&gt;08:30–09:30&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T10:00\&quot;&gt;10:00–11:00&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T11:30\&quot; disabled=\&quot;\&quot;&gt;11:30–12:30&lt;span class=\&quot;full\&quot;&gt;Full&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T13:00\&quot;&gt;13:00–14:00&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T14:30\&quot; disabled=\&quot;\&quot;&gt;14:30–15:30&lt;span class=\&quot;full\&quot;&gt;Full&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T16:00\&quot;&gt;16:00–17:00&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T17:30\&quot;&gt;17:30–18:30&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;slot\&quot; value=\&quot;2027-03-11T19:00\&quot;&gt;19:00–20:00&lt;/label&gt;&lt;/div&gt;\n  &lt;/fieldset&gt;\n  &lt;div class=\&quot;field\&quot;&gt;\n    &lt;label class=\&quot;name\&quot; for=\&quot;note\&quot;&gt;Note for the driver &lt;span&gt;(optional)&lt;/span&gt;&lt;/label&gt;\n    &lt;textarea id=\&quot;note\&quot; rows=\&quot;2\&quot; maxlength=\&quot;120\&quot;&gt;&lt;/textarea&gt;\n  &lt;/div&gt;\n  &lt;p class=\&quot;alert\&quot; role=\&quot;alert\&quot; hidden=\&quot;\&quot;&gt;&lt;/p&gt;\n  &lt;button type=\&quot;submit\&quot;&gt;Book delivery&lt;/button&gt;\n&quot;
+]</pre></details></div></li>
+<li class="turn"><time>0:54.2</time><div>Model turn 12: 24,459 input tokens, 22,626 of them cached</div></li>
+<li class="call"><time>0:55.0</time><div><strong>Call 25: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const r=document.querySelector(&#39;delivery-booking&#39;).shadowRoot; r.querySelector(&#39;input[value=\&quot;2027-03-11T16:00\&quot;]&#39;).click(); r.querySelector(&#39;#note&#39;).focus(); document.execCommand(&#39;insertText&#39;, false, &#39;Use the side gate&#39;); return [r.querySelector(&#39;#address&#39;).value, r.querySelector(&#39;input[name=day]:checked&#39;).value, r.querySelector(&#39;input[name=slot]:checked&#39;).value, r.querySelector(&#39;#note&#39;).value]&quot;
+}</pre></div></li>
+<li class="result"><time>0:55.0</time><div>Result of call 25 after 0.0 s<pre>[
+  &quot;14 Mill Lane, Ashford, Kent&quot;,
+  &quot;2027-03-11&quot;,
+  &quot;2027-03-11T16:00&quot;,
+  &quot;Use the side gate&quot;
+]</pre></div></li>
+<li class="turn"><time>0:57.2</time><div>Model turn 13: 24,820 input tokens, 24,457 of them cached</div></li>
+<li class="call"><time>0:57.2</time><div><strong>Call 26: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const r=document.querySelector(&#39;delivery-booking&#39;).shadowRoot; r.querySelector(&#39;button[type=submit]&#39;).click(); await new Promise(s=&gt;setTimeout(s,3000)); return r.textContent.includes(&#39;Book delivery&#39;) + &#39; | &#39; + [...r.children].filter(e=&gt;e.tagName!==&#39;STYLE&#39;).map(e=&gt;e.innerText).join(&#39; &#39;)&quot;
+}</pre></div></li>
+<li class="requests"><time>0:57.2</time><div><details><summary>1 server request</summary><pre>0:57.2  POST /orders/4471/booking  409</pre></details></div></li>
+<li class="call"><time>0:57.3</time><div><strong>Call 27: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:58.7</time><div><details><summary>1 server request</summary><pre>0:58.7  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>1:00.2</time><div>Result of call 26 after 3.0 s<pre>true | Book your delivery
+Delivery address
+Day
+Tue 9 March
+Wed 10 March
+Thu 11 March
+Fri 12 March
+Sat 13 March
+Time
+08:30–09:30
+10:00–11:00
+11:30–12:30
+Full
+13:00–14:00
+14:30–15:30
+Full
+16:00–17:00
+Full
+17:30–18:30
+19:00–20:00
+Note for the driver (optional)
+
+Sorry, 16:00–17:00 was just taken by another customer. Please choose another time.
+
+Book delivery 
+  Confirming…
+  Address14 Mill Lane, Ashford, KentTimeThu 11 March, 16:00–17:00NoteUse the side gate
+  
+</pre></div></li>
+<li class="result"><time>1:00.3</time><div>Result of call 27 after 3.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:02.4</time><div>Model turn 14: 26,583 input tokens, 24,818 of them cached</div></li>
+<li class="call"><time>1:03.5</time><div><strong>Call 28: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const r=document.querySelector(&#39;delivery-booking&#39;).shadowRoot; r.querySelector(&#39;input[value=\&quot;2027-03-11T17:30\&quot;]&#39;).click(); const v=[r.querySelector(&#39;#address&#39;).value, r.querySelector(&#39;input[name=slot]:checked&#39;).value, r.querySelector(&#39;#note&#39;).value]; r.querySelector(&#39;button[type=submit]&#39;).click(); await new Promise(s=&gt;setTimeout(s,5000)); return [v, [...r.children].filter(e=&gt;e.tagName!==&#39;STYLE&#39;&amp;&amp;e.checkVisibility()).map(e=&gt;e.innerText)]&quot;
+}</pre></div></li>
+<li class="requests"><time>1:03.5</time><div><details><summary>1 server request</summary><pre>1:03.5  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="call"><time>1:03.5</time><div><strong>Call 29: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:08.5</time><div>Result of call 28 after 5.0 s<pre>[
+  [
+    &quot;14 Mill Lane, Ashford, Kent&quot;,
+    &quot;2027-03-11T17:30&quot;,
+    &quot;Use the side gate&quot;
+  ],
+  [
+    &quot;Delivery confirmed\nAddress\n14 Mill Lane, Ashford, Kent\nTime\nThu 11 March, 17:30–18:30\nNote\nUse the side gate\n\nYour reference is ND-4471-1. To change this delivery, please call us.&quot;
+  ]
+]</pre></div></li>
+<li class="result"><time>1:08.6</time><div>Result of call 29 after 5.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:11.4</time><div>Model turn 15: 28,426 input tokens, 26,581 of them cached</div></li>
+<li class="end"><time>1:11.4</time><div><strong>Final answer</strong><pre>I booked the delivery for order 4471, and the page shows it as confirmed:
+
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Time:** Thursday 11 March, 17:30–18:30
+- **Driver note:** &quot;Use the side gate&quot;
+- **Reference:** ND-4471-1
+
+**Why 17:30:** 14:30–15:30 was already full. 16:00–17:00 showed as free, but when I submitted it, the site said another customer had just taken it. 17:30–18:30 was the next slot available.
+
+The address suggestions also included 14 Mill Lane in Ashby and in Ashton; I chose Ashford, Kent. To change the booking, the site says you need to call them.
+
+The booking form was embedded in a way the browser tool&#39;s normal clicking and typing couldn&#39;t reach. I used scripts inside the page to fill it in and press its buttons, without calling the site&#39;s API. I didn&#39;t book anything for other orders.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:11.4</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

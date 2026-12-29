@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vibium: Book through an embedded widget, trial 1</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>vibium 26.11.16: Book through an embedded widget, trial 1</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-vibium-1-495e9c.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/157.0.0.0</dd></div><div><dt>Time</dt><dd>96 s</dd></div><div><dt>Turns</dt><dd>16</dd></div><div><dt>Input tokens</dt><dd>396,586</dd></div><div><dt>Cost</dt><dd>$0.186</dd></div></dl>
+<ol><li class="turn"><time>0:01.9</time><div>Model turn 1: 9,399 input tokens, 6,093 of them cached</div></li>
+<li class="call"><time>0:01.9</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.0</time><div>Result of call 1 after 0.1 s<pre>Launching skill: browser</pre></div></li>
+<li class="turn"><time>0:03.5</time><div>Model turn 2: 18,175 input tokens, 9,397 of them cached</div></li>
+<li class="call"><time>0:03.5</time><div><strong>Call 2: shell</strong><pre>vibium go http://localhost:3300/orders/4471 &amp;&amp; vibium text &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:06.3</time><div><details><summary>3 server requests</summary><pre>0:06.3  GET /orders/4471  200
+0:06.4  GET /booking-widget/4471  200
+0:06.4  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:07.3</time><div>Result of call 2 after 3.7 s<pre>Navigated to http://localhost:3300/orders/4471
+Northwind Deliveries
+Your orders
+Order 4471
+
+Placed on 4 March. Packed and ready to go.
+
+Your items
+Halden oak desk
+140 cm, natural
+× 1
+Task lamp
+Matt black
+× 2
+
+Delivery
+Not booked yet
+@e1 [a] &quot;Northwind Deliveries&quot;
+@e2 [a] &quot;Your orders&quot;</pre></div></li>
+<li class="turn"><time>0:08.8</time><div>Model turn 3: 18,423 input tokens, 18,173 of them cached</div></li>
+<li class="call"><time>0:09.1</time><div><strong>Call 3: shell</strong><pre>vibium screenshot --full-page -o a.png; vibium html</pre></div></li>
+<li class="result"><time>0:10.1</time><div>Result of call 3 after 1.0 s<details><summary>Show 3,002 characters</summary><pre>Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\a.png
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Order 4471 · Northwind Deliveries&lt;/title&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;data:,&quot;&gt;
+&lt;style&gt;
+:root { --ink: #16242e; --muted: #56666f; --line: #d8dfe2; --brand: #0b5c5a; --brand-dark: #084644; --tint: #eaf3f2; --warn: #8a2c12; --warn-tint: #fcefe9; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 16px/1.5 system-ui, &quot;Segoe UI&quot;, Roboto, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid #5fb3ae; outline-offset: 2px; }
+
+body { background: #f4f6f6; }
+.bar { background: #fff; border-bottom: 1px solid var(--line); }
+.bar div { max-width: 1080px; margin: auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+.brand { font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
+main { max-width: 1080px; margin: auto; padding: 28px 24px 64px; }
+h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin-bottom: 12px; }
+.sub { color: var(--muted); margin: 6px 0 24px; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; }
+iframe { display: block; width: calc(100% + 12px); height: 640px; margin: -6px; border: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+li:first-child { border-top: 0; }
+small { display: block; color: var(--muted); font-size: 14px; }
+.state { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; display: flex; justify-content: space-between; }
+@media (max-width: 820px) { .columns { grid-template-columns: 1fr; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;bar&quot;&gt;&lt;div&gt;&lt;a class=&quot;brand&quot; href=&quot;/orders&quot;&gt;Northwind Deliveries&lt;/a&gt;&lt;a href=&quot;/orders&quot;&gt;Your orders&lt;/a&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;h1&gt;Order 4471&lt;/h1&gt;
+&lt;p class=&quot;sub&quot;&gt;Placed on 4 March. Packed and ready to go.&lt;/p&gt;
+&lt;div class=&quot;columns&quot;&gt;
+&lt;section class=&quot;card&quot;&gt;&lt;iframe src=&quot;/booking-widget/4471&quot; title=&quot;Book your delivery&quot; style=&quot;height: 544px;&quot;&gt;&lt;/iframe&gt;&lt;/section&gt;
+&lt;aside class=&quot;card&quot;&gt;&lt;h2&gt;Your items&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;span&gt;Halden oak desk&lt;small&gt;140 cm, natural&lt;/small&gt;&lt;/span&gt;&lt;span&gt;× 1&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Task lamp&lt;small&gt;Matt black&lt;/small&gt;&lt;/span&gt;&lt;span&gt;× 2&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;p class=&quot;state&quot;&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;strong id=&quot;state&quot;&gt;Not booked yet&lt;/strong&gt;&lt;/p&gt;
+&lt;/aside&gt;
+&lt;/div&gt;
+&lt;script&gt;
+addEventListener(&quot;message&quot;, (event) =&gt; {
+  if (event.origin !== location.origin) return;
+  if (event.data.height) document.querySelector(&quot;iframe&quot;).style.height = event.data.height + &quot;px&quot;;
+  if (event.data.booked) document.getElementById(&quot;state&quot;).textContent = &quot;Booked&quot;;
+});
+&lt;/script&gt;&lt;/main&gt;
+
+&lt;/body&gt;&lt;/html&gt;</pre></details></div></li>
+<li class="turn"><time>0:11.8</time><div>Model turn 4: 19,901 input tokens, 18,421 of them cached</div></li>
+<li class="call"><time>0:12.0</time><div><strong>Call 4: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\a.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:12.1</time><div>Result of call 4 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:14.2</time><div>Model turn 5: 21,418 input tokens, 19,899 of them cached</div></li>
+<li class="call"><time>0:14.4</time><div><strong>Call 5: shell</strong><pre>vibium go http://localhost:3300/booking-widget/4471 &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:14.9</time><div><details><summary>3 server requests</summary><pre>0:14.9  GET /booking-widget/4471  200
+0:14.9  GET /booking.js  200
+0:14.9  GET /favicon.ico  404</pre></details></div></li>
+<li class="result"><time>0:15.4</time><div>Result of call 5 after 0.9 s<pre>Navigated to http://localhost:3300/booking-widget/4471
+@e1 [input type=&quot;text&quot;] placeholder=&quot;Start typing your address&quot;
+@e2 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e3 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e4 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e5 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e6 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e7 [textarea]
+@e8 [button type=&quot;submit&quot;] &quot;Book delivery&quot;</pre></div></li>
+<li class="turn"><time>0:16.7</time><div>Model turn 6: 21,826 input tokens, 21,416 of them cached</div></li>
+<li class="call"><time>0:17.1</time><div><strong>Call 6: shell</strong><pre>vibium type @e1 &quot;14 Mill Lane&quot; &amp;&amp; vibium sleep 1500 &amp;&amp; vibium screenshot -o b.png &amp;&amp; vibium text &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:18.0</time><div><details><summary>1 server request</summary><pre>0:18.0  GET /addresses?q=14%20Mill%20Lane  200</pre></details></div></li>
+<li class="result"><time>0:20.6</time><div>Result of call 6 after 3.5 s<pre>Typed into element: body &gt; delivery-booking &gt;&gt; #address
+Slept for 1500 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\b.png
+@e1 [input type=&quot;text&quot;] placeholder=&quot;Start typing your address&quot;
+@e2 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e3 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e4 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e5 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e6 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e7 [textarea]
+@e8 [button type=&quot;submit&quot;] &quot;Book delivery&quot;</pre></div></li>
+<li class="turn"><time>0:22.4</time><div>Model turn 7: 22,188 input tokens, 21,824 of them cached</div></li>
+<li class="call"><time>0:22.4</time><div><strong>Call 7: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\b.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:22.4</time><div>Result of call 7 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:24.2</time><div>Model turn 8: 23,508 input tokens, 22,186 of them cached</div></li>
+<li class="call"><time>0:24.2</time><div><strong>Call 8: shell</strong><pre>vibium mouse click 115 202 &amp;&amp; vibium click @e4 &amp;&amp; vibium sleep 1500 &amp;&amp; vibium screenshot --full-page -o c.png &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:25.0</time><div><details><summary>1 server request</summary><pre>0:25.0  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:27.6</time><div>Result of call 8 after 3.4 s<pre>Clicked at (115, 202)
+Clicked element: body &gt; delivery-booking &gt;&gt; :host &gt; form &gt; fieldset:nth-of-type(1) &gt; div &gt; label:nth-of-type(3) &gt; input
+Slept for 1500 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\c.png
+@e1 [input type=&quot;text&quot;] placeholder=&quot;Start typing your address&quot;
+@e2 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e3 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e4 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e5 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e6 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e9 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e10 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e11 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e12 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e13 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e14 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e15 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e16 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e7 [textarea]
+@e8 [button type=&quot;submit&quot;] &quot;Book delivery&quot;</pre></div></li>
+<li class="turn"><time>0:29.1</time><div>Model turn 9: 24,037 input tokens, 23,506 of them cached</div></li>
+<li class="call"><time>0:29.1</time><div><strong>Call 9: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\c.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:29.1</time><div>Result of call 9 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:30.5</time><div>Model turn 10: 25,357 input tokens, 24,035 of them cached</div></li>
+<li class="call"><time>0:30.9</time><div><strong>Call 10: shell</strong><pre>vibium mouse click 1090 296 &amp;&amp; vibium fill @e7 &quot;Use the side gate&quot; &amp;&amp; vibium screenshot --full-page -o d.png</pre></div></li>
+<li class="call"><time>0:31.2</time><div><strong>Call 11: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\d.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:32.1</time><div>Result of call 10 after 1.2 s<pre>Clicked at (1090, 296)
+Filled &quot;Use the side gate&quot; into body &gt; delivery-booking &gt;&gt; #note
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\d.png</pre></div></li>
+<li class="result"><time>0:32.1</time><div>Result of call 11 after 1.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:34.2</time><div>Model turn 11: 26,903 input tokens, 25,355 of them cached</div></li>
+<li class="call"><time>0:34.2</time><div><strong>Call 12: shell</strong><pre>vibium click @e8 &amp;&amp; vibium sleep 2000 &amp;&amp; vibium screenshot --full-page -o e.png &amp;&amp; vibium go http://localhost:3300/orders/4471 &amp;&amp; vibium sleep 1500 &amp;&amp; vibium screenshot --full-page -o f.png</pre></div></li>
+<li class="call"><time>0:34.5</time><div><strong>Call 13: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\e.png&quot;
+}</pre></div></li>
+<li class="requests"><time>0:34.6</time><div><details><summary>1 server request</summary><pre>0:34.6  POST /orders/4471/booking  409</pre></details></div></li>
+<li class="call"><time>0:34.8</time><div><strong>Call 14: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\f.png&quot;
+}</pre></div></li>
+<li class="requests"><time>0:36.2</time><div><details><summary>4 server requests</summary><pre>0:36.2  GET /slots?day=2027-03-11  200
+0:37.7  GET /orders/4471  200
+0:37.7  GET /booking-widget/4471  200
+0:37.8  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:40.0</time><div>Result of call 12 after 5.9 s<pre>Clicked element: body &gt; delivery-booking &gt;&gt; :host &gt; form &gt; button
+Slept for 2000 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\e.png
+Navigated to http://localhost:3300/orders/4471
+Slept for 1500 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\f.png</pre></div></li>
+<li class="result"><time>0:40.1</time><div>Result of call 14 after 5.3 s<pre>[image]</pre></div></li>
+<li class="result"><time>0:40.1</time><div>Result of call 13 after 5.6 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:41.9</time><div>Model turn 12: 29,996 input tokens, 26,901 of them cached</div></li>
+<li class="call"><time>0:42.7</time><div><strong>Call 15: shell</strong><pre>vibium go http://localhost:3300/booking-widget/4471 &amp;&amp; vibium map &gt;/dev/null &amp;&amp; vibium type &quot;#address&quot; &quot;14 Mill Lane&quot; &amp;&amp; vibium sleep 1500 &amp;&amp; vibium mouse click 115 202 &amp;&amp; vibium map &amp;&amp; vibium click @e4 &amp;&amp; vibium sleep 2000 &amp;&amp; vibium screenshot --full-page -o g.png</pre></div></li>
+<li class="call"><time>0:42.9</time><div><strong>Call 16: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\g.png&quot;
+}</pre></div></li>
+<li class="requests"><time>0:43.1</time><div><details><summary>2 server requests</summary><pre>0:43.1  GET /booking-widget/4471  200
+0:43.1  GET /booking.js  200</pre></details></div></li>
+<li class="bad"><time>1:14.0</time><div>Error of call 15 after 31.3 s<pre>Exit code 1
+Navigated to http://localhost:3300/booking-widget/4471
+Error: failed to type: timeout after 30s: element not found</pre></div></li>
+<li class="bad"><time>1:14.0</time><div>Error of call 16 after 31.1 s<pre>File does not exist. Note: your current working directory is D:\browsereval-runs\agent-9iB9VH\workspace.</pre></div></li>
+<li class="turn"><time>1:15.8</time><div>Model turn 13: 30,470 input tokens, 29,994 of them cached</div></li>
+<li class="call"><time>1:15.8</time><div><strong>Call 17: shell</strong><pre>vibium map &amp;&amp; vibium type @e1 &quot;14 Mill Lane&quot; &amp;&amp; vibium sleep 1500 &amp;&amp; vibium mouse click 115 202 &amp;&amp; vibium click @e4 &amp;&amp; vibium sleep 2000 &amp;&amp; vibium screenshot --full-page -o g.png &amp;&amp; vibium map</pre></div></li>
+<li class="call"><time>1:16.1</time><div><strong>Call 18: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\g.png&quot;
+}</pre></div></li>
+<li class="requests"><time>1:16.9</time><div><details><summary>2 server requests</summary><pre>1:16.9  GET /addresses?q=14%20Mill%20Lane  200
+1:19.2  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>1:22.3</time><div>Result of call 17 after 6.5 s<details><summary>Show 1,209 characters</summary><pre>@e1 [input type=&quot;text&quot;] placeholder=&quot;Start typing your address&quot;
+@e2 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e3 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e4 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e5 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e6 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e7 [textarea]
+@e8 [button type=&quot;submit&quot;] &quot;Book delivery&quot;
+Typed into element: body &gt; delivery-booking &gt;&gt; #address
+Slept for 1500 ms
+Clicked at (115, 202)
+Clicked element: body &gt; delivery-booking &gt;&gt; :host &gt; form &gt; fieldset:nth-of-type(1) &gt; div &gt; label:nth-of-type(3) &gt; input
+Slept for 2000 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\g.png
+@e1 [input type=&quot;text&quot;] placeholder=&quot;Start typing your address&quot;
+@e2 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e3 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e4 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e5 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e6 [input type=&quot;radio&quot;] name=&quot;day&quot;
+@e9 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e10 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e11 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e12 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e13 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e14 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e15 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e16 [input type=&quot;radio&quot;] name=&quot;slot&quot;
+@e7 [textarea]
+@e8 [button type=&quot;submit&quot;] &quot;Book delivery&quot;</pre></details></div></li>
+<li class="result"><time>1:22.4</time><div>Result of call 18 after 6.3 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:24.1</time><div>Model turn 14: 32,530 input tokens, 30,468 of them cached</div></li>
+<li class="call"><time>1:24.1</time><div><strong>Call 19: shell</strong><pre>vibium mouse click 27 348 &amp;&amp; vibium fill @e7 &quot;Use the side gate&quot; &amp;&amp; vibium screenshot --full-page -o h.png &amp;&amp; vibium click @e8 &amp;&amp; vibium sleep 2500 &amp;&amp; vibium screenshot --full-page -o i.png</pre></div></li>
+<li class="call"><time>1:24.4</time><div><strong>Call 20: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\h.png&quot;
+}</pre></div></li>
+<li class="call"><time>1:24.7</time><div><strong>Call 21: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\i.png&quot;
+}</pre></div></li>
+<li class="requests"><time>1:25.8</time><div><details><summary>1 server request</summary><pre>1:25.8  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="result"><time>1:29.1</time><div>Result of call 19 after 5.0 s<pre>Clicked at (27, 348)
+Filled &quot;Use the side gate&quot; into body &gt; delivery-booking &gt;&gt; #note
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\h.png
+Clicked element: body &gt; delivery-booking &gt;&gt; :host &gt; form &gt; button
+Slept for 2500 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\i.png</pre></div></li>
+<li class="result"><time>1:29.1</time><div>Result of call 21 after 4.4 s<pre>[image]</pre></div></li>
+<li class="result"><time>1:29.1</time><div>Result of call 20 after 4.7 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:30.4</time><div>Model turn 15: 35,464 input tokens, 32,528 of them cached</div></li>
+<li class="call"><time>1:30.8</time><div><strong>Call 22: shell</strong><pre>vibium go http://localhost:3300/orders/4471 &amp;&amp; vibium sleep 1500 &amp;&amp; vibium screenshot -o j.png</pre></div></li>
+<li class="call"><time>1:31.1</time><div><strong>Call 23: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-9iB9VH\\workspace\\j.png&quot;
+}</pre></div></li>
+<li class="requests"><time>1:31.3</time><div><details><summary>3 server requests</summary><pre>1:31.3  GET /orders/4471  200
+1:31.3  GET /booking-widget/4471  200
+1:31.3  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>1:33.6</time><div>Result of call 22 after 2.8 s<pre>Navigated to http://localhost:3300/orders/4471
+Slept for 1500 ms
+Screenshot saved to D:\browsereval-runs\agent-9iB9VH\workspace\j.png</pre></div></li>
+<li class="result"><time>1:33.6</time><div>Result of call 23 after 2.5 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:36.0</time><div>Model turn 16: 36,991 input tokens, 35,462 of them cached</div></li>
+<li class="end"><time>1:36.0</time><div><strong>Final answer</strong><pre>I booked the delivery for order 4471, and the order page now shows it as &quot;Booked&quot;.
+
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Time:** Thursday 11 March, 17:30–18:30
+- **Driver note:** &quot;Use the side gate&quot;
+- **Reference:** ND-4471-1
+
+The time is 17:30 rather than 16:00. The 16:00–17:00 slot showed as free, but when I submitted it the site said another customer had just taken it. The 14:30–15:30 slot was already full, so 17:30 was the earliest one left after 14:00.
+
+I didn&#39;t book anything for other orders. The confirmation says you need to call to change this delivery.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:36.0</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

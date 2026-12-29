@@ -4,7 +4,7 @@ import { drivers } from "./drivers/index.ts";
 import { computeMetrics, inputTokens } from "./metrics.ts";
 import { harnesses } from "./run.ts";
 import { tasks } from "./tasks/index.ts";
-import type { AgentEvent, ProxyEntry, RunRecord } from "./types.ts";
+import type { AgentEvent, ProxyEntry, RunRecord, Usage } from "./types.ts";
 
 export function median(values: number[]): number | null {
   if (!values.length) return null;
@@ -101,7 +101,7 @@ function summarizeTrack(track: Track, runs: RunRecord[]): TrackSummary {
   }));
   const comparedTasks = tasks.filter((_, i) => cells.every((c) => c.cells[i]!.runs.length));
   const rows = (comparedTasks.length ? byDriver : []).map((g) => summarizeDriver(g.filter((r) => comparedTasks.includes(r.task))))
-    .sort((a, b) => b.passes / b.runs - a.passes / a.runs || a.driver.localeCompare(b.driver));
+    .sort((a, b) => b.passes / b.runs - a.passes / a.runs || (a.costPerSuccess ?? 0) - (b.costPerSuccess ?? 0) || (a.tokensPerSuccess ?? 0) - (b.tokensPerSuccess ?? 0) || a.driver.localeCompare(b.driver));
   // Equal rates can come from different run counts. The narrowest range is the strictest one to compare with.
   const top = rows.filter((r) => r.passes / r.runs === rows[0]!.passes / rows[0]!.runs).sort((a, b) => b.range[0] - a.range[0])[0];
   const leaders = top ? rows.filter((r) => r.range[1] >= top.range[0]) : [];
@@ -170,10 +170,20 @@ export const infraNote = (setup: SetupSummary) => {
   const counts = Object.entries(setup.infraErrors), total = counts.reduce((sum, [, n]) => sum + n, 0);
   return `Infrastructure errors excluded: ${total}${total ? ` (${counts.map(([driver, n]) => `${driver} ${n}`).join(", ")})` : ""}.`;
 };
+/** The most runs that were ever going at the same moment. */
+export function mostAtOnce(runs: RunRecord[]): number {
+  const edges = runs.flatMap((r) => { const start = Date.parse(r.startedAt); return [[start, 1], [start + r.metrics.wallMs, -1]] as const; })
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let now = 0, most = 0;
+  for (const [, change] of edges) most = Math.max(most, now += change);
+  return most;
+}
 export const setupWarnings = (setup: SetupSummary) => [
   ...(setup.harnessVersions.length > 1 ? [`These runs mix ${setup.harness} versions ${listed(setup.harnessVersions)}, so differences between drivers may come from that.`] : []),
   ...(new Set(setup.records.map((r) => r.code)).size > 1 ? ["These runs were made by more than one version of the benchmark code, so differences between drivers may come from that."] : []),
   ...(setup.systems.length > 1 ? [`These runs mix operating systems (${listed(setup.systems)}), so differences between drivers may come from that.`] : []),
+  ...(setup.records.some((r) => r.metrics.costFromTokens) ? [`${setup.records.filter((r) => r.metrics.costFromTokens).length} of ${setup.records.length} runs were stopped before the agent gave a cost, so theirs was worked out from their tokens at the same prices.`] : []),
+  ...(mostAtOnce(setup.records) > 1 ? [`Up to ${mostAtOnce(setup.records)} runs shared this computer at the same time, so read small differences in time with care. Cost and tokens are affected much less.`] : []),
 ];
 export const provisionalNote = (t: TrackSummary) => (t.smallestCell < PROVISIONAL_BELOW
   ? `Provisional: the smallest group has ${t.smallestCell} run${t.smallestCell === 1 ? "" : "s"} per task and driver. Fewer than ${PROVISIONAL_BELOW} is too few to rank drivers.` : null);
@@ -246,6 +256,15 @@ const readLines = (file: string) => (fs.existsSync(file) ? fs.readFileSync(file,
 
 export type LoadedRun = { record: RunRecord; events: AgentEvent[]; requests: ProxyEntry[] };
 
+/** US dollars per million tokens, as charged in Claude Code's own cost figures for this benchmark (one-hour cache writes). */
+const PRICES: Record<string, Record<keyof Usage, number>> = {
+  "claude-sonnet-5-6": { freshInput: 2, cacheRead: 0.1, cacheWrite: 4, output: 10 },
+};
+export function costFromTokens(model: string, usage: Usage): number | null {
+  const price = PRICES[model];
+  return price ? (Object.keys(price) as (keyof Usage)[]).reduce((sum, k) => sum + (usage[k] * price[k]) / 1e6, 0) : null;
+}
+
 function plantedFault(id: string) {
   const task = tasks[id];
   return (task?.track === "controlled" && task.fault) || null;
@@ -260,7 +279,13 @@ function loadRun(dir: string, record: RunRecord): LoadedRun {
   const events = harness.parse(readLines(transcript));
   const requests = readLines(path.join(dir, record.runId, "requests.jsonl")) as ProxyEntry[];
   const startedAt = Date.parse(record.startedAt);
-  const metrics = computeMetrics(events, driver, { startedAt, endedAt: startedAt + record.metrics.wallMs }, record.track === "controlled" ? requests : null, plantedFault(record.task));
+  // Time ends at the agent's final answer. Its process can stay open longer when a driver leaves something running.
+  const endedAt = events.findLast((e) => e.kind === "final")?.t ?? startedAt + record.metrics.wallMs;
+  const metrics = computeMetrics(events, driver, { startedAt, endedAt }, record.track === "controlled" ? requests : null, plantedFault(record.task));
+  if (metrics.costUsd === null) {
+    const cost = costFromTokens(record.model, metrics.usage);
+    if (cost !== null) Object.assign(metrics, { costUsd: cost, costFromTokens: true });
+  }
   // Runs saved before lost connections were detected are corrected here too.
   const outcome = events.some((e) => e.kind === "infra_error") ? "infra_error" : record.outcome;
   return { record: { ...record, metrics, outcome }, events, requests };

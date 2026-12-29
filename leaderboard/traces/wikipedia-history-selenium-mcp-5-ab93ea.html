@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>selenium-mcp: Read a Wikipedia page history, trial 5</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>selenium-mcp 0.2.3: Read a Wikipedia page history, trial 5</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="wikipedia-history-selenium-mcp-5-ab93ea.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>13 s</dd></div><div><dt>Turns</dt><dd>5</dd></div><div><dt>Input tokens</dt><dd>55,637</dd></div><div><dt>Cost</dt><dd>$0.048</dd></div></dl>
+<ol><li class="turn"><time>0:03.0</time><div>Model turn 1: 8,295 input tokens, 4,640 of them cached</div></li>
+<li class="call"><time>0:03.0</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__selenium__start_browser,mcp__selenium__navigate,mcp__selenium__get_element_text,mcp__selenium__interact,mcp__selenium__take_screenshot,mcp__selenium__close_session&quot;
+}</pre></div></li>
+<li class="result"><time>0:03.0</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.1</time><div>Model turn 2: 9,577 input tokens, 8,293 of them cached</div></li>
+<li class="call"><time>0:05.1</time><div><strong>Call 2: selenium: start_browser</strong><pre>{
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;options&quot;: {
+    &quot;headless&quot;: true
+  }
+}</pre></div></li>
+<li class="call"><time>0:05.1</time><div><strong>Call 3: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.4</time><div><strong>Call 4: selenium: get_element_text</strong><pre>{
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;#pagehistory li, #mw-content-text ul li&quot;
+}</pre></div></li>
+<li class="result"><time>0:05.8</time><div>Result of call 2 after 0.7 s<pre>Browser started with session_id: [removed] (BiDi enabled: console logs, JS errors, and network activity are being captured)</pre></div></li>
+<li class="result"><time>0:07.8</time><div>Result of call 3 after 2.7 s<pre>Navigated to https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history</pre></div></li>
+<li class="result"><time>0:07.8</time><div>Result of call 4 after 2.4 s<pre>Find addition/removal (Alternate)</pre></div></li>
+<li class="turn"><time>0:09.4</time><div>Model turn 3: 10,066 input tokens, 9,575 of them cached</div></li>
+<li class="call"><time>0:09.6</time><div><strong>Call 5: selenium: get_element_text</strong><pre>{
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;#pagehistory&quot;
+}</pre></div></li>
+<li class="result"><time>0:09.9</time><div>Result of call 5 after 0.3 s<details><summary>Show 7,297 characters</summary><pre>17 December 2026
+curprev 07:45, 17 December 2026 Sdkb talk contribs m 34,702 bytes −24 Fix erroneously italicized comma and general fixes Tag: AWB
+2 December 2026
+curprev 17:12, 2 December 2026 WikipediholicRat talk contribs m 34,726 bytes −2 Fix MOS:CURLY; Cleaning up syntax using indent.js Tag: JWB
+26 October 2026
+curprev 08:03, 26 October 2026 Nicknme talk contribs 34,728 bytes +4 Use as of template
+17 August 2026
+curprev 18:53, 17 August 2026 BiblioGator talk contribs 34,724 bytes −13 →Function: replaced dead citation Tag: Visual edit
+10 August 2026
+curprev 11:36, 10 August 2026 DiophantineEquation talk contribs 34,737 bytes +5,370 Rescuing 30 sources and tagging 0 as dead.) #IABot (v2.0.9.5 Tag: IABotManagementConsole [1.3]
+curprev 11:34, 10 August 2026 DiophantineEquation talk contribs 29,367 bytes +101 fix dead link Tag: Visual edit
+curprev 09:41, 10 August 2026 InternetArchiveBot talk contribs 29,266 bytes +56 Rescuing 0 sources and tagging 1 as dead.) #IABot (v2.0.9.5
+4 August 2026
+curprev 07:12, 4 August 2026 Mykhal talk contribs m 29,210 bytes −36 →Browser market: ~upd./~simplif. wl
+28 July 2026
+curprev 14:10, 28 July 2026 Hasheleven23 talk contribs m 29,246 bytes +12 →Privacy Tag: Visual edit
+25 July 2026
+curprev 22:03, 25 July 2026 Jordan the Namco Gamer talk contribs 29,234 bytes +17
+No edit summary
+1 July 2026
+curprev 19:09, 1 July 2026 Marksaeed2024 talk contribs 29,217 bytes +10 →Browser market Tags: Visual edit Mobile edit Mobile web edit
+18 June 2026
+curprev 02:14, 18 June 2026 InternetArchiveBot talk contribs 29,207 bytes +22 Rescuing 1 sources and tagging 0 as dead.) #IABot (v2.0.9.5
+12 June 2026
+curprev 02:36, 12 June 2026 ND Nikhil talk contribs 29,185 bytes 0 →Security: Fixed typo Tags: canned edit summary Mobile edit Mobile app edit Android app edit App section source
+curprev 02:34, 12 June 2026 ND Nikhil talk contribs 29,185 bytes +76 →Security: added some more privacy focused browsers Tags: Mobile edit Mobile app edit Android app edit App section source Disambiguation links added
+curprev 02:32, 12 June 2026 ND Nikhil talk contribs 29,109 bytes +15 →Security: added LibreWolf to private browsers Tags: Mobile edit Mobile app edit Android app edit App section source
+5 June 2026
+curprev 22:09, 5 June 2026 Arbokran talk contribs 29,094 bytes +289 updated counts Tag: Visual edit
+22 May 2026
+curprev 17:03, 22 May 2026 GentleHillRacer talk contribs 28,805 bytes −1 grammar via WP:LCM Tag: Visual edit
+16 May 2026
+curprev 18:39, 16 May 2026 Icon of Destruction talk contribs m 28,806 bytes −1 Samsung Internet --&gt; Samsung Browser, new name
+30 April 2026
+curprev 04:21, 30 April 2026 InternetArchiveBot talk contribs 28,807 bytes +314 Rescuing 2 sources and tagging 0 as dead.) #IABot (v2.0.9.5
+20 April 2026
+curprev 13:11, 20 April 2026 Muymostaza talk contribs m 28,493 bytes −3
+No edit summary
+Tags: Visual edit Mobile edit Mobile web edit Advanced mobile edit
+29 March 2026
+curprev 01:23, 29 March 2026 Interstellarity talk contribs 28,496 bytes 0 →Browser market: Update Tags: Mobile edit Mobile web edit Advanced mobile edit
+curprev 01:20, 29 March 2026 Interstellarity talk contribs 28,496 bytes 0 Update Tags: Mobile edit Mobile web edit Advanced mobile edit
+16 February 2026
+curprev 01:31, 16 February 2026 BD2412 talk contribs m 28,496 bytes −6 clean up spacing around commas and other punctuation, replaced: ,N → , N, ,U → , U, ,n → , n Tag: AWB
+13 February 2026
+curprev 06:39, 13 February 2026 203N7HN6 talk contribs 28,502 bytes +2
+No edit summary
+Tag: Visual edit
+1 February 2026
+curprev 20:54, 1 February 2026 PrimeBOT talk contribs m 28,500 bytes −21 →Privacy: Task 17 - remove UTM parameters (Google analytics) from URLs Tag: AWB
+26 January 2026
+curprev 23:30, 26 January 2026 Steel1943 talk contribs m 28,521 bytes −2 →Privacy: fix common MOS:REFSPACE spacing errors, replaced: . &lt;ref → .&lt;ref (2) Tag: AWB
+4 January 2026
+curprev 00:36, 4 January 2026 GoingBatty talk contribs 28,523 bytes +22 →Privacy: fixed link Tag: Visual edit
+3 January 2026
+curprev 02:20, 3 January 2026 Arbokran talk contribs 28,501 bytes +861 study from 2020 added Tag: Visual edit
+30 November 2025
+curprev 14:30, 30 November 2025 Correr123 talk contribs 27,640 bytes +19 Añadi wi8pedia Tags: Visual edit Mobile edit Mobile web edit
+21 November 2025
+curprev 05:32, 21 November 2025 Macrakis talk contribs 27,621 bytes +5 Remove pleonasm Tags: Visual edit Mobile edit Mobile web edit Advanced mobile edit
+18 November 2025
+curprev 06:50, 18 November 2025 Citation bot talk contribs 27,616 bytes +11 Altered date. | Use this bot. Report bugs. | Suggested by Whoop whoop pull up | Category:Web browsers | #UCB_Category 99/100
+14 November 2025
+curprev 16:47, 14 November 2025 JebediahKerman8 talk contribs 27,605 bytes +69 →History
+8 November 2025
+curprev 21:04, 8 November 2025 Pek talk contribs 27,536 bytes +262 Added source and added smart TV&#39;s to the list.
+1 November 2025
+curprev 02:27, 1 November 2025 AnomieBOT talk contribs m 27,274 bytes +5 Dating maintenance tags: {{Dead link}}
+curprev 02:07, 1 November 2025 HeyElliott talk contribs 27,269 bytes +279 Added info to refs, MOS:US, ce Tag: 2017 wikitext editor
+24 August 2025
+curprev 15:12, 24 August 2025 Jarble talk contribs 26,990 bytes +4 adding Template:As of
+17 August 2025
+curprev 14:55, 17 August 2025 CommonsDelinker talk contribs 26,986 bytes −159 Removing Various_web_browsers_installed_on_windows_11_operating_system.png; it has been deleted from Commons by Josve05a because: per [[:c:Commons:Deletion
+12 August 2025
+curprev 22:30, 12 August 2025 MoonlitSpectre talk contribs m 27,145 bytes +11 →Security: Add a couple words for better flow/grammatical structure.
+curprev 04:36, 12 August 2025 Pmffl talk contribs 27,134 bytes −8 →Function: proper link
+curprev 02:44, 12 August 2025 InternetArchiveBot talk contribs 27,142 bytes +319 Rescuing 2 sources and tagging 0 as dead.) #IABot (v2.0.9.5
+7 August 2025
+curprev 16:57, 7 August 2025 Citation bot talk contribs 26,823 bytes −61 Altered title. Removed URL that duplicated identifier. | Use this bot. Report bugs. | Suggested by Abductive | #UCB_toolbar
+24 July 2025
+curprev 20:35, 24 July 2025 Pmffl talk contribs 26,884 bytes +101 →History: better AI browser info
+curprev 05:25, 24 July 2025 Pmffl talk contribs 26,783 bytes +812 →History: add new AI browser info
+curprev 04:47, 24 July 2025 Pmffl talk contribs 25,971 bytes −1,248 →History: remove PWA stuff - really just a Chrome thing
+19 June 2025
+curprev 03:23, 19 June 2025 GoingBatty talk contribs m 27,219 bytes −8 General fixes, replaced: Apple → Apple Tag: AWB
+17 April 2025
+curprev 12:06, 17 April 2025 Citation bot talk contribs 27,227 bytes +19 Added date. | Use this bot. Report bugs. | Suggested by Dominic3203 | Linked from User:LinguisticMystic/cs/outline | #UCB_webform_linked 2239/2277
+11 April 2025
+curprev 04:59, 11 April 2025 Pmffl talk contribs 27,208 bytes 0 move medley pic to Market section
+curprev 04:56, 11 April 2025 Pmffl talk contribs 27,208 bytes 0 change section order - Function before History
+curprev 04:55, 11 April 2025 Pmffl talk contribs 27,208 bytes −80 restore prior opening paragraph - more accurate
+8 April 2025
+curprev 16:27, 8 April 2025 MoonlitSpectre talk contribs m 27,288 bytes +8 →Browser market: Change subsection name slightly</pre></details></div></li>
+<li class="turn"><time>0:11.4</time><div>Model turn 4: 13,798 input tokens, 10,064 of them cached</div></li>
+<li class="call"><time>0:11.4</time><div><strong>Call 6: selenium: close_session</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:11.5</time><div>Result of call 6 after 0.1 s<pre>Browser session chrome_1798553524589 closed</pre></div></li>
+<li class="turn"><time>0:13.0</time><div>Model turn 5: 13,901 input tokens, 13,796 of them cached</div></li>
+<li class="end"><time>0:13.0</time><div><strong>Final answer</strong><pre>The most recent edit to &quot;Web browser&quot; in the page history was made at 07:45 on 17 December 2026 by Sdkb. It left the article at 34,702 bytes, a change of −24.
+
+ANSWER: 34702
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:13.0</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected 34702</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

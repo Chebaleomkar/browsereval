@@ -1,0 +1,841 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vibium: Set a milestone on many issues, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>vibium 26.11.16: Set a milestone on many issues, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="bulk-milestone-vibium-3-81e52a.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/157.0.0.0</dd></div><div><dt>Time</dt><dd>37 s</dd></div><div><dt>Turns</dt><dd>9</dd></div><div><dt>Input tokens</dt><dd>192,121</dd></div><div><dt>Cost</dt><dd>$0.112</dd></div></dl>
+<ol><li class="turn"><time>0:02.6</time><div>Model turn 1: 9,405 input tokens, 6,099 of them cached</div></li>
+<li class="call"><time>0:02.6</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.7</time><div>Result of call 1 after 0.1 s<pre>Launching skill: browser</pre></div></li>
+<li class="turn"><time>0:04.2</time><div>Model turn 2: 18,181 input tokens, 9,403 of them cached</div></li>
+<li class="call"><time>0:04.2</time><div><strong>Call 2: shell</strong><pre>vibium go http://localhost:3300/user/login &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:06.9</time><div><details><summary>13 server requests</summary><pre>0:06.9  GET /user/login  200
+0:07.0  GET /assets/css/index.BKfBFVjg.css  200
+0:07.0  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:07.0  GET /assets/js/iife.1IvaWjpF.js  200
+0:07.0  GET /assets/img/logo.svg  200
+0:07.0  GET /assets/js/index.DJLIwXVu.js  200
+0:07.0  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:07.0  GET /assets/js/colord.84Q3-V57.js  200
+0:07.0  GET /assets/js/errors.BeaYkwGQ.js  200
+0:07.0  GET /assets/js/dom.CaXPWsJj.js  200
+0:07.0  GET /assets/js/preload-helper.R788qrqa.js  200
+0:07.1  GET /assets/img/favicon.png  200
+0:07.1  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:07.6</time><div>Result of call 2 after 3.4 s<pre>Navigated to http://localhost:3300/user/login
+@e1 [a] &quot;Home&quot;
+@e2 [a] &quot;Explore&quot;
+@e3 [a] &quot;Help&quot;
+@e4 [a] &quot;Sign In&quot;
+@e5 [input type=&quot;text&quot;] name=&quot;user_name&quot;
+@e6 [input type=&quot;password&quot;] name=&quot;password&quot;
+@e7 [input type=&quot;checkbox&quot;] name=&quot;remember&quot;
+@e8 [button type=&quot;submit&quot;] &quot;Sign In&quot;
+@e9 [a] &quot;Forgot password?&quot;
+@e10 [button type=&quot;button&quot;] &quot;Sign in with a passkey&quot;
+@e11 [input type=&quot;checkbox&quot;] name=&quot;remember&quot;
+@e12 [a] &quot;Powered by Gitea&quot;
+@e13 [div] &quot;Auto&quot;
+@e14 [div] &quot;English
+			
+				Bahasa Indonesia
+				Deutsch
+				English
+			&quot;
+@e15 [a] &quot;Licenses&quot;
+@e16 [a] &quot;API&quot;</pre></div></li>
+<li class="turn"><time>0:09.5</time><div>Model turn 3: 18,576 input tokens, 18,179 of them cached</div></li>
+<li class="call"><time>0:09.5</time><div><strong>Call 3: shell</strong><pre>vibium fill @e5 maya &amp;&amp; vibium fill @e6 &#39;maya-Pw-4821&#39; &amp;&amp; vibium click @e8 &amp;&amp; vibium wait load &amp;&amp; vibium go &quot;http://localhost:3300/acme/storefront/issues?state=open&quot; &amp;&amp; vibium text &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:11.1</time><div><details><summary>9 server requests</summary><pre>0:11.1  POST /user/login  303
+0:11.2  GET /  200
+0:11.3  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:11.4  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:11.4  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:11.4  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:11.5  GET /-/ws  no status
+0:11.9  GET /acme/storefront/issues?state=open  200
+0:12.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:12.9</time><div>Result of call 3 after 3.5 s<details><summary>Show 7,102 characters</summary><pre>Filled &quot;maya&quot; into #user_name
+Filled &quot;maya-Pw-4821&quot; into #password
+Clicked element: body &gt; div &gt; div &gt; div &gt; div &gt; div &gt; div &gt; form &gt; div:nth-of-type(4) &gt; button
+Page loaded (readyState: complete)
+Navigated to http://localhost:3300/acme/storefront/issues?state=open
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Voucher emails go to spam 
+bug
+#14
+opened
+by
+ops-admin
+Discount banner overlaps the header 
+bug
+#13
+opened
+by
+ops-admin
+How do I export orders to CSV? 
+area/admin
+question
+#12
+opened
+by
+ops-admin
+Voucher field label is cut off on mobile 
+area/checkout
+bug
+#11
+opened
+by
+ops-admin
+Order summary shows wrong amount after voucher 
+area/checkout
+bug
+#10
+opened
+by
+ops-admin
+Admin order list is slow 
+area/admin
+bug
+#9
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Search returns nothing for accented characters 
+area/search
+bug
+#6
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+1
+2
+Powered by Gitea
+Version: 29.0.0
+Page: 254ms Template: 192ms
+Auto
+English
+Licenses
+API
+@e1 [a] &quot;Dashboard&quot;
+@e2 [a] &quot;Issues&quot;
+@e3 [a] &quot;Pull Requests&quot;
+@e4 [a] &quot;Milestones&quot;
+@e5 [a] &quot;Explore&quot;
+@e6 [a] &quot;Notifications&quot;
+@e7 [div] &quot;Create…&quot;
+@e8 [div] &quot;Profile and Settings…&quot;
+@e9 [a] &quot;acme&quot;
+@e10 [a] &quot;storefront&quot;
+@e11 [div] &quot;Switch repository&quot;
+@e12 [a] &quot;RSS Feed&quot;
+@e13 [button type=&quot;button&quot;] &quot;Watch&quot;
+@e14 [a] &quot;Star&quot;
+@e15 [a] &quot;Fork
+	0&quot;
+@e16 [a] &quot;Code&quot;
+@e17 [a] &quot;Issues23&quot;
+@e18 [a] &quot;Pull Requests&quot;
+@e19 [a] &quot;Actions&quot;
+@e20 [a] &quot;Packages&quot;
+@e21 [a] &quot;Projects&quot;
+@e22 [a] &quot;Releases&quot;
+@e23 [a] &quot;Wiki&quot;
+@e24 [a] &quot;Activity&quot;
+@e25 [input type=&quot;search&quot;] placeholder=&quot;Search…&quot;
+@e26 [button type=&quot;submit&quot;] &quot;Search…&quot;
+@e27 [a] &quot;Labels&quot;
+@e28 [a] &quot;Milestones&quot;
+@e29 [a] &quot;New Issue&quot;
+@e30 [input type=&quot;checkbox&quot;] title=&quot;Check/Uncheck all items&quot;
+@e31 [a] &quot;23 Open&quot;
+@e32 [a] &quot;2 Closed&quot;
+@e33 [div] &quot;Label
+	
+	
+		
+			
+			
+		
+		
+		
+			 Show archived labels
+			
+	&quot;
+@e34 [div] &quot;Milestone
+	
+	
+	
+		
+			
+			
+		
+		
+		All milestones
+		No miles&quot;
+@e35 [div] &quot;Shows a maximum of 30 users&quot;
+@e36 [div] &quot;Assignee 
+	
+		
+			
+			
+		
+		
+			
+			
+				 Assigned to nobody&quot;
+@e37 [div] &quot;Type
+		
+		
+		
+			All issues
+			Assigned to you
+			Created by&quot;
+@e38 [div] &quot;Sort
+	
+	
+	
+		Newest
+		Oldest
+		Most recently updated
+		Least&quot;
+@e39 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Currency switcher loses basket&quot;
+@e40 [a] &quot;Currency switcher loses basket&quot;
+@e41 [a] &quot;enhancement&quot;
+@e42 [a] &quot;#25&quot;
+@e43 [a] &quot;ops-admin&quot;
+@e44 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Slow image loading on category pages&quot;
+@e45 [a] &quot;Slow image loading on category pages&quot;
+@e46 [a] &quot;enhancement&quot;
+@e47 [a] &quot;#24&quot;
+@e48 [a] &quot;ops-admin&quot;
+@e49 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Cookie notice reappears&quot;
+@e50 [a] &quot;Cookie notice reappears&quot;
+@e51 [a] &quot;enhancement&quot;
+@e52 [a] &quot;#23&quot;
+@e53 [a] &quot;ops-admin&quot;
+@e54 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Gift wrap option&quot;
+@e55 [a] &quot;Gift wrap option&quot;
+@e56 [a] &quot;enhancement&quot;
+@e57 [a] &quot;#22&quot;
+@e58 [a] &quot;ops-admin&quot;
+@e59 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Improve empty basket page&quot;
+@e60 [a] &quot;Improve empty basket page&quot;
+@e61 [a] &quot;enhancement&quot;
+@e62 [a] &quot;#21&quot;
+@e63 [a] &quot;ops-admin&quot;
+@e64 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Password reset link expires too soon&quot;
+@e65 [a] &quot;Password reset link expires too soon&quot;
+@e66 [a] &quot;enhancement&quot;
+@e67 [a] &quot;#20&quot;
+@e68 [a] &quot;ops-admin&quot;
+@e69 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Show stock per warehouse&quot;
+@e70 [a] &quot;Show stock per warehouse&quot;
+@e71 [a] &quot;enhancement&quot;
+@e72 [a] &quot;#19&quot;
+@e73 [a] &quot;ops-admin&quot;
+@e74 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Filter chips wrap badly&quot;
+@e75 [a] &quot;Filter chips wrap badly&quot;
+@e76 [a] &quot;enhancement&quot;
+@e77 [a] &quot;#18&quot;
+@e78 [a] &quot;ops-admin&quot;
+@e79 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Remember the last used address&quot;
+@e80 [a] &quot;Remember the last used address&quot;
+@e81 [a] &quot;enhancement&quot;
+@e82 [a] &quot;#17&quot;
+@e83 [a] &quot;ops-admin&quot;
+@e84 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot;
+@e85 [a] &quot;Add keyboard shortcuts to the admin panel&quot;
+@e86 [a] &quot;area/admin&quot;
+@e87 [a] &quot;enhancement&quot;
+@e88 [a] &quot;#15&quot;
+@e89 [a] &quot;ops-admin&quot;
+@e90 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Voucher emails go to spam&quot;
+@e91 [a] &quot;Voucher emails go to spam&quot;
+@e92 [a] &quot;bug&quot;
+@e93 [a] &quot;#14&quot;
+@e94 [a] &quot;ops-admin&quot;
+@e95 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Discount banner overlaps the header&quot;
+@e96 [a] &quot;Discount banner overlaps the header&quot;
+@e97 [a] &quot;bug&quot;
+@e98 [a] &quot;#13&quot;
+@e99 [a] &quot;ops-admin&quot;
+@e100 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: How do I export orders to CSV?&quot;
+@e101 [a] &quot;How do I export orders to CSV?&quot;
+@e102 [a] &quot;area/admin&quot;
+@e103 [a] &quot;question&quot;
+@e104 [a] &quot;#12&quot;
+@e105 [a] &quot;ops-admin&quot;
+@e106 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Voucher field label is cut off on mobile&quot;
+@e107 [a] &quot;Voucher field label is cut off on mobile&quot;
+@e108 [a] &quot;area/checkout&quot;
+@e109 [a] &quot;bug&quot;
+@e110 [a] &quot;#11&quot;
+@e111 [a] &quot;ops-admin&quot;
+@e112 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Order summary shows wrong amount after vouche&quot;
+@e113 [a] &quot;Order summary shows wrong amount after voucher&quot;
+@e114 [a] &quot;area/checkout&quot;
+@e115 [a] &quot;bug&quot;
+@e116 [a] &quot;#10&quot;
+@e117 [a] &quot;ops-admin&quot;
+@e118 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Admin order list is slow&quot;
+@e119 [a] &quot;Admin order list is slow&quot;
+@e120 [a] &quot;area/admin&quot;
+@e121 [a] &quot;bug&quot;
+@e122 [a] &quot;#9&quot;
+@e123 [a] &quot;ops-admin&quot;
+@e124 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Allow stacking two vouchers&quot;
+@e125 [a] &quot;Allow stacking two vouchers&quot;
+@e126 [a] &quot;area/checkout&quot;
+@e127 [a] &quot;enhancement&quot;
+@e128 [a] &quot;#8&quot;
+@e129 [a] &quot;ops-admin&quot;
+@e130 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Search returns nothing for accented character&quot;
+@e131 [a] &quot;Search returns nothing for accented characters&quot;
+@e132 [a] &quot;area/search&quot;
+@e133 [a] &quot;bug&quot;
+@e134 [a] &quot;#6&quot;
+@e135 [a] &quot;ops-admin&quot;
+@e136 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Sort by newest is ignored&quot;
+@e137 [a] &quot;Sort by newest is ignored&quot;
+@e138 [a] &quot;enhancement&quot;
+@e139 [a] &quot;#5&quot;
+@e140 [a] &quot;ops-admin&quot;
+@e141 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Typo on returns page&quot;
+@e142 [a] &quot;Typo on returns page&quot;
+@e143 [a] &quot;enhancement&quot;
+@e144 [a] &quot;#4&quot;
+@e145 [a] &quot;ops-admin&quot;
+@e146 [a] &quot;Previous&quot;
+@e147 [a] &quot;2&quot;
+@e148 [a] &quot;Next&quot;
+@e149 [a] &quot;Powered by Gitea&quot;
+@e150 [div] &quot;Auto&quot;
+@e151 [div] &quot;English
+			
+				Bahasa Indonesia
+				Deutsch
+				English
+			&quot;
+@e152 [a] &quot;Licenses&quot;
+@e153 [a] &quot;API&quot;</pre></details></div></li>
+<li class="turn"><time>0:15.2</time><div>Model turn 4: 22,550 input tokens, 18,574 of them cached</div></li>
+<li class="call"><time>0:15.7</time><div><strong>Call 4: shell</strong><pre>vibium click @e41 &amp;&amp; vibium wait load &amp;&amp; vibium url &amp;&amp; vibium text &amp;&amp; vibium go &quot;$(vibium url)&amp;page=2&quot; &amp;&amp; vibium text</pre></div></li>
+<li class="bad"><time>0:15.7</time><div>The benchmark's rules denied call 4<pre>PreToolUse:Bash hook error: BENCHMARK_DENIED: &quot;%0028vibium%0020url%0029%0026page%003d2&quot; is not allowed. Use vibium and text tools such as grep, head and sed.</pre></div></li>
+<li class="turn"><time>0:17.0</time><div>Model turn 5: 22,920 input tokens, 22,548 of them cached</div></li>
+<li class="call"><time>0:17.3</time><div><strong>Call 5: shell</strong><pre>vibium click @e41 &amp;&amp; vibium wait load &amp;&amp; vibium url &amp;&amp; vibium text</pre></div></li>
+<li class="requests"><time>0:17.8</time><div><details><summary>2 server requests</summary><pre>0:17.8  GET /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=  200
+0:18.1  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:19.3</time><div>Result of call 5 after 2.0 s<details><summary>Show 1,633 characters</summary><pre>Clicked element: #issue-list &gt; div:nth-of-type(1) &gt; div:nth-of-type(2) &gt; div:nth-of-type(1) &gt; div &gt; span &gt; a
+Page loaded (readyState: complete)
+http://localhost:3300/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+16 Open
+1 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+Powered by Gitea
+Version: 29.0.0
+Page: 154ms Template: 29ms
+Auto
+English
+Licenses
+API</pre></details></div></li>
+<li class="turn"><time>0:21.3</time><div>Model turn 6: 23,872 input tokens, 22,918 of them cached</div></li>
+<li class="call"><time>0:22.1</time><div><strong>Call 6: shell</strong><pre>vibium map &gt;/dev/null; vibium click &#39;input[title=&quot;Check/Uncheck all items&quot;]&#39; &amp;&amp; vibium click &#39;input[aria-label=&quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot;]&#39;; vibium map | grep -iE &#39;check|milestone|v2&#39;; vibium screenshot -o sel.png</pre></div></li>
+<li class="result"><time>0:24.5</time><div>Result of call 6 after 2.4 s<details><summary>Show 1,564 characters</summary><pre>Clicked element: input[title=&quot;Check/Uncheck all items&quot;]
+Clicked element: input[aria-label=&quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot;]
+@e4 [a] &quot;Milestones&quot;
+@e28 [a] &quot;Milestones&quot;
+@e160 [input type=&quot;checkbox&quot;] title=&quot;Check/Uncheck all items&quot;
+@e165 [div] &quot;Milestone
+				No milestone
+@e39 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Currency switcher loses basket&quot;
+@e44 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Slow image loading on category pages&quot;
+@e49 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Cookie notice reappears&quot;
+@e54 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Gift wrap option&quot;
+@e59 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Improve empty basket page&quot;
+@e64 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Password reset link expires too soon&quot;
+@e69 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Show stock per warehouse&quot;
+@e74 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Filter chips wrap badly&quot;
+@e79 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Remember the last used address&quot;
+@e84 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot;
+@e90 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Allow stacking two vouchers&quot;
+@e154 [a] &quot;area/checkout&quot;
+@e95 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Sort by newest is ignored&quot;
+@e100 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Typo on returns page&quot;
+@e106 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Add size guide&quot;
+@e112 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Product image zoom is blurry&quot;
+@e118 [input type=&quot;checkbox&quot;] &quot;Check/Uncheck: Update footer links&quot;
+Screenshot saved to D:\browsereval-runs\agent-5M6XR4\workspace\sel.png</pre></details></div></li>
+<li class="turn"><time>0:26.5</time><div>Model turn 7: 24,953 input tokens, 23,870 of them cached</div></li>
+<li class="call"><time>0:26.5</time><div><strong>Call 7: shell</strong><pre>vibium click @e165 &amp;&amp; vibium map | grep -iE &#39;v2|v1|v3|milestone&#39;; vibium eval &#39;[...document.querySelectorAll(&quot;.issue-checkbox&quot;)].filter(c=&gt;c.checked).length+&quot; &quot;+[...document.querySelectorAll(&quot;.issue-checkbox&quot;)].filter(c=&gt;!c.checked).map(c=&gt;c.getAttribute(&quot;aria-label&quot;))&#39;</pre></div></li>
+<li class="result"><time>0:27.8</time><div>Result of call 7 after 1.3 s<pre>Clicked element: #issue-actions &gt; div:nth-of-type(2) &gt; div &gt; div:nth-of-type(3)
+@e4 [a] &quot;Milestones&quot;
+@e28 [a] &quot;Milestones&quot;
+@e165 [div] &quot;Milestone
+				No milestone
+@e167 [div] &quot;No milestone&quot;
+@e168 [div] &quot;v2.3&quot;
+@e169 [div] &quot;v2.4&quot;
+@e170 [div] &quot;v2.5&quot;
+15 Check/Uncheck: Add keyboard shortcuts to the admin panel</pre></div></li>
+<li class="turn"><time>0:29.4</time><div>Model turn 8: 25,334 input tokens, 24,951 of them cached</div></li>
+<li class="call"><time>0:29.4</time><div><strong>Call 8: shell</strong><pre>vibium click @e170 &amp;&amp; vibium sleep 3000 &amp;&amp; vibium go &quot;http://localhost:3300/acme/storefront/issues?state=open&amp;milestone=0&amp;labels=2&quot; &amp;&amp; vibium text</pre></div></li>
+<li class="requests"><time>0:29.9</time><div><details><summary>5 server requests</summary><pre>0:29.9  POST /acme/storefront/issues/milestone  200
+0:32.4  GET /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=  200
+0:32.6  GET /-/ws  no status
+0:33.6  GET /acme/storefront/issues?state=open&amp;milestone=0&amp;labels=2  200
+0:33.7  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:34.1</time><div>Result of call 8 after 4.7 s<details><summary>Show 1,635 characters</summary><pre>Clicked element: #_aria_dropdown_item_79
+Slept for 3000 ms
+Navigated to http://localhost:3300/acme/storefront/issues?state=open&amp;milestone=0&amp;labels=2
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+16 Open
+1 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+·
+v2.5
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+·
+v2.5
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+·
+v2.5
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+·
+v2.5
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+·
+v2.5
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+·
+v2.5
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+·
+v2.5
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+·
+v2.5
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+·
+v2.5
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+·
+v2.5
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+·
+v2.5
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+·
+v2.5
+Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+·
+v2.5
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+·
+v2.5
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+·
+v2.5
+Powered by Gitea
+Version: 29.0.0
+Page: 57ms Template: 11ms
+Auto
+English
+Licenses
+API</pre></details></div></li>
+<li class="turn"><time>0:36.6</time><div>Model turn 9: 26,330 input tokens, 25,332 of them cached</div></li>
+<li class="end"><time>0:36.7</time><div><strong>Final answer</strong><pre>I set milestone v2.5 on all 15 open &quot;enhancement&quot; issues that don&#39;t also have the &quot;area/admin&quot; label: #1, #2, #3, #4, #5, #8, #17, #18, #19, #20, #21, #22, #23, #24 and #25.
+
+I checked the filtered issue list afterwards: all 15 show v2.5, and #15 (&quot;Add keyboard shortcuts to the admin panel&quot;, which has &quot;area/admin&quot;) still shows no milestone. I selected only from the open list, so no closed issue was changed.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:36.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: milestoneSet</li><li>✓ Passed: closedUntouched</li><li>✓ Passed: adminUntouched</li><li>✓ Passed: othersUntouched</li><li>✓ Passed: nothingElseChanged</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

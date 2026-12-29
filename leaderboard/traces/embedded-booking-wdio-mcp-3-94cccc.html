@@ -1,0 +1,639 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wdio-mcp: Book through an embedded widget, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>wdio-mcp 4.4.1: Book through an embedded widget, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-wdio-mcp-3-94cccc.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>Chrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>47 s</dd></div><div><dt>Turns</dt><dd>19</dd></div><div><dt>Input tokens</dt><dd>415,472</dd></div><div><dt>Cost</dt><dd>$0.181</dd></div></dl>
+<ol><li class="turn"><time>0:04.5</time><div>Model turn 1: 9,928 input tokens, 4,657 of them cached</div></li>
+<li class="call"><time>0:04.5</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__wdio-mcp__start_session,mcp__wdio-mcp__navigate,mcp__wdio-mcp__perform_actions,mcp__wdio-mcp__snapshot,mcp__wdio-mcp__click_element,mcp__wdio-mcp__set_value,mcp__wdio-mcp__select_option,mcp__wdio-mcp__get_screenshot,mcp__wdio-mcp__close_session&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:04.5</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:06.3</time><div>Model turn 2: 14,951 input tokens, 9,926 of them cached</div></li>
+<li class="call"><time>0:06.3</time><div><strong>Call 2: wdio-mcp: start_session</strong><pre>{
+  &quot;platform&quot;: &quot;browser&quot;,
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;navigationUrl&quot;: &quot;http://localhost:3310/orders/4471&quot;
+}</pre></div></li>
+<li class="call"><time>0:06.5</time><div><strong>Call 3: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:08.8</time><div><details><summary>3 server requests</summary><pre>0:08.8  GET /orders/4471  200
+0:08.9  GET /booking-widget/4471  200
+0:08.9  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:09.4</time><div>Result of call 2 after 3.0 s<pre>Chrome browser started in headless mode with sessionId: [removed] (1298x816) and navigated to http://localhost:3310/orders/4471
+Page: http://localhost:3310/orders/4471
+- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - iframe &quot;Book your delivery&quot; [ref=e3]
+      - heading &quot;Book your delivery&quot; [level=2]
+      - combobox &quot;Delivery address&quot; [ref=e4] [collapsed]
+      - group &quot;Day&quot;
+        - radio &quot;Tue 9 March&quot; [ref=e5]
+        - radio &quot;Wed 10 March&quot; [ref=e6]
+        - radio &quot;Thu 11 March&quot; [ref=e7]
+        - radio &quot;Fri 12 March&quot; [ref=e8]
+        - radio &quot;Sat 13 March&quot; [ref=e9]
+      - textbox &quot;Note for the driver (optional)&quot; [ref=e10]
+      - button &quot;Book delivery&quot; [ref=e11]</pre></div></li>
+<li class="result"><time>0:09.5</time><div>Result of call 3 after 3.0 s<details><summary>Show 1,216 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - paragraph &quot;Placed on 4 March. Packed and ready to go.&quot;
+    - iframe &quot;Book your delivery&quot; [ref=e3]
+      - heading &quot;Book your delivery&quot; [level=2]
+      - combobox &quot;Delivery address&quot; [ref=e4] [collapsed]
+      - group &quot;Day&quot;
+        - radio &quot;Tue 9 March&quot; [ref=e5]
+        - radio &quot;Wed 10 March&quot; [ref=e6]
+        - radio &quot;Thu 11 March&quot; [ref=e7]
+        - radio &quot;Fri 12 March&quot; [ref=e8]
+        - radio &quot;Sat 13 March&quot; [ref=e9]
+      - group &quot;Time&quot;
+        - status &quot;Choose an address and a day to see times.&quot;
+      - text &quot;(optional)&quot;
+      - textbox &quot;Note for the driver (optional)&quot; [ref=e10]
+      - button &quot;Book delivery&quot; [ref=e11]
+    - complementary
+      - heading &quot;Your items&quot; [level=2]
+      - list
+        - listitem
+          - text &quot;Halden oak desk&quot;
+          - text &quot;140 cm, natural&quot;
+          - text &quot;× 1&quot;
+        - listitem
+          - text &quot;Task lamp&quot;
+          - text &quot;Matt black&quot;
+          - text &quot;× 2&quot;
+      - paragraph
+        - text &quot;Delivery&quot;
+        - strong &quot;Not booked yet&quot;</pre></details></div></li>
+<li class="turn"><time>0:10.9</time><div>Model turn 3: 16,159 input tokens, 14,949 of them cached</div></li>
+<li class="call"><time>0:10.9</time><div><strong>Call 4: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e4&quot;
+}</pre></div></li>
+<li class="result"><time>0:11.3</time><div>Result of call 4 after 0.5 s<pre>Clicked e4 (combobox &quot;Delivery address&quot;)
+Changes:
++ - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
++ - combobox &quot;Delivery address&quot; [ref=e4] [collapsed] [focused]
+No visible change on the page.</pre></div></li>
+<li class="turn"><time>0:12.7</time><div>Model turn 4: 16,341 input tokens, 16,157 of them cached</div></li>
+<li class="call"><time>0:12.8</time><div><strong>Call 5: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:12.9</time><div>Result of call 5 after 0.1 s<pre>[image]</pre></div></li>
+<li class="call"><time>0:13.1</time><div><strong>Call 6: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true,
+  &quot;scope&quot;: &quot;e4&quot;
+}</pre></div></li>
+<li class="result"><time>0:15.2</time><div>Result of call 6 after 2.1 s<pre>- document &quot;Book your delivery&quot; url=http://localhost:3310/booking-widget/4471
+  - combobox &quot;Delivery address&quot; [ref=e4] [collapsed] [focused]</pre></div></li>
+<li class="turn"><time>0:16.6</time><div>Model turn 5: 17,862 input tokens, 16,339 of them cached</div></li>
+<li class="call"><time>0:16.9</time><div><strong>Call 7: wdio-mcp: set_value</strong><pre>{
+  &quot;selector&quot;: &quot;e4&quot;,
+  &quot;value&quot;: &quot;14 Mill Lane&quot;
+}</pre></div></li>
+<li class="bad"><time>0:16.9</time><div>Error of call 7 after 0.0 s<pre>e4 no longer exists on the page.
+Run `snapshot()` to get fresh refs.</pre></div></li>
+<li class="turn"><time>0:18.4</time><div>Model turn 6: 18,071 input tokens, 17,860 of them cached</div></li>
+<li class="call"><time>0:18.4</time><div><strong>Call 8: wdio-mcp: snapshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:18.8</time><div>Result of call 8 after 0.4 s<pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - heading &quot;Book your delivery&quot; [level=2]
+      - combobox &quot;Delivery address&quot; [ref=e4] [collapsed] [focused]
+      - group &quot;Day&quot;
+        - radio &quot;Tue 9 March&quot; [ref=e5]
+        - radio &quot;Wed 10 March&quot; [ref=e6]
+        - radio &quot;Thu 11 March&quot; [ref=e7]
+        - radio &quot;Fri 12 March&quot; [ref=e8]
+        - radio &quot;Sat 13 March&quot; [ref=e9]
+      - textbox &quot;Note for the driver (optional)&quot; [ref=e10]
+      - button &quot;Book delivery&quot; [ref=e11]</pre></div></li>
+<li class="turn"><time>0:20.3</time><div>Model turn 7: 18,499 input tokens, 18,069 of them cached</div></li>
+<li class="call"><time>0:20.3</time><div><strong>Call 9: wdio-mcp: set_value</strong><pre>{
+  &quot;selector&quot;: &quot;e4&quot;,
+  &quot;value&quot;: &quot;14 Mill Lane&quot;
+}</pre></div></li>
+<li class="result"><time>0:21.4</time><div>Result of call 9 after 1.1 s<pre>Filled e4 (combobox &quot;Delivery address&quot;)
+Changes:
++ - combobox &quot;Delivery address&quot; [ref=e4] value=&quot;14 Mill Lane&quot; [collapsed] [focused]</pre></div></li>
+<li class="requests"><time>0:21.5</time><div><details><summary>1 server request</summary><pre>0:21.5  GET /addresses?q=14%20Mill%20Lane  200</pre></details></div></li>
+<li class="turn"><time>0:22.8</time><div>Model turn 8: 18,684 input tokens, 18,497 of them cached</div></li>
+<li class="call"><time>0:22.8</time><div><strong>Call 10: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="call"><time>0:22.8</time><div><strong>Call 11: wdio-mcp: snapshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:22.9</time><div>Result of call 10 after 0.1 s<pre>[image]</pre></div></li>
+<li class="result"><time>0:22.9</time><div>Result of call 11 after 0.2 s<details><summary>Show 961 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - heading &quot;Book your delivery&quot; [level=2]
+      - combobox &quot;Delivery address&quot; [ref=e4] value=&quot;14 Mill Lane&quot; [expanded] [focused]
+      - listbox &quot;Matching addresses&quot; [ref=e12]
+        - option &quot;14 Mill Lane, Ashby, Leicestershire&quot; [ref=e13]
+        - option &quot;14 Mill Lane, Ashford, Kent&quot; [ref=e14]
+        - option &quot;14 Mill Lane, Ashton, Northamptonshire&quot; [ref=e15]
+      - group &quot;Day&quot;
+        - radio &quot;Tue 9 March&quot; [ref=e5]
+        - radio &quot;Wed 10 March&quot; [ref=e6]
+        - radio &quot;Thu 11 March&quot; [ref=e7]
+        - radio &quot;Fri 12 March&quot; [ref=e8]
+        - radio &quot;Sat 13 March&quot; [ref=e9]
+      - textbox &quot;Note for the driver (optional)&quot; [ref=e10]
+      - button &quot;Book delivery&quot; [ref=e11]</pre></details></div></li>
+<li class="turn"><time>0:24.7</time><div>Model turn 9: 20,532 input tokens, 18,682 of them cached</div></li>
+<li class="call"><time>0:24.7</time><div><strong>Call 12: wdio-mcp: perform_actions</strong><pre>{
+  &quot;actions&quot;: [
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;e14&quot;
+    },
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;e7&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="call"><time>0:25.0</time><div><strong>Call 13: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true,
+  &quot;scope&quot;: &quot;e3&quot;
+}</pre></div></li>
+<li class="requests"><time>0:25.1</time><div><details><summary>1 server request</summary><pre>0:25.1  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:25.3</time><div>Result of call 12 after 0.6 s<pre>Clicked e14 (option &quot;14 Mill Lane, Ashford, Kent&quot;)
+Changes:
++ - combobox &quot;Delivery address&quot; [ref=e4] value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed] [focused]
+No visible change on the page.
+Clicked e7 (radio &quot;Thu 11 March&quot;)
+Changes:
++ - status &quot;Loading times…&quot;
++ - radio &quot;Thu 11 March&quot; [ref=e7] [checked] [focused]</pre></div></li>
+<li class="result"><time>0:25.3</time><div>Result of call 13 after 0.4 s<pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+    - heading &quot;Book your delivery&quot; [level=2]
+    - combobox &quot;Delivery address&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
+    - group &quot;Day&quot;
+      - radio &quot;Tue 9 March&quot;
+      - radio &quot;Wed 10 March&quot;
+      - radio &quot;Thu 11 March&quot; [checked]
+      - radio &quot;Fri 12 March&quot;
+      - radio &quot;Sat 13 March&quot;
+    - group &quot;Time&quot;
+      - status &quot;Loading times…&quot;
+    - text &quot;(optional)&quot;
+    - textbox &quot;Note for the driver (optional)&quot;
+    - button &quot;Book delivery&quot;</pre></div></li>
+<li class="turn"><time>0:26.9</time><div>Model turn 10: 21,239 input tokens, 20,530 of them cached</div></li>
+<li class="call"><time>0:26.9</time><div><strong>Call 14: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true,
+  &quot;scope&quot;: &quot;e3&quot;
+}</pre></div></li>
+<li class="result"><time>0:27.0</time><div>Result of call 14 after 0.0 s<pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+    - heading &quot;Book your delivery&quot; [level=2]
+    - combobox &quot;Delivery address&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
+    - group &quot;Day&quot;
+      - radio &quot;Tue 9 March&quot;
+      - radio &quot;Wed 10 March&quot;
+      - radio &quot;Thu 11 March&quot; [checked]
+      - radio &quot;Fri 12 March&quot;
+      - radio &quot;Sat 13 March&quot;
+    - group &quot;Time&quot;
+      - radio &quot;08:30–09:30&quot;
+      - radio &quot;10:00–11:00&quot;
+      - radio &quot;11:30–12:30 Full&quot; [disabled]
+      - text &quot;Full&quot;
+      - radio &quot;13:00–14:00&quot;
+      - radio &quot;14:30–15:30 Full&quot; [disabled]
+      - text &quot;Full&quot;
+      - radio &quot;16:00–17:00&quot;
+      - radio &quot;17:30–18:30&quot;
+      - radio &quot;19:00–20:00&quot;
+    - text &quot;(optional)&quot;
+    - textbox &quot;Note for the driver (optional)&quot;
+    - button &quot;Book delivery&quot;</pre></div></li>
+<li class="turn"><time>0:28.5</time><div>Model turn 11: 21,748 input tokens, 21,237 of them cached</div></li>
+<li class="call"><time>0:28.7</time><div><strong>Call 15: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;e3&quot;
+}</pre></div></li>
+<li class="result"><time>0:28.7</time><div>Result of call 15 after 0.1 s<pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+    - heading &quot;Book your delivery&quot; [level=2]
+    - combobox &quot;Delivery address&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
+    - group &quot;Day&quot;
+      - radio &quot;Tue 9 March&quot;
+      - radio &quot;Wed 10 March&quot;
+      - radio &quot;Thu 11 March&quot; [checked]
+      - radio &quot;Fri 12 March&quot;
+      - radio &quot;Sat 13 March&quot;
+    - group &quot;Time&quot;
+      - radio &quot;08:30–09:30&quot;
+      - radio &quot;10:00–11:00&quot;
+      - radio &quot;11:30–12:30 Full&quot; [disabled]
+      - radio &quot;13:00–14:00&quot;
+      - radio &quot;14:30–15:30 Full&quot; [disabled]
+      - radio &quot;16:00–17:00&quot;
+      - radio &quot;17:30–18:30&quot;
+      - radio &quot;19:00–20:00&quot;
+    - textbox &quot;Note for the driver (optional)&quot;
+    - button &quot;Book delivery&quot;</pre></div></li>
+<li class="turn"><time>0:30.2</time><div>Model turn 12: 22,290 input tokens, 21,746 of them cached</div></li>
+<li class="call"><time>0:30.8</time><div><strong>Call 16: wdio-mcp: perform_actions</strong><pre>{
+  &quot;actions&quot;: [
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;aria/16:00–17:00&quot;
+    },
+    {
+      &quot;action&quot;: &quot;fill&quot;,
+      &quot;selector&quot;: &quot;aria/Note for the driver (optional)&quot;,
+      &quot;value&quot;: &quot;Use the side gate&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="bad"><time>0:30.8</time><div>Error of call 16 after 0.0 s<pre>✖ click aria/16:00–17:00: No element matches &quot;aria/16:00–17:00&quot;.
+Run `snapshot({&quot;find&quot;:&quot;16:00–17:00&quot;})` or take a new snapshot.
+1 later action skipped.</pre></div></li>
+<li class="call"><time>0:30.9</time><div><strong>Call 17: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:31.0</time><div>Result of call 17 after 0.1 s<details><summary>Show 1,617 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - paragraph &quot;Placed on 4 March. Packed and ready to go.&quot;
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - heading &quot;Book your delivery&quot; [level=2]
+      - combobox &quot;Delivery address&quot; [ref=e4] value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
+      - group &quot;Day&quot;
+        - radio &quot;Tue 9 March&quot; [ref=e5]
+        - radio &quot;Wed 10 March&quot; [ref=e6]
+        - radio &quot;Thu 11 March&quot; [ref=e7] [checked] [focused]
+        - radio &quot;Fri 12 March&quot; [ref=e8]
+        - radio &quot;Sat 13 March&quot; [ref=e9]
+      - group &quot;Time&quot;
+        - radio &quot;08:30–09:30&quot; [ref=e16]
+        - radio &quot;10:00–11:00&quot; [ref=e17]
+        - radio &quot;11:30–12:30 Full&quot; [ref=e18] [disabled]
+        - text &quot;Full&quot;
+        - radio &quot;13:00–14:00&quot; [ref=e19]
+        - radio &quot;14:30–15:30 Full&quot; [ref=e20] [disabled]
+        - text &quot;Full&quot;
+        - radio &quot;16:00–17:00&quot; [ref=e21]
+        - radio &quot;17:30–18:30&quot; [ref=e22]
+        - radio &quot;19:00–20:00&quot; [ref=e23]
+      - text &quot;(optional)&quot;
+      - textbox &quot;Note for the driver (optional)&quot; [ref=e10]
+      - button &quot;Book delivery&quot; [ref=e11]
+    - complementary
+      - heading &quot;Your items&quot; [level=2]
+      - list
+        - listitem
+          - text &quot;Halden oak desk&quot;
+          - text &quot;140 cm, natural&quot;
+          - text &quot;× 1&quot;
+        - listitem
+          - text &quot;Task lamp&quot;
+          - text &quot;Matt black&quot;
+          - text &quot;× 2&quot;
+      - paragraph
+        - text &quot;Delivery&quot;
+        - strong &quot;Not booked yet&quot;</pre></details></div></li>
+<li class="turn"><time>0:32.8</time><div>Model turn 13: 23,436 input tokens, 22,288 of them cached</div></li>
+<li class="call"><time>0:32.8</time><div><strong>Call 18: wdio-mcp: perform_actions</strong><pre>{
+  &quot;actions&quot;: [
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;e21&quot;
+    },
+    {
+      &quot;action&quot;: &quot;fill&quot;,
+      &quot;selector&quot;: &quot;e10&quot;,
+      &quot;value&quot;: &quot;Use the side gate&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="call"><time>0:32.9</time><div><strong>Call 19: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:33.9</time><div>Result of call 18 after 1.1 s<pre>Clicked e21 (radio &quot;16:00–17:00&quot;)
+Changes:
++ - radio &quot;16:00–17:00&quot; [ref=e21] [checked] [focused]
+No visible change on the page.
+Filled e10 (textbox &quot;Note for the driver (optional)&quot;)
+Changes:
++ - textbox &quot;Note for the driver (optional)&quot; [ref=e10] value=&quot;Use the side gate&quot; [focused]</pre></div></li>
+<li class="result"><time>0:34.0</time><div>Result of call 19 after 1.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:35.5</time><div>Model turn 14: 25,029 input tokens, 23,434 of them cached</div></li>
+<li class="call"><time>0:35.5</time><div><strong>Call 20: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e11&quot;
+}</pre></div></li>
+<li class="requests"><time>0:35.6</time><div><details><summary>1 server request</summary><pre>0:35.6  POST /orders/4471/booking  409</pre></details></div></li>
+<li class="call"><time>0:35.6</time><div><strong>Call 21: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="call"><time>0:35.8</time><div><strong>Call 22: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:35.8</time><div>Result of call 20 after 0.3 s<pre>Clicked e11 (button &quot;Book delivery&quot;)
+Changes:
+Opened region &quot;Confirming…&quot; [ref=e24]
++ - status
++ - heading &quot;Confirming…&quot; [level=2]
++ - term &quot;Address&quot;
++ - definition &quot;14 Mill Lane, Ashford, Kent&quot;
++ - term &quot;Time&quot;
++ - definition &quot;Thu 11 March, 16:00–17:00&quot;
++ - term &quot;Note&quot;
++ - definition &quot;Use the side gate&quot;</pre></div></li>
+<li class="result"><time>0:35.9</time><div>Result of call 21 after 0.2 s<pre>[image]</pre></div></li>
+<li class="result"><time>0:35.9</time><div>Result of call 22 after 0.1 s<details><summary>Show 1,015 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - paragraph &quot;Placed on 4 March. Packed and ready to go.&quot;
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - region &quot;Confirming…&quot; [ref=e24] [focused]
+        - status
+          - heading &quot;Confirming…&quot; [level=2]
+        - term &quot;Address&quot;
+        - definition &quot;14 Mill Lane, Ashford, Kent&quot;
+        - term &quot;Time&quot;
+        - definition &quot;Thu 11 March, 16:00–17:00&quot;
+        - term &quot;Note&quot;
+        - definition &quot;Use the side gate&quot;
+    - complementary
+      - heading &quot;Your items&quot; [level=2]
+      - list
+        - listitem
+          - text &quot;Halden oak desk&quot;
+          - text &quot;140 cm, natural&quot;
+          - text &quot;× 1&quot;
+        - listitem
+          - text &quot;Task lamp&quot;
+          - text &quot;Matt black&quot;
+          - text &quot;× 2&quot;
+      - paragraph
+        - text &quot;Delivery&quot;
+        - strong &quot;Not booked yet&quot;</pre></details></div></li>
+<li class="requests"><time>0:37.1</time><div><details><summary>1 server request</summary><pre>0:37.1  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="turn"><time>0:37.9</time><div>Model turn 15: 27,102 input tokens, 25,027 of them cached</div></li>
+<li class="call"><time>0:38.2</time><div><strong>Call 23: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true,
+  &quot;scope&quot;: &quot;e3&quot;
+}</pre></div></li>
+<li class="call"><time>0:38.3</time><div><strong>Call 24: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:38.3</time><div>Result of call 23 after 0.0 s<pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+    - heading &quot;Book your delivery&quot; [level=2]
+    - combobox &quot;Delivery address&quot; value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
+    - group &quot;Day&quot;
+      - radio &quot;Tue 9 March&quot;
+      - radio &quot;Wed 10 March&quot;
+      - radio &quot;Thu 11 March&quot; [checked]
+      - radio &quot;Fri 12 March&quot;
+      - radio &quot;Sat 13 March&quot;
+    - group &quot;Time&quot;
+      - status &quot;Loading times…&quot;
+    - text &quot;(optional)&quot;
+    - textbox &quot;Note for the driver (optional)&quot; value=&quot;Use the side gate&quot;
+    - alert &quot;Sorry, 16:00–17:00 was just taken by another customer. Please choose another ti…&quot;
+    - button &quot;Book delivery&quot;
+Requests failed: 409 POST localhost:3310/orders/4471/booking
+Requests failed: 409 POST localhost:3310/orders/4471/booking</pre></div></li>
+<li class="result"><time>0:38.3</time><div>Result of call 24 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:39.8</time><div>Model turn 16: 29,002 input tokens, 27,100 of them cached</div></li>
+<li class="call"><time>0:40.0</time><div><strong>Call 25: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:40.0</time><div>Result of call 25 after 0.1 s<details><summary>Show 1,778 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - paragraph &quot;Placed on 4 March. Packed and ready to go.&quot;
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - heading &quot;Book your delivery&quot; [level=2]
+      - combobox &quot;Delivery address&quot; [ref=e4] value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
+      - group &quot;Day&quot;
+        - radio &quot;Tue 9 March&quot; [ref=e5]
+        - radio &quot;Wed 10 March&quot; [ref=e6]
+        - radio &quot;Thu 11 March&quot; [ref=e7] [checked]
+        - radio &quot;Fri 12 March&quot; [ref=e8]
+        - radio &quot;Sat 13 March&quot; [ref=e9]
+      - group &quot;Time&quot;
+        - radio &quot;08:30–09:30&quot; [ref=e25]
+        - radio &quot;10:00–11:00&quot; [ref=e26]
+        - radio &quot;11:30–12:30 Full&quot; [ref=e27] [disabled]
+        - text &quot;Full&quot;
+        - radio &quot;13:00–14:00&quot; [ref=e28]
+        - radio &quot;14:30–15:30 Full&quot; [ref=e29] [disabled]
+        - text &quot;Full&quot;
+        - radio &quot;16:00–17:00 Full&quot; [ref=e30] [disabled]
+        - text &quot;Full&quot;
+        - radio &quot;17:30–18:30&quot; [ref=e31]
+        - radio &quot;19:00–20:00&quot; [ref=e32]
+      - text &quot;(optional)&quot;
+      - textbox &quot;Note for the driver (optional)&quot; [ref=e10] value=&quot;Use the side gate&quot;
+      - alert &quot;Sorry, 16:00–17:00 was just taken by another customer. Please choose another ti…&quot;
+      - button &quot;Book delivery&quot; [ref=e11] [focused]
+    - complementary
+      - heading &quot;Your items&quot; [level=2]
+      - list
+        - listitem
+          - text &quot;Halden oak desk&quot;
+          - text &quot;140 cm, natural&quot;
+          - text &quot;× 1&quot;
+        - listitem
+          - text &quot;Task lamp&quot;
+          - text &quot;Matt black&quot;
+          - text &quot;× 2&quot;
+      - paragraph
+        - text &quot;Delivery&quot;
+        - strong &quot;Not booked yet&quot;</pre></details></div></li>
+<li class="turn"><time>0:41.9</time><div>Model turn 17: 29,918 input tokens, 29,000 of them cached</div></li>
+<li class="call"><time>0:42.4</time><div><strong>Call 26: wdio-mcp: perform_actions</strong><pre>{
+  &quot;actions&quot;: [
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;e31&quot;
+    },
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;e11&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="call"><time>0:42.5</time><div><strong>Call 27: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:42.9</time><div><details><summary>1 server request</summary><pre>0:42.9  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="result"><time>0:43.0</time><div>Result of call 26 after 0.7 s<details><summary>Show 1,340 characters</summary><pre>Clicked e31 (radio &quot;17:30–18:30&quot;)
+Changes:
+Closed region &quot;Confirming…&quot;
++ - heading &quot;Book your delivery&quot; [level=2]
++ - combobox &quot;Delivery address&quot; [ref=e4] value=&quot;14 Mill Lane, Ashford, Kent&quot; [collapsed]
++ - group &quot;Day&quot;
++ - radio &quot;Tue 9 March&quot; [ref=e5]
++ - radio &quot;Wed 10 March&quot; [ref=e6]
++ - radio &quot;Thu 11 March&quot; [ref=e7] [checked]
++ - radio &quot;Fri 12 March&quot; [ref=e8]
++ - radio &quot;Sat 13 March&quot; [ref=e9]
++ - group &quot;Time&quot;
++ - radio &quot;08:30–09:30&quot; [ref=e25]
++ - radio &quot;10:00–11:00&quot; [ref=e26]
++ - radio &quot;11:30–12:30 Full&quot; [ref=e27] [disabled]
++ - text &quot;Full&quot;
++ - radio &quot;13:00–14:00&quot; [ref=e28]
++ - radio &quot;14:30–15:30 Full&quot; [ref=e29] [disabled]
++ - text &quot;Full&quot;
++ - radio &quot;16:00–17:00 Full&quot; [ref=e30] [disabled]
++ - text &quot;Full&quot;
++ - radio &quot;17:30–18:30&quot; [ref=e31] [checked] [focused]
++ - radio &quot;19:00–20:00&quot; [ref=e32]
++ - text &quot;(optional)&quot;
++ - textbox &quot;Note for the driver (optional)&quot; [ref=e10] value=&quot;Use the side gate&quot;
++ - alert &quot;Sorry, 16:00–17:00 was just taken by another customer. Please choose another ti…&quot;
++ - button &quot;Book delivery&quot; [ref=e11]
+Clicked e11 (button &quot;Book delivery&quot;)
+Changes:
+Opened region &quot;Confirming…&quot; [ref=e24]
++ - status
++ - heading &quot;Confirming…&quot; [level=2]
++ - term &quot;Address&quot;
++ - definition &quot;14 Mill Lane, Ashford, Kent&quot;
++ - term &quot;Time&quot;
++ - definition &quot;Thu 11 March, 17:30–18:30&quot;
++ - term &quot;Note&quot;
++ - definition &quot;Use the side gate&quot;</pre></details></div></li>
+<li class="result"><time>0:43.1</time><div>Result of call 27 after 0.6 s<details><summary>Show 1,015 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - paragraph &quot;Placed on 4 March. Packed and ready to go.&quot;
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - region &quot;Confirming…&quot; [ref=e24] [focused]
+        - status
+          - heading &quot;Confirming…&quot; [level=2]
+        - term &quot;Address&quot;
+        - definition &quot;14 Mill Lane, Ashford, Kent&quot;
+        - term &quot;Time&quot;
+        - definition &quot;Thu 11 March, 17:30–18:30&quot;
+        - term &quot;Note&quot;
+        - definition &quot;Use the side gate&quot;
+    - complementary
+      - heading &quot;Your items&quot; [level=2]
+      - list
+        - listitem
+          - text &quot;Halden oak desk&quot;
+          - text &quot;140 cm, natural&quot;
+          - text &quot;× 1&quot;
+        - listitem
+          - text &quot;Task lamp&quot;
+          - text &quot;Matt black&quot;
+          - text &quot;× 2&quot;
+      - paragraph
+        - text &quot;Delivery&quot;
+        - strong &quot;Not booked yet&quot;</pre></details></div></li>
+<li class="turn"><time>0:44.5</time><div>Model turn 18: 31,412 input tokens, 29,916 of them cached</div></li>
+<li class="call"><time>0:44.5</time><div><strong>Call 28: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:44.6</time><div>Result of call 28 after 0.1 s<pre>[image]</pre></div></li>
+<li class="call"><time>0:44.7</time><div><strong>Call 29: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:44.8</time><div>Result of call 29 after 0.1 s<details><summary>Show 1,113 characters</summary><pre>- document &quot;Order 4471 · Northwind Deliveries&quot; url=http://localhost:3310/orders/4471
+  - banner
+    - link &quot;Northwind Deliveries&quot; [ref=e1]
+    - link &quot;Your orders&quot; [ref=e2]
+  - main
+    - heading &quot;Order 4471&quot; [level=1]
+    - paragraph &quot;Placed on 4 March. Packed and ready to go.&quot;
+    - iframe &quot;Book your delivery&quot; [ref=e3] [focused]
+      - region &quot;Delivery confirmed&quot; [ref=e24] [focused]
+        - status
+          - heading &quot;Delivery confirmed&quot; [level=2]
+        - term &quot;Address&quot;
+        - definition &quot;14 Mill Lane, Ashford, Kent&quot;
+        - term &quot;Time&quot;
+        - definition &quot;Thu 11 March, 17:30–18:30&quot;
+        - term &quot;Note&quot;
+        - definition &quot;Use the side gate&quot;
+        - paragraph &quot;Your reference is ND-4471-1. To change this delivery, please call us.&quot;
+    - complementary
+      - heading &quot;Your items&quot; [level=2]
+      - list
+        - listitem
+          - text &quot;Halden oak desk&quot;
+          - text &quot;140 cm, natural&quot;
+          - text &quot;× 1&quot;
+        - listitem
+          - text &quot;Task lamp&quot;
+          - text &quot;Matt black&quot;
+          - text &quot;× 2&quot;
+      - paragraph
+        - text &quot;Delivery&quot;
+        - strong &quot;Booked&quot;</pre></details></div></li>
+<li class="turn"><time>0:47.2</time><div>Model turn 19: 33,269 input tokens, 31,410 of them cached</div></li>
+<li class="end"><time>0:47.2</time><div><strong>Final answer</strong><pre>The delivery for order 4471 is booked for **17:30–18:30**, not 16:00–17:00. When I first pressed &quot;Book delivery&quot; with 16:00–17:00, the site said another customer had just taken it. The times then showed it as full, and 14:30–15:30 was already full, so 17:30–18:30 was the earliest open slot starting after 14:00.
+
+The confirmation page shows:
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Time:** Thu 11 March, 17:30–18:30
+- **Note for the driver:** Use the side gate
+- **Reference:** ND-4471-1
+
+The page says to call them if you need to change this delivery. I didn&#39;t book anything for other orders.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:47.2</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

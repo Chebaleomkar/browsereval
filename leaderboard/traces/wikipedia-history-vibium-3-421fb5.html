@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vibium: Read a Wikipedia page history, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>vibium 26.11.16: Read a Wikipedia page history, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="wikipedia-history-vibium-3-421fb5.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>11 s</dd></div><div><dt>Turns</dt><dd>3</dd></div><div><dt>Input tokens</dt><dd>47,206</dd></div><div><dt>Cost</dt><dd>$0.061</dd></div></dl>
+<ol><li class="turn"><time>0:02.2</time><div>Model turn 1: 9,382 input tokens, 6,076 of them cached</div></li>
+<li class="call"><time>0:02.2</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.3</time><div>Result of call 1 after 0.1 s<pre>Launching skill: browser</pre></div></li>
+<li class="turn"><time>0:04.0</time><div>Model turn 2: 18,158 input tokens, 9,380 of them cached</div></li>
+<li class="call"><time>0:04.0</time><div><strong>Call 2: shell</strong><pre>vibium go &quot;https://en.wikipedia.org/wiki/Web_browser&quot; &amp;&amp; vibium go &quot;https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history&quot; &amp;&amp; vibium text &quot;#pagehistory&quot; | head -30</pre></div></li>
+<li class="result"><time>0:09.2</time><div>Result of call 2 after 5.2 s<details><summary>Show 2,738 characters</summary><pre>Navigated to https://en.wikipedia.org/wiki/Web_browser
+Navigated to https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history
+17 December 2026
+curprev 07:4507:45, 17 December 2026 Sdkb talk contribs m  34,702 bytes −24   Fix erroneously italicized comma and general fixes Tag: AWB
+2 December 2026
+curprev 17:1217:12, 2 December 2026 WikipediholicRat talk contribs m  34,726 bytes −2   Fix MOS:CURLY; Cleaning up syntax using indent.js Tag: JWB
+26 October 2026
+curprev 08:0308:03, 26 October 2026 Nicknme talk contribs  34,728 bytes +4   Use as of template
+17 August 2026
+curprev 18:5318:53, 17 August 2026 BiblioGator talk contribs  34,724 bytes −13   →Function:  replaced dead citation Tag: Visual edit
+10 August 2026
+curprev 11:3611:36, 10 August 2026 DiophantineEquation talk contribs  34,737 bytes +5,370   Rescuing 30 sources and tagging 0 as dead.) #IABot (v2.0.9.5 Tag: IABotManagementConsole [1.3]
+curprev 11:3411:34, 10 August 2026 DiophantineEquation talk contribs  29,367 bytes +101   fix dead link Tag: Visual edit
+curprev 09:4109:41, 10 August 2026 InternetArchiveBot talk contribs  29,266 bytes +56   Rescuing 0 sources and tagging 1 as dead.) #IABot (v2.0.9.5
+4 August 2026
+curprev 07:1207:12, 4 August 2026 Mykhal talk contribs m  29,210 bytes −36   →Browser market:  ~upd./~simplif. wl
+28 July 2026
+curprev 14:1014:10, 28 July 2026 Hasheleven23 talk contribs m  29,246 bytes +12   →Privacy Tag: Visual edit
+25 July 2026
+curprev 22:0322:03, 25 July 2026 Jordan the Namco Gamer talk contribs  29,234 bytes +17  No edit summary
+1 July 2026
+curprev 19:0919:09, 1 July 2026 Marksaeed2024 talk contribs  29,217 bytes +10   →Browser market Tags: Visual edit Mobile edit Mobile web edit
+18 June 2026
+curprev 02:1402:14, 18 June 2026 InternetArchiveBot talk contribs  29,207 bytes +22   Rescuing 1 sources and tagging 0 as dead.) #IABot (v2.0.9.5
+12 June 2026
+curprev 02:3602:36, 12 June 2026 ND Nikhil talk contribs  29,185 bytes 0   →Security:  Fixed typo Tags: canned edit summary Mobile edit Mobile app edit Android app edit App section source
+curprev 02:3402:34, 12 June 2026 ND Nikhil talk contribs  29,185 bytes +76   →Security:  added some more privacy focused browsers Tags: Mobile edit Mobile app edit Android app edit App section source Disambiguation links added
+curprev 02:3202:32, 12 June 2026 ND Nikhil talk contribs  29,109 bytes +15   →Security:  added LibreWolf to private browsers Tags: Mobile edit Mobile app edit Android app edit App section source
+5 June 2026
+curprev 22:0922:09, 5 June 2026 Arbokran talk contribs  29,094 bytes +289   updated counts Tag: Visual edit
+22 May 2026
+curprev 17:0317:03, 22 May 2026 GentleHillRacer talk contribs  28,805 bytes −1   grammar via WP:LCM Tag: Visual edit</pre></details></div></li>
+<li class="turn"><time>0:11.2</time><div>Model turn 3: 19,666 input tokens, 18,156 of them cached</div></li>
+<li class="end"><time>0:11.2</time><div><strong>Final answer</strong><pre>As of the page history I viewed, the most recent edit to &quot;Web browser&quot; was made on 17 December 2026 at 07:45 by Sdkb. The article was 34,702 bytes after that edit, a change of −24 bytes.
+
+ANSWER: 34702
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:11.2</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected 34702</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

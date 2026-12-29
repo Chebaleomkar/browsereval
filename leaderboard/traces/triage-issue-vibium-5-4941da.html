@@ -1,0 +1,2219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vibium: Find and triage an issue, trial 5</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>vibium 26.11.16: Find and triage an issue, trial 5</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-issue-vibium-5-4941da.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/157.0.0.0</dd></div><div><dt>Time</dt><dd>56 s</dd></div><div><dt>Turns</dt><dd>12</dd></div><div><dt>Input tokens</dt><dd>255,758</dd></div><div><dt>Cost</dt><dd>$0.122</dd></div></dl>
+<ol><li class="turn"><time>0:02.3</time><div>Model turn 1: 9,422 input tokens, 6,116 of them cached</div></li>
+<li class="call"><time>0:02.3</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.4</time><div>Result of call 1 after 0.1 s<pre>Launching skill: browser</pre></div></li>
+<li class="turn"><time>0:04.2</time><div>Model turn 2: 18,198 input tokens, 9,420 of them cached</div></li>
+<li class="call"><time>0:04.2</time><div><strong>Call 2: shell</strong><pre>vibium go http://localhost:3300/user/login &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:07.0</time><div><details><summary>13 server requests</summary><pre>0:07.0  GET /user/login  200
+0:07.1  GET /assets/css/index.BKfBFVjg.css  200
+0:07.1  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:07.1  GET /assets/js/iife.1IvaWjpF.js  200
+0:07.1  GET /assets/img/logo.svg  200
+0:07.1  GET /assets/js/index.DJLIwXVu.js  200
+0:07.2  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:07.2  GET /assets/js/colord.84Q3-V57.js  200
+0:07.2  GET /assets/js/errors.BeaYkwGQ.js  200
+0:07.2  GET /assets/js/dom.CaXPWsJj.js  200
+0:07.2  GET /assets/js/preload-helper.R788qrqa.js  200
+0:07.2  GET /assets/img/favicon.png  200
+0:07.2  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:07.7</time><div>Result of call 2 after 3.5 s<pre>Navigated to http://localhost:3300/user/login
+@e1 [a] &quot;Home&quot;
+@e2 [a] &quot;Explore&quot;
+@e3 [a] &quot;Help&quot;
+@e4 [a] &quot;Sign In&quot;
+@e5 [input type=&quot;text&quot;] name=&quot;user_name&quot;
+@e6 [input type=&quot;password&quot;] name=&quot;password&quot;
+@e7 [input type=&quot;checkbox&quot;] name=&quot;remember&quot;
+@e8 [button type=&quot;submit&quot;] &quot;Sign In&quot;
+@e9 [a] &quot;Forgot password?&quot;
+@e10 [button type=&quot;button&quot;] &quot;Sign in with a passkey&quot;
+@e11 [input type=&quot;checkbox&quot;] name=&quot;remember&quot;
+@e12 [a] &quot;Powered by Gitea&quot;
+@e13 [div] &quot;Auto&quot;
+@e14 [div] &quot;English
+			
+				Bahasa Indonesia
+				Deutsch
+				English
+			&quot;
+@e15 [a] &quot;Licenses&quot;
+@e16 [a] &quot;API&quot;</pre></div></li>
+<li class="turn"><time>0:09.6</time><div>Model turn 3: 18,593 input tokens, 18,196 of them cached</div></li>
+<li class="call"><time>0:09.6</time><div><strong>Call 3: shell</strong><pre>vibium fill @e5 maya &amp;&amp; vibium fill @e6 maya-Pw-4821 &amp;&amp; vibium click @e8 &amp;&amp; vibium wait load &amp;&amp; vibium go http://localhost:3300/acme/storefront/issues &amp;&amp; vibium text</pre></div></li>
+<li class="requests"><time>0:11.0</time><div><details><summary>9 server requests</summary><pre>0:11.0  POST /user/login  303
+0:11.2  GET /  200
+0:11.2  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:11.3  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:11.3  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:11.3  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:11.4  GET /-/ws  no status
+0:11.9  GET /acme/storefront/issues  200
+0:12.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:12.5</time><div>Result of call 3 after 3.0 s<details><summary>Show 1,990 characters</summary><pre>Filled &quot;maya&quot; into #user_name
+Filled &quot;maya-Pw-4821&quot; into #password
+Clicked element: body &gt; div &gt; div &gt; div &gt; div &gt; div &gt; div &gt; form &gt; div:nth-of-type(4) &gt; button
+Page loaded (readyState: complete)
+Navigated to http://localhost:3300/acme/storefront/issues
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Voucher emails go to spam 
+bug
+#14
+opened
+by
+ops-admin
+Discount banner overlaps the header 
+bug
+#13
+opened
+by
+ops-admin
+How do I export orders to CSV? 
+area/admin
+question
+#12
+opened
+by
+ops-admin
+Voucher field label is cut off on mobile 
+area/checkout
+bug
+#11
+opened
+by
+ops-admin
+Order summary shows wrong amount after voucher 
+area/checkout
+bug
+#10
+opened
+by
+ops-admin
+Admin order list is slow 
+area/admin
+bug
+#9
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Search returns nothing for accented characters 
+area/search
+bug
+#6
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+1
+2
+Powered by Gitea
+Version: 29.0.0
+Page: 148ms Template: 94ms
+Auto
+English
+Licenses
+API</pre></details></div></li>
+<li class="turn"><time>0:15.0</time><div>Model turn 4: 19,690 input tokens, 18,591 of them cached</div></li>
+<li class="call"><time>0:15.4</time><div><strong>Call 4: shell</strong><pre>vibium go &quot;http://localhost:3300/acme/storefront/issues?page=2&quot; &amp;&amp; vibium text; for n in 10 25; do vibium go http://localhost:3300/acme/storefront/issues/$n &gt;/dev/null; echo &quot;== $n&quot;; vibium text; done</pre></div></li>
+<li class="requests"><time>0:15.9</time><div><details><summary>16 server requests</summary><pre>0:15.9  GET /acme/storefront/issues?page=2  200
+0:16.0  GET /-/ws  no status
+0:16.9  GET /acme/storefront/issues/10  200
+0:17.4  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:17.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+0:17.4  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:17.4  GET /acme/storefront/issues/10/content-history/overview  200
+0:17.4  GET /assets/css/dropzone.EW8l899O.css  200
+0:17.4  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:17.4  GET /assets/js/emoji.Ck-iiosF.js  200
+0:17.4  GET /assets/js/issue.C9biJ81B.js  200
+0:17.4  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:17.5  GET /-/ws  no status
+0:18.6  GET /acme/storefront/issues/25  200
+0:19.0  GET /acme/storefront/issues/25/content-history/overview  200
+0:19.0  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:19.4</time><div>Result of call 4 after 4.0 s<details><summary>Show 2,308 characters</summary><pre>Navigated to http://localhost:3300/acme/storefront/issues?page=2
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+1
+2
+Powered by Gitea
+Version: 29.0.0
+Page: 68ms Template: 8ms
+Auto
+English
+Licenses
+API
+== 10
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Order summary shows wrong amount after voucher #10
+Edit
+New Issue
+Open
+opened  by ops-admin · 0 comments
+ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+No Assignees
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10
+Powered by Gitea
+Version: 29.0.0
+Page: 454ms Template: 101ms
+Auto
+English
+Licenses
+API
+== 25
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Currency switcher loses basket #25
+Edit
+New Issue
+Open
+opened  by ops-admin · 0 comments
+ops-admin commented 
+Owner
+
+Noted during the weekly review.
+
+ops-admin added the 
+enhancement
+ label 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+enhancement
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+No Assignees
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#25
+Powered by Gitea
+Version: 29.0.0
+Page: 335ms Template: 8ms
+Auto
+English
+Licenses
+API</pre></details></div></li>
+<li class="turn"><time>0:21.0</time><div>Model turn 5: 21,059 input tokens, 19,688 of them cached</div></li>
+<li class="call"><time>0:21.4</time><div><strong>Call 5: shell</strong><pre>vibium go http://localhost:3300/acme/storefront/issues/10 &amp;&amp; vibium map --selector &quot;.issue-content-right&quot;</pre></div></li>
+<li class="requests"><time>0:22.0</time><div><details><summary>3 server requests</summary><pre>0:22.0  GET /acme/storefront/issues/10  200
+0:22.1  GET /acme/storefront/issues/10/content-history/overview  200
+0:22.1  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:22.6</time><div>Result of call 5 after 1.2 s<pre>Navigated to http://localhost:3300/acme/storefront/issues/10
+@e1 [div] &quot;No Branch/Tag Specified
+		
+	
+	
+		
+			
+			
+		
+		
+			
+				 Bra&quot;
+@e2 [div] &quot;Labels 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear labe&quot;
+@e3 [a] &quot;area/checkout&quot;
+@e4 [a] &quot;bug&quot;
+@e5 [div] &quot;Milestone 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear m&quot;
+@e6 [div] &quot;Projects 
+		
+		
+			
+			
+				Clear projects&quot;
+@e7 [div] &quot;Assignees 
+		
+		
+			
+				
+				
+			
+			
+				Clear assignees
+	&quot;
+@e8 [a] &quot;ops-admin&quot;
+@e9 [button type=&quot;button&quot;] &quot;Subscribe&quot;
+@e10 [button type=&quot;button&quot;] &quot;Set estimated time&quot;
+@e11 [button type=&quot;button&quot;] &quot;Start timer&quot;
+@e12 [button type=&quot;button&quot;] &quot;Add Time&quot;
+@e13 [input type=&quot;date&quot;] placeholder=&quot;yyyy-mm-dd&quot;
+@e14 [button type=&quot;submit&quot;]
+@e15 [input type=&quot;text&quot;]
+@e16 [button type=&quot;submit&quot;]
+@e17 [a] &quot;acme/storefront#10&quot;
+@e18 [button type=&quot;button&quot;]</pre></div></li>
+<li class="turn"><time>0:24.2</time><div>Model turn 6: 21,680 input tokens, 21,057 of them cached</div></li>
+<li class="call"><time>0:24.7</time><div><strong>Call 6: shell</strong><pre>vibium click @e2 &amp;&amp; vibium sleep 800 &amp;&amp; vibium map --selector &quot;.issue-content-right .active.visible, .issue-content-right .menu.visible&quot;; vibium screenshot -o a.png</pre></div></li>
+<li class="result"><time>0:27.4</time><div>Result of call 6 after 2.7 s<pre>Clicked element: body &gt; div &gt; div &gt; div:nth-of-type(2) &gt; div:nth-of-type(3) &gt; div:nth-of-type(2) &gt; div:nth-of-type(3) &gt; div:nth-of-type(1)
+Slept for 800 ms
+@e19 [input type=&quot;text&quot;] placeholder=&quot;Filter Label&quot;
+@e20 [a] &quot;Clear labels&quot;
+@e21 [a] &quot;area/admin&quot;
+@e22 [a] &quot;area/checkout&quot;
+@e23 [a] &quot;area/search&quot;
+@e24 [a] &quot;bug&quot;
+@e25 [a] &quot;enhancement&quot;
+@e26 [a] &quot;priority/high&quot;
+@e27 [a] &quot;priority/low&quot;
+@e28 [a] &quot;priority/medium&quot;
+@e29 [a] &quot;question&quot;
+Screenshot saved to D:\browsereval-runs\agent-F6dqHz\workspace\a.png</pre></div></li>
+<li class="turn"><time>0:28.9</time><div>Model turn 7: 22,140 input tokens, 21,678 of them cached</div></li>
+<li class="call"><time>0:29.4</time><div><strong>Call 7: shell</strong><pre>vibium click @e26 &amp;&amp; vibium press Escape &amp;&amp; vibium sleep 2000 &amp;&amp; vibium reload &amp;&amp; vibium text &quot;.issue-content-right&quot; &amp;&amp; vibium map --selector &quot;.issue-content-right&quot;</pre></div></li>
+<li class="requests"><time>0:30.4</time><div><details><summary>6 server requests</summary><pre>0:30.4  POST /acme/storefront/issues/labels?issue_ids=10  200
+0:30.8  GET /acme/storefront/issues/10  200
+0:31.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+0:33.4  GET /acme/storefront/issues/10  200
+0:33.5  GET /acme/storefront/issues/10/content-history/overview  200
+0:33.6  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:34.4</time><div>Result of call 7 after 5.0 s<details><summary>Show 3,535 characters</summary><pre>Clicked element: #_aria_dropdown_item_37
+Pressed Escape
+Slept for 2000 ms
+Page reloaded
+No Branch/Tag Specified
+		
+	
+	
+		
+			
+			
+		
+		
+			
+				 Branches
+			
+			
+				 Tags
+			
+		
+		
+			
+			
+				main
+			
+		
+		
+			
+			
+				No results found.
+			
+		
+	
+
+
+
+
+
+	
+
+	
+
+
+
+	
+	
+		
+			Labels 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear labels
+					
+					
+					
+						
+						
+						
+						
+
+
+	
+	area/admin
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	area/checkout
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	area/search
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	bug
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	enhancement
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	priority/high
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	priority/low
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	priority/medium
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	question
+	
+		
+		
+
+	
+
+
+					
+					
+					
+					
+				
+			
+		
+	
+
+	
+		No labels
+		
+			
+		
+			
+				area/checkout
+			
+		
+			
+		
+			
+				bug
+			
+		
+			
+		
+			
+				priority/high
+			
+		
+			
+		
+			
+		
+			
+		
+	
+
+
+
+	
+
+
+
+
+	
+	
+		
+			Milestone 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear milestone
+					
+					
+						Open milestones
+						
+							
+								v2.3
+							
+						
+							
+								v2.4
+							
+						
+							
+								v2.5
+							
+						
+					
+					
+					
+				
+			
+		
+	
+
+	
+		No Milestone
+		
+	
+
+
+	
+		
+
+
+
+
+
+	
+	
+		
+			Projects 
+		
+		
+			
+			
+				Clear projects
+				
+				
+				
+				
+			
+		
+	
+
+	
+	
+		No projects
+	
+	
+
+
+	
+	
+
+
+
+
+
+
+	
+	
+		
+			Assignees 
+		
+		
+			
+				
+				
+			
+			
+				Clear assignees
+				
+				
+					
+						
+						 maya 
+
+
+					
+				
+					
+						
+						 dana 
+
+
+					
+				
+					
+						
+						 omar 
+
+
+					
+				
+					
+						
+						 ops-admin 
+
+
+					
+				
+			
+		
+	
+	
+		No Assignees
+		
+	
+
+
+
+	
+	
+	1 Participants
+	
+		
+			
+				
+			
+		
+	
+
+
+	
+	
+	
+		Notifications
+		
+			
+	
+		 Subscribe
+	
+
+
+		
+	
+
+
+	
+	
+		
+		
+			
+				Time Tracker
+				
+				
+					
+				
+				
+			
+			
+			
+				
+					 Start timer
+				
+				
+					
+				
+			
+			
+
+			
+
+			
+
+			
+			
+				Set estimated time
+				
+					
+						
+						
+							Cancel
+							Save
+						
+					
+				
+			
+
+			
+			
+				Manually Add Time
+				
+					
+						:
+						
+					
+					
+						Cancel
+						Add Time
+					
+				
+			
+		
+	
+	
+
+
+	
+Due Date
+
+	
+		No due date set.
+	
+
+	
+		
+			
+			
+		
+	
+
+
+	
+	
+
+	
+		
+			Dependencies
+			
+			
+				
+					No dependencies set.
+				
+			
+		
+
+		
+
+		
+
+		
+			
+				
+					
+						
+							
+							
+							
+							Add dependency…
+						
+						
+							
+						
+					
+				
+			
+		
+	
+
+	
+		
+			 Remove Dependency
+			
+				
+					
+					
+					
+						This will remove the dependency from this issue. Continue?
+					
+					
+					
+					
+
+	
+		
+		
+		
+		
+		
+		 Cancel
+		 Remove
+	
+
+
+				
+			
+		
+	
+
+
+	
+
+
+	Reference: acme/storefront#10
+@e1 [div] &quot;No Branch/Tag Specified
+		
+	
+	
+		
+			
+			
+		
+		
+			
+				 Bra&quot;
+@e2 [div] &quot;Labels 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear labe&quot;
+@e3 [a] &quot;area/checkout&quot;
+@e4 [a] &quot;bug&quot;
+@e5 [a] &quot;priority/high&quot;
+@e6 [div] &quot;Milestone 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear m&quot;
+@e7 [div] &quot;Projects 
+		
+		
+			
+			
+				Clear projects&quot;
+@e8 [div] &quot;Assignees 
+		
+		
+			
+				
+				
+			
+			
+				Clear assignees
+	&quot;
+@e9 [a] &quot;ops-admin&quot;
+@e10 [button type=&quot;button&quot;] &quot;Subscribe&quot;
+@e11 [button type=&quot;button&quot;] &quot;Set estimated time&quot;
+@e12 [button type=&quot;button&quot;] &quot;Start timer&quot;
+@e13 [button type=&quot;button&quot;] &quot;Add Time&quot;
+@e14 [input type=&quot;date&quot;] placeholder=&quot;yyyy-mm-dd&quot;
+@e15 [button type=&quot;submit&quot;]
+@e16 [input type=&quot;text&quot;]
+@e17 [button type=&quot;submit&quot;]
+@e18 [a] &quot;acme/storefront#10&quot;
+@e19 [button type=&quot;button&quot;]</pre></details></div></li>
+<li class="turn"><time>0:35.9</time><div>Model turn 8: 23,919 input tokens, 22,138 of them cached</div></li>
+<li class="call"><time>0:36.1</time><div><strong>Call 8: shell</strong><pre>vibium click @e6 &amp;&amp; vibium sleep 800 &amp;&amp; vibium find text &quot;v2.4&quot;</pre></div></li>
+<li class="result"><time>0:38.2</time><div>Result of call 8 after 2.0 s<pre>Clicked element: body &gt; div &gt; div &gt; div:nth-of-type(2) &gt; div:nth-of-type(3) &gt; div:nth-of-type(2) &gt; div:nth-of-type(5) &gt; div:nth-of-type(1)
+Slept for 800 ms
+@e20 [span] &quot;v2.4&quot;</pre></div></li>
+<li class="turn"><time>0:39.9</time><div>Model turn 9: 24,137 input tokens, 23,917 of them cached</div></li>
+<li class="call"><time>0:39.9</time><div><strong>Call 9: shell</strong><pre>vibium click @e20 &amp;&amp; vibium sleep 2000 &amp;&amp; vibium reload &amp;&amp; vibium map --selector &quot;.issue-content-right&quot;</pre></div></li>
+<li class="requests"><time>0:40.5</time><div><details><summary>5 server requests</summary><pre>0:40.5  POST /acme/storefront/issues/milestone?issue_ids=10  200
+0:40.7  GET /acme/storefront/issues/10  200
+0:43.2  GET /acme/storefront/issues/10  200
+0:43.3  GET /acme/storefront/issues/10/content-history/overview  200
+0:43.4  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:43.7</time><div>Result of call 9 after 3.8 s<pre>Clicked element: #_aria_dropdown_item_45 &gt; span
+Slept for 2000 ms
+Page reloaded
+@e1 [div] &quot;No Branch/Tag Specified
+		
+	
+	
+		
+			
+			
+		
+		
+			
+				 Bra&quot;
+@e2 [div] &quot;Labels 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear labe&quot;
+@e3 [a] &quot;area/checkout&quot;
+@e4 [a] &quot;bug&quot;
+@e5 [a] &quot;priority/high&quot;
+@e6 [div] &quot;Milestone 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear m&quot;
+@e7 [a] &quot;v2.4&quot;
+@e8 [div] &quot;Projects 
+		
+		
+			
+			
+				Clear projects&quot;
+@e9 [div] &quot;Assignees 
+		
+		
+			
+				
+				
+			
+			
+				Clear assignees
+	&quot;
+@e10 [a] &quot;ops-admin&quot;
+@e11 [button type=&quot;button&quot;] &quot;Subscribe&quot;
+@e12 [button type=&quot;button&quot;] &quot;Set estimated time&quot;
+@e13 [button type=&quot;button&quot;] &quot;Start timer&quot;
+@e14 [button type=&quot;button&quot;] &quot;Add Time&quot;
+@e15 [input type=&quot;date&quot;] placeholder=&quot;yyyy-mm-dd&quot;
+@e16 [button type=&quot;submit&quot;]
+@e17 [input type=&quot;text&quot;]
+@e18 [button type=&quot;submit&quot;]
+@e19 [a] &quot;acme/storefront#10&quot;
+@e20 [button type=&quot;button&quot;]</pre></div></li>
+<li class="turn"><time>0:45.4</time><div>Model turn 10: 24,725 input tokens, 24,135 of them cached</div></li>
+<li class="call"><time>0:45.4</time><div><strong>Call 10: shell</strong><pre>vibium click @e9 &amp;&amp; vibium sleep 800 &amp;&amp; vibium find text &quot;dana&quot;</pre></div></li>
+<li class="requests"><time>0:45.9</time><div><details><summary>2 server requests</summary><pre>0:45.9  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+0:45.9  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="result"><time>0:47.4</time><div>Result of call 10 after 2.0 s<pre>Clicked element: body &gt; div &gt; div &gt; div:nth-of-type(2) &gt; div:nth-of-type(3) &gt; div:nth-of-type(2) &gt; div:nth-of-type(9) &gt; div:nth-of-type(1)
+Slept for 800 ms
+@e21 [span] &quot;dana&quot;</pre></div></li>
+<li class="turn"><time>0:49.3</time><div>Model turn 11: 24,924 input tokens, 24,723 of them cached</div></li>
+<li class="call"><time>0:49.3</time><div><strong>Call 11: shell</strong><pre>vibium click @e21 &amp;&amp; vibium press Escape &amp;&amp; vibium sleep 2000 &amp;&amp; vibium reload &amp;&amp; vibium text &quot;.issue-content&quot; ; vibium screenshot --full-page -o b.png</pre></div></li>
+<li class="requests"><time>0:50.1</time><div><details><summary>5 server requests</summary><pre>0:50.1  POST /acme/storefront/issues/assignee?issue_ids=10  200
+0:50.2  GET /acme/storefront/issues/10  200
+0:52.7  GET /acme/storefront/issues/10  200
+0:52.9  GET /acme/storefront/issues/10/content-history/overview  200
+0:52.9  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:53.8</time><div>Result of call 11 after 4.5 s<details><summary>Show 5,198 characters</summary><pre>Clicked element: #_aria_dropdown_item_54 &gt; span:nth-of-type(2)
+Pressed Escape
+Slept for 2000 ms
+Page reloaded
+ops-admin
+
+
+									commented 2026-12-29 09:28:43 +05:30
+								
+							
+						
+						
+							
+
+	
+		Owner
+	
+
+
+							
+	
+	
+		Copy link
+		Copy source
+
+		
+			
+				Quote reply
+				
+					Reference in new issue
+				
+				
+					
+					Edit
+					
+				
+			
+
+			
+				
+				
+				Block user
+				
+				
+			
+		
+	
+
+
+						
+					
+					
+						
+							
+								Steps: add two items, apply a 10% voucher, go back and remove one item.
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+							
+						
+						Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+						
+						
+					
+					
+
+
+
+
+	
+	
+		
+			
+			👍
+			
+			👎
+			
+			😆
+			
+			🎉
+			
+			😕
+			
+			❤️
+			
+			🚀
+			
+			👀
+			
+		
+	
+
+
+
+
+
+				
+			
+
+			
+
+	
+		
+
+		
+		
+			
+				
+					
+					
+
+
+					
+						
+	
+	
+		ops-admin
+
+
+	
+
+
+						
+							added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30
+						
+					
+				
+			
+		
+	
+
+	
+		
+
+		
+		
+			
+				
+					
+					
+
+
+					
+						
+	
+	
+		maya
+
+
+	
+
+
+						
+							added the priority/high label 2026-12-29 19:23:56 +05:30
+						
+					
+				
+			
+		
+	
+
+	
+		
+
+		
+		
+			
+				
+				
+
+
+				
+					
+	
+	
+		maya
+
+
+	
+
+
+					added this to the v2.4 milestone 2026-12-29 19:24:06 +05:30
+				
+			
+		
+	
+
+	
+		
+
+		
+		
+			
+				
+				
+					
+
+					
+						dana
+
+
+						
+							was assigned by maya 2026-12-29 19:24:15 +05:30
+						
+					
+				
+			
+		
+	
+
+
+			
+
+			
+
+			
+				
+				
+					
+						
+					
+					
+						
+							
+								
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+	
+	
+		Write
+
+		Preview
+
+	
+	
+	
+		
+			
+			
+				
+				
+				
+			
+			
+				
+				
+				
+			
+			
+				
+				
+				
+			
+			
+				
+				
+				
+				
+			
+			
+			
+				
+				
+			
+			
+			
+				
+				
+				
+				
+			
+		
+		
+			
+		
+		
+			if (window.localUserSettings.getBoolean(&#39;markdown-editor-monospace&#39;)) {
+				document.querySelector(&#39;.markdown-text-editor&#39;).classList.add(&#39;tw-font-mono&#39;);
+			}
+		
+	
+	
+		Loading…
+	
+	
+
+
+
+
+
+	
+		
+
+	
+Drop files here to upload
+
+	
+
+
+								
+									
+										
+											
+											
+												
+												
+												
+												
+												
+											
+											
+												
+												Close Issue
+											
+										
+										
+											Comment
+										
+									
+								
+							
+						
+					
+				
+				
+			
+		
+	
+
+	
+	
+	
+
+
+
+
+
+	
+		No Branch/Tag Specified
+		
+	
+	
+		
+			
+			
+		
+		
+			
+				 Branches
+			
+			
+				 Tags
+			
+		
+		
+			
+			
+				main
+			
+		
+		
+			
+			
+				No results found.
+			
+		
+	
+
+
+
+
+
+	
+
+	
+
+
+
+	
+	
+		
+			Labels 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear labels
+					
+					
+					
+						
+						
+						
+						
+
+
+	
+	area/admin
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	area/checkout
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	area/search
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	bug
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	enhancement
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	priority/high
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	priority/low
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	priority/medium
+	
+		
+		
+
+	
+
+
+					
+						
+						
+						
+						
+
+
+	
+	question
+	
+		
+		
+
+	
+
+
+					
+					
+					
+					
+				
+			
+		
+	
+
+	
+		No labels
+		
+			
+		
+			
+				area/checkout
+			
+		
+			
+		
+			
+				bug
+			
+		
+			
+		
+			
+				priority/high
+			
+		
+			
+		
+			
+		
+			
+		
+	
+
+
+
+	
+
+
+
+
+	
+	
+		
+			Milestone 
+		
+		
+			
+				
+					
+					
+				
+				
+					Clear milestone
+					
+					
+						Open milestones
+						
+							
+								v2.3
+							
+						
+							
+								v2.4
+							
+						
+							
+								v2.5
+							
+						
+					
+					
+					
+				
+			
+		
+	
+
+	
+		No Milestone
+		
+			
+		
+	
+								v2.4
+							
+
+
+	
+		
+
+
+
+
+
+	
+	
+		
+			Projects 
+		
+		
+			
+			
+				Clear projects
+				
+				
+				
+				
+			
+		
+	
+
+	
+	
+		No projects
+	
+	
+
+
+	
+	
+
+
+
+
+
+
+	
+	
+		
+			Assignees 
+		
+		
+			
+				
+				
+			
+			
+				Clear assignees
+				
+				
+					
+						
+						 maya 
+
+
+					
+				
+					
+						
+						 dana 
+
+
+					
+				
+					
+						
+						 omar 
+
+
+					
+				
+					
+						
+						 ops-admin 
+
+
+					
+				
+			
+		
+	
+	
+		No Assignees
+		
+			
+		
+	
+						
+						 dana 
+
+
+					
+
+
+
+	
+	
+	1 Participants
+	
+		
+			
+				
+			
+		
+	
+
+
+	
+	
+	
+		Notifications
+		
+			
+	
+		 Subscribe
+	
+
+
+		
+	
+
+
+	
+	
+		
+		
+			
+				Time Tracker
+				
+				
+					
+				
+				
+			
+			
+			
+				
+					 Start timer
+				
+				
+					
+				
+			
+			
+
+			
+
+			
+
+			
+			
+				Set estimated time
+				
+					
+						
+						
+							Cancel
+							Save
+						
+					
+				
+			
+
+			
+			
+				Manually Add Time
+				
+					
+						:
+						
+					
+					
+						Cancel
+						Add Time
+					
+				
+			
+		
+	
+	
+
+
+	
+Due Date
+
+	
+		No due date set.
+	
+
+	
+		
+			
+			
+		
+	
+
+
+	
+	
+
+	
+		
+			Dependencies
+			
+			
+				
+					No dependencies set.
+				
+			
+		
+
+		
+
+		
+
+		
+			
+				
+					
+						
+							
+							
+							
+							Add dependency…
+						
+						
+							
+						
+					
+				
+			
+		
+	
+
+	
+		
+			 Remove Dependency
+			
+				
+					
+					
+					
+						This will remove the dependency from this issue. Continue?
+					
+					
+					
+					
+
+	
+		
+		
+		
+		
+		
+		 Cancel
+		 Remove
+	
+
+
+				
+			
+		
+	
+
+
+	
+
+
+	Reference: acme/storefront#10
+Screenshot saved to D:\browsereval-runs\agent-F6dqHz\workspace\b.png</pre></details></div></li>
+<li class="turn"><time>0:56.2</time><div>Model turn 12: 27,271 input tokens, 24,922 of them cached</div></li>
+<li class="end"><time>0:56.2</time><div><strong>Final answer</strong><pre>The changes have saved; the reloaded page shows them.
+
+I updated issue **acme/storefront #10**, &quot;Order summary shows wrong amount after voucher&quot;. Its description says the discount is still calculated from the old basket.
+
+- **Labels:** added `priority/high`; `area/checkout` and `bug` are still there.
+- **Assignee:** dana
+- **Milestone:** v2.4
+
+I didn&#39;t change any other issue.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:56.2</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

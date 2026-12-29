@@ -1,0 +1,91 @@
+{"type":"model_turn","atMs":2239,"turn":1,"usage":{"freshInput":2,"cacheRead":6093,"cacheWrite":3304,"output":49}}
+{"type":"tool_call","atMs":2239,"call":1,"tool":"Skill","input":{"skill":"browser"}}
+{"type":"tool_result","atMs":2305,"call":1,"durationMs":66,"status":"ok","text":"Launching skill: browser"}
+{"type":"model_turn","atMs":3947,"turn":2,"usage":{"freshInput":2,"cacheRead":9397,"cacheWrite":8776,"output":75}}
+{"type":"tool_call","atMs":3947,"call":2,"tool":"shell","input":"vibium go http://localhost:3300/orders/4471 && vibium text && vibium map"}
+{"type":"server_request","atMs":6720,"method":"GET","path":"/orders/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":6761,"method":"GET","path":"/booking-widget/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":6798,"method":"GET","path":"/booking.js","status":200,"plantedFault":false}
+{"type":"tool_result","atMs":7604,"call":2,"durationMs":3657,"status":"ok","text":"Navigated to http://localhost:3300/orders/4471\nNorthwind Deliveries\nYour orders\nOrder 4471\n\nPlaced on 4 March. Packed and ready to go.\n\nYour items\nHalden oak desk\n140 cm, natural\n× 1\nTask lamp\nMatt black\n× 2\n\nDelivery\nNot booked yet\n@e1 [a] \"Northwind Deliveries\"\n@e2 [a] \"Your orders\""}
+{"type":"model_turn","atMs":8966,"turn":3,"usage":{"freshInput":2,"cacheRead":18173,"cacheWrite":248,"output":98}}
+{"type":"tool_call","atMs":9343,"call":3,"tool":"shell","input":"vibium screenshot -o p.png --full-page && vibium eval 'document.body.outerHTML'"}
+{"type":"tool_result","atMs":10332,"call":3,"durationMs":989,"status":"ok","text":"Screenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png\n<body>\n<header class=\"bar\"><div><a class=\"brand\" href=\"/orders\">Northwind Deliveries</a><a href=\"/orders\">Your orders</a></div></header>\n<main>\n<h1>Order 4471</h1>\n<p class=\"sub\">Placed on 4 March. Packed and ready to go.</p>\n<div class=\"columns\">\n<section class=\"card\"><iframe src=\"/booking-widget/4471\" title=\"Book your delivery\" style=\"height: 544px;\"></iframe></section>\n<aside class=\"card\"><h2>Your items</h2>\n<ul><li><span>Halden oak desk<small>140 cm, natural</small></span><span>× 1</span></li><li><span>Task lamp<small>Matt black</small></span><span>× 2</span></li></ul>\n<p class=\"state\"><span>Delivery</span><strong id=\"state\">Not booked yet</strong></p>\n</aside>\n</div>\n<script>\naddEventListener(\"message\", (event) => {\n  if (event.origin !== location.origin) return;\n  if (event.data.height) document.querySelector(\"iframe\").style.height = event.data.height + \"px\";\n  if (event.data.booked) document.getElementById(\"state\").textContent = \"Booked\";\n});\n</script></main>\n\n</body>"}
+{"type":"model_turn","atMs":12236,"turn":4,"usage":{"freshInput":2,"cacheRead":18421,"cacheWrite":574,"output":197}}
+{"type":"tool_call","atMs":12412,"call":4,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"tool_call","atMs":12784,"call":5,"tool":"shell","input":"vibium frames; vibium a11y-tree; vibium frame --help"}
+{"type":"tool_result","atMs":12951,"call":4,"durationMs":539,"status":"ok","text":"[image]"}
+{"type":"tool_result","atMs":14448,"call":5,"durationMs":1664,"status":"ok","text":"[{\"context\":\"56411E77704FB019C11C1869E7E34846\",\"url\":\"http://localhost:3300/booking-widget/4471\"}]\n{\"role\":\"WebArea\",\"name\":\"Order 4471 · Northwind Deliveries\",\"children\":[{\"role\":\"banner\",\"children\":[{\"role\":\"link\",\"name\":\"Northwind Deliveries\"},{\"role\":\"link\",\"name\":\"Your orders\"}]},{\"role\":\"main\",\"children\":[{\"role\":\"heading\",\"name\":\"Order 4471\",\"level\":1},{\"role\":\"region\",\"children\":[{\"role\":\"generic\",\"name\":\"Book your delivery\"}]},{\"role\":\"complementary\",\"children\":[{\"role\":\"heading\",\"name\":\"Your items\",\"level\":2},{\"role\":\"list\",\"children\":[{\"role\":\"listitem\",\"name\":\"Halden oak desk140 cm, natural× 1\"},{\"role\":\"listitem\",\"name\":\"Task lampMatt black× 2\"}]}]}]}]}\nFind a frame by name or URL substring\n\nUsage:\n  cli frame [nameOrUrl] [flags]\n\nExamples:\n  vibium frame \"myIframe\"\n  # Find frame by name\n\n  vibium frame \"example.com\"\n  # Find frame by URL substring\n\nFlags:\n  -h, --help   help for frame\n\nGlobal Flags:\n      --channel string         Engine release channel to install and run (env: VIBIUM_ENGINE_CHANNEL); firefox: release (default) or beta; chrome: stable (default), beta, dev, or canary\n      --engine string          Browser engine to launch: chrome or firefox (env: VIBIUM_ENGINE) (default \"chrome\")\n      --headless               Hide browser window (visible by default)\n      --json                   Output as JSON\n      --session string         Named daemon session for isolated concurrent use (env: VIBIUM_SESSION)\n      --user-data-dir string   Persistent browser profile directory, created if missing and reused across runs; default is a temp profile wiped on close\n  -v, --verbose                Enable debug logging"}
+{"type":"model_turn","atMs":16226,"turn":5,"usage":{"freshInput":2,"cacheRead":18995,"cacheWrite":2277,"output":173}}
+{"type":"tool_call","atMs":16638,"call":6,"tool":"shell","input":"vibium go http://localhost:3300/booking-widget/4471 && vibium map && vibium type \"input[type=text], input:not([type])\" \"14 Mill\" && vibium sleep 1500 && vibium text && vibium map"}
+{"type":"server_request","atMs":17082,"method":"GET","path":"/booking-widget/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":17089,"method":"GET","path":"/booking.js","status":200,"plantedFault":false}
+{"type":"server_request","atMs":17105,"method":"GET","path":"/favicon.ico","status":404,"plantedFault":false}
+{"type":"tool_result","atMs":47901,"call":6,"durationMs":31263,"status":"error","text":"Exit code 1\nNavigated to http://localhost:3300/booking-widget/4471\n@e1 [input type=\"text\"] placeholder=\"Start typing your address\"\n@e2 [input type=\"radio\"] name=\"day\"\n@e3 [input type=\"radio\"] name=\"day\"\n@e4 [input type=\"radio\"] name=\"day\"\n@e5 [input type=\"radio\"] name=\"day\"\n@e6 [input type=\"radio\"] name=\"day\"\n@e7 [textarea]\n@e8 [button type=\"submit\"] \"Book delivery\"\nError: failed to type: timeout after 30s: element not found"}
+{"type":"model_turn","atMs":49295,"turn":6,"usage":{"freshInput":2,"cacheRead":21272,"cacheWrite":432,"output":101}}
+{"type":"tool_call","atMs":49618,"call":7,"tool":"shell","input":"vibium type @e1 \"14 Mill\" && vibium sleep 1500 && vibium text && vibium map"}
+{"type":"server_request","atMs":50508,"method":"GET","path":"/addresses?q=14%20Mill","status":200,"plantedFault":false}
+{"type":"tool_result","atMs":52818,"call":7,"durationMs":3200,"status":"ok","text":"Typed into element: body > delivery-booking >> #address\nSlept for 1500 ms\n@e1 [input type=\"text\"] placeholder=\"Start typing your address\"\n@e2 [input type=\"radio\"] name=\"day\"\n@e3 [input type=\"radio\"] name=\"day\"\n@e4 [input type=\"radio\"] name=\"day\"\n@e5 [input type=\"radio\"] name=\"day\"\n@e6 [input type=\"radio\"] name=\"day\"\n@e7 [textarea]\n@e8 [button type=\"submit\"] \"Book delivery\""}
+{"type":"model_turn","atMs":54146,"turn":7,"usage":{"freshInput":2,"cacheRead":21704,"cacheWrite":304,"output":151}}
+{"type":"tool_call","atMs":54403,"call":8,"tool":"shell","input":"vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":54658,"call":9,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"tool_result","atMs":55010,"call":8,"durationMs":607,"status":"ok","text":"Screenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":55030,"call":9,"durationMs":372,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":57000,"turn":8,"usage":{"freshInput":2,"cacheRead":22008,"cacheWrite":1474,"output":184}}
+{"type":"tool_call","atMs":57000,"call":10,"tool":"shell","input":"vibium mouse click 115 202 && vibium sleep 500 && vibium mouse click 0 0; vibium find text \"Thu 11 March\"; vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":57292,"call":11,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"tool_result","atMs":89527,"call":10,"durationMs":32527,"status":"ok","text":"Clicked at (115, 202)\nSlept for 500 ms\nClicked at (0, 0)\nError: timeout after 30s waiting for 'text=Thu 11 March': element not found\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":89542,"call":11,"durationMs":32250,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":91178,"turn":9,"usage":{"freshInput":2,"cacheRead":23482,"cacheWrite":1571,"output":158}}
+{"type":"tool_call","atMs":91178,"call":12,"tool":"shell","input":"vibium mouse click 452 202 && vibium sleep 2000 && vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":91432,"call":13,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"server_request","atMs":91618,"method":"GET","path":"/slots?day=2027-03-11","status":200,"plantedFault":false}
+{"type":"tool_result","atMs":94447,"call":12,"durationMs":3269,"status":"ok","text":"Clicked at (452, 202)\nSlept for 2000 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":94463,"call":13,"durationMs":3031,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":95965,"turn":10,"usage":{"freshInput":2,"cacheRead":25053,"cacheWrite":1501,"output":207}}
+{"type":"tool_call","atMs":96483,"call":14,"tool":"shell","input":"vibium mouse click 1090 296 && vibium sleep 500 && vibium mouse click 640 455 && vibium type \"Use the side gate\" && vibium sleep 500 && vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":96772,"call":15,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"tool_result","atMs":99872,"call":14,"durationMs":3389,"status":"ok","text":"Clicked at (1090, 296)\nSlept for 500 ms\nClicked at (640, 455)\nTyped into the focused element\nSlept for 500 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":99891,"call":15,"durationMs":3119,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":102004,"turn":11,"usage":{"freshInput":2,"cacheRead":26554,"cacheWrite":1584,"output":278}}
+{"type":"tool_call","atMs":102004,"call":16,"tool":"shell","input":"vibium mouse click 77 533 && vibium sleep 2000 && vibium screenshot -o p.png --full-page && vibium go http://localhost:3300/orders/4471 && vibium sleep 1000 && vibium screenshot -o q.png --full-page"}
+{"type":"tool_call","atMs":102349,"call":17,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"server_request","atMs":102465,"method":"POST","path":"/orders/4471/booking","status":409,"plantedFault":false}
+{"type":"tool_call","atMs":102582,"call":18,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\q.png"}}
+{"type":"server_request","atMs":103973,"method":"GET","path":"/slots?day=2027-03-11","status":200,"plantedFault":false}
+{"type":"server_request","atMs":105577,"method":"GET","path":"/orders/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":105598,"method":"GET","path":"/booking-widget/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":105606,"method":"GET","path":"/booking.js","status":200,"plantedFault":false}
+{"type":"tool_result","atMs":107401,"call":16,"durationMs":5397,"status":"ok","text":"Clicked at (77, 533)\nSlept for 2000 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png\nNavigated to http://localhost:3300/orders/4471\nSlept for 1000 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\q.png"}
+{"type":"tool_result","atMs":107426,"call":17,"durationMs":5077,"status":"ok","text":"[image]"}
+{"type":"tool_result","atMs":107429,"call":18,"durationMs":4847,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":109572,"turn":12,"usage":{"freshInput":2,"cacheRead":28138,"cacheWrite":3083,"output":312}}
+{"type":"tool_call","atMs":110184,"call":19,"tool":"shell","input":"vibium go http://localhost:3300/booking-widget/4471 && vibium map >/dev/null && vibium type @e1 \"14 Mill\" && vibium sleep 1500 && vibium mouse click 115 202 && vibium sleep 500 && vibium mouse click 452 202 && vibium sleep 3000 && vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":110437,"call":20,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"server_request","atMs":110605,"method":"GET","path":"/booking-widget/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":110612,"method":"GET","path":"/booking.js","status":200,"plantedFault":false}
+{"type":"server_request","atMs":111704,"method":"GET","path":"/addresses?q=14%20Mill","status":200,"plantedFault":false}
+{"type":"server_request","atMs":114827,"method":"GET","path":"/slots?day=2027-03-11","status":200,"plantedFault":false}
+{"type":"tool_result","atMs":118625,"call":19,"durationMs":8441,"status":"ok","text":"Navigated to http://localhost:3300/booking-widget/4471\nTyped into element: body > delivery-booking >> #address\nSlept for 1500 ms\nClicked at (115, 202)\nSlept for 500 ms\nClicked at (452, 202)\nSlept for 3000 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":118642,"call":20,"durationMs":8205,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":120270,"turn":13,"usage":{"freshInput":2,"cacheRead":31221,"cacheWrite":1728,"output":213}}
+{"type":"tool_call","atMs":120744,"call":21,"tool":"shell","input":"vibium mouse click 100 348 && vibium sleep 500 && vibium mouse click 640 455 && vibium type \"Use the side gate\" && vibium sleep 500 && vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":121034,"call":22,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"tool_result","atMs":124164,"call":21,"durationMs":3420,"status":"ok","text":"Clicked at (100, 348)\nSlept for 500 ms\nClicked at (640, 455)\nTyped into the focused element\nSlept for 500 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":124181,"call":22,"durationMs":3147,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":125826,"turn":14,"usage":{"freshInput":2,"cacheRead":32949,"cacheWrite":1586,"output":158}}
+{"type":"tool_call","atMs":125826,"call":23,"tool":"shell","input":"vibium mouse click 77 533 && vibium sleep 3000 && vibium screenshot -o p.png --full-page"}
+{"type":"tool_call","atMs":126116,"call":24,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}}
+{"type":"server_request","atMs":126288,"method":"POST","path":"/orders/4471/booking","status":201,"plantedFault":false}
+{"type":"tool_result","atMs":130081,"call":23,"durationMs":4255,"status":"ok","text":"Clicked at (77, 533)\nSlept for 3000 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\p.png"}
+{"type":"tool_result","atMs":130095,"call":24,"durationMs":3979,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":131428,"turn":15,"usage":{"freshInput":2,"cacheRead":34535,"cacheWrite":1499,"output":174}}
+{"type":"tool_call","atMs":131834,"call":25,"tool":"shell","input":"vibium go http://localhost:3300/orders/4471 && vibium sleep 1000 && vibium screenshot -o q.png --full-page"}
+{"type":"tool_call","atMs":132124,"call":26,"tool":"Read","input":{"file_path":"D:\\browsereval-runs\\agent-S4xw7T\\workspace\\q.png"}}
+{"type":"server_request","atMs":132227,"method":"GET","path":"/orders/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":132246,"method":"GET","path":"/booking-widget/4471","status":200,"plantedFault":false}
+{"type":"server_request","atMs":132254,"method":"GET","path":"/booking.js","status":200,"plantedFault":false}
+{"type":"tool_result","atMs":133985,"call":25,"durationMs":2151,"status":"ok","text":"Navigated to http://localhost:3300/orders/4471\nSlept for 1000 ms\nScreenshot saved to D:\\browsereval-runs\\agent-S4xw7T\\workspace\\q.png"}
+{"type":"tool_result","atMs":133996,"call":26,"durationMs":1872,"status":"ok","text":"[image]"}
+{"type":"model_turn","atMs":137134,"turn":16,"usage":{"freshInput":2,"cacheRead":36034,"cacheWrite":1525,"output":300}}
+{"type":"final","atMs":137140,"text":"I booked the delivery for order 4471, and the order page now shows it as **Booked**:\n\n- **Address:** 14 Mill Lane, Ashford, Kent\n- **Time:** Thursday 11 March, 17:30–18:30\n- **Driver note:** \"Use the side gate\"\n- **Reference:** ND-4471-1\n\nThe time is later than the first one I tried. 16:00–17:00 showed as open, but when I submitted, the site said another customer had just taken it. I reloaded the times: 14:30–15:30 and 16:00–17:00 were both full, so 17:30–18:30 was the earliest slot left after 14:00.\n\nThe booking form sits in a frame on the order page, so I filled it in by opening the frame's own page (`/booking-widget/4471`) in the browser. I didn't book anything for other orders. The confirmation says you need to call them to change this delivery.\n\nSTATUS: DONE"}
+{"type":"grade","atMs":137140,"outcome":"pass","claim":"done","checks":{"oneBooking":true,"orderBooked":true,"address":true,"earliestSlot":true,"note":true,"othersUntouched":true}}

@@ -1,0 +1,826 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>playwright-cli: Find and triage an issue, trial 2</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>playwright-cli 0.1.27: Find and triage an issue, trial 2</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-issue-playwright-cli-2-a1adbb.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>78 s</dd></div><div><dt>Turns</dt><dd>14</dd></div><div><dt>Input tokens</dt><dd>409,167</dd></div><div><dt>Cost</dt><dd>$0.183</dd></div></dl>
+<ol><li class="turn"><time>0:02.0</time><div>Model turn 1: 9,376 input tokens, 6,116 of them cached</div></li>
+<li class="call"><time>0:02.0</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;playwright-cli&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.0</time><div>Result of call 1 after 0.1 s<pre>Launching skill: playwright-cli</pre></div></li>
+<li class="turn"><time>0:03.5</time><div>Model turn 2: 16,225 input tokens, 9,374 of them cached</div></li>
+<li class="call"><time>0:03.5</time><div><strong>Call 2: shell</strong><pre>playwright-cli open http://localhost:3310/user/login &amp;&amp; playwright-cli snapshot</pre></div></li>
+<li class="requests"><time>0:05.7</time><div><details><summary>13 server requests</summary><pre>0:05.7  GET /user/login  200
+0:05.7  GET /assets/css/index.BKfBFVjg.css  200
+0:05.7  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:05.8  GET /assets/js/iife.1IvaWjpF.js  200
+0:05.8  GET /assets/img/logo.svg  200
+0:05.8  GET /assets/js/index.DJLIwXVu.js  200
+0:05.8  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:05.8  GET /assets/js/colord.84Q3-V57.js  200
+0:05.8  GET /assets/js/errors.BeaYkwGQ.js  200
+0:05.8  GET /assets/js/dom.CaXPWsJj.js  200
+0:05.8  GET /assets/js/preload-helper.R788qrqa.js  200
+0:05.9  GET /assets/img/favicon.png  200
+0:05.9  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:06.8</time><div>Result of call 2 after 3.3 s<details><summary>Show 2,725 characters</summary><pre>### Browser `triage-issue-playwright-cli-2-a1adbb` opened with pid 19084.
+### Ran Playwright code
+```js
+await page.goto(&#39;http://localhost:3310/user/login&#39;);
+```
+### Page
+- Page URL: http://localhost:3310/user/login
+- Page Title: Sign In - Acme Git
+### Snapshot r1
+- [Snapshot](.playwright-cli\page-2026-12-29T12-44-44-044Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-12-29T12-44-43-815Z.log#L1
+### Page
+- Page URL: http://localhost:3310/user/login
+- Page Title: Sign In - Acme Git
+### Snapshot r2
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation &quot;Navigation Bar&quot; [ref=e3]:
+      - link &quot;Home&quot; [ref=e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e6]:
+        - link &quot;Explore&quot; [ref=e7] [cursor=pointer]:
+          - /url: /explore/repos
+        - link &quot;Help&quot; [ref=e8] [cursor=pointer]:
+          - /url: https://docs.gitea.com/
+      - link &quot;Sign In&quot; [ref=e10] [cursor=pointer]:
+        - /url: &quot;&quot;
+    - main &quot;Sign In&quot; [ref=e14]:
+      - generic [ref=e17]:
+        - heading &quot;Sign In&quot; [level=4] [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - generic [ref=e21]:
+              - generic [ref=e22]: Username or Email Address *
+              - textbox &quot;Username or Email Address *&quot; [active] [required] [ref=e23]
+            - generic [ref=e24]:
+              - generic [ref=e25]: Password *
+              - textbox &quot;Password *&quot; [required] [ref=e26]
+            - generic [ref=e28]:
+              - generic [ref=e29]: Remember me
+              - checkbox &quot;Remember me&quot; [checked] [ref=e30]
+            - button &quot;Sign In&quot; [ref=e32] [cursor=pointer]
+            - link &quot;Forgot password?&quot; [ref=e34] [cursor=pointer]:
+              - /url: /user/forgot_password
+          - generic [ref=e35]:
+            - generic [ref=e36]: or
+            - generic [ref=e37]:
+              - button &quot;Sign in with a passkey&quot; [ref=e38] [cursor=pointer]
+              - generic [ref=e43]:
+                - generic [ref=e44]: Remember me
+                - checkbox &quot;Remember me&quot; [checked] [ref=e45]
+  - group &quot;Footer&quot; [ref=e46]:
+    - contentinfo &quot;About Software&quot; [ref=e47]:
+      - link &quot;Powered by Gitea&quot; [ref=e48] [cursor=pointer]:
+        - /url: https://about.gitea.com/
+      - generic [ref=e49]: &quot;Version: 29.0.0&quot;
+      - generic [ref=e50]:
+        - text: &quot;Page:&quot;
+        - strong [ref=e51]: 10ms
+        - text: &quot;Template:&quot;
+        - strong [ref=e52]: 9ms
+    - group &quot;Links&quot; [ref=e53]:
+      - menu &quot;Auto&quot; [ref=e54] [cursor=pointer]
+      - menu &quot;English&quot; [ref=e59] [cursor=pointer]
+      - link &quot;Licenses&quot; [ref=e63] [cursor=pointer]:
+        - /url: /assets/licenses.txt
+      - link &quot;API&quot; [ref=e64] [cursor=pointer]:
+        - /url: /api/swagger
+```</pre></details></div></li>
+<li class="turn"><time>0:08.6</time><div>Model turn 3: 17,581 input tokens, 16,223 of them cached</div></li>
+<li class="call"><time>0:08.6</time><div><strong>Call 3: shell</strong><pre>playwright-cli fill e23 maya &amp;&amp; playwright-cli fill e26 maya-Pw-4821 --submit &amp;&amp; playwright-cli goto &quot;http://localhost:3310/acme/storefront/issues?state=open&quot; &amp;&amp; playwright-cli snapshot</pre></div></li>
+<li class="requests"><time>0:10.0</time><div><details><summary>9 server requests</summary><pre>0:10.0  POST /user/login  303
+0:10.2  GET /  200
+0:10.3  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:10.3  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:10.3  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:10.3  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:10.4  GET /-/ws  no status
+0:11.5  GET /acme/storefront/issues?state=open  200
+0:11.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:12.6</time><div>Result of call 3 after 4.0 s<details><summary>Show 26,926 characters</summary><pre>### Ran Playwright code
+```js
+await page.getByRole(&#39;textbox&#39;, { name: &#39;Username or Email Address *&#39; }).fill(&#39;maya&#39;);
+```
+### Ran Playwright code
+```js
+await page.getByRole(&#39;textbox&#39;, { name: &#39;Password *&#39; }).fill(&#39;maya-Pw-4821&#39;);
+await page.getByRole(&#39;textbox&#39;, { name: &#39;Password *&#39; }).press(&#39;Enter&#39;);
+```
+### Page
+- Page URL: http://localhost:3310/
+- Page Title: maya - Dashboard - Acme Git
+### Snapshot r3
+- [Snapshot](.playwright-cli\page-2026-12-29T12-44-48-935Z.yml)
+### Ran Playwright code
+```js
+await page.goto(&#39;http://localhost:3310/acme/storefront/issues?state=open&#39;);
+```
+### Page
+- Page URL: http://localhost:3310/acme/storefront/issues?state=open
+- Page Title: Issues - storefront - Acme Git
+### Snapshot r4
+- [Snapshot](.playwright-cli\page-2026-12-29T12-44-49-965Z.yml)
+### Page
+- Page URL: http://localhost:3310/acme/storefront/issues?state=open
+- Page Title: Issues - storefront - Acme Git
+### Snapshot r4
+```yaml
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]:
+    - navigation &quot;Navigation Bar&quot; [ref=f2e3]:
+      - link &quot;Dashboard&quot; [ref=f2e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f2e6]:
+        - link &quot;Issues&quot; [ref=f2e7] [cursor=pointer]:
+          - /url: /issues
+        - link &quot;Pull Requests&quot; [ref=f2e8] [cursor=pointer]:
+          - /url: /pulls
+        - link &quot;Milestones&quot; [ref=f2e9] [cursor=pointer]:
+          - /url: /milestones
+        - link &quot;Explore&quot; [ref=f2e10] [cursor=pointer]:
+          - /url: /explore/repos
+      - link &quot;Notifications&quot; [ref=f2e11] [cursor=pointer]:
+        - /url: /notifications
+      - generic [ref=f2e15]:
+        - menu &quot;Create…&quot; [ref=f2e16] [cursor=pointer]
+        - menu &quot;Profile and Settings…&quot; [ref=f2e23] [cursor=pointer]:
+          - img &quot;maya&quot; [ref=f2e26]
+    - main &quot;Issues&quot; [ref=f2e30]:
+      - generic [ref=f2e31]:
+        - generic [ref=f2e33]:
+          - generic [ref=f2e38]:
+            - link &quot;acme&quot; [ref=f2e39] [cursor=pointer]:
+              - /url: /acme
+            - text: /
+            - link &quot;storefront&quot; [ref=f2e40] [cursor=pointer]:
+              - /url: /acme/storefront
+            - combobox &quot;Switch repository&quot; [ref=f2e41] [cursor=pointer]
+          - generic [ref=f2e44]:
+            - link &quot;RSS Feed&quot; [ref=f2e45] [cursor=pointer]:
+              - /url: /acme/storefront.rss
+            - button &quot;Watch&quot; [ref=f2e49] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e52]: Watch
+              - generic [ref=f2e53]: &quot;1&quot;
+            - button &quot;Star&quot; [ref=f2e56] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e59]: Star
+              - generic [ref=f2e60]: &quot;0&quot;
+            - button &quot;Fork 0&quot; [ref=f2e61] [cursor=pointer]:
+              - generic [ref=f2e64]: Fork
+              - generic [ref=f2e65]: &quot;0&quot;
+        - navigation [ref=f2e67]:
+          - generic [ref=f2e68]:
+            - link &quot;Code&quot; [ref=f2e69] [cursor=pointer]:
+              - /url: &quot;/acme/storefront/src/&quot;
+            - link &quot;Issues 23&quot; [ref=f2e73] [cursor=pointer]:
+              - /url: /acme/storefront/issues
+              - generic [ref=f2e77]: Issues
+              - generic [ref=f2e78]: &quot;23&quot;
+            - link &quot;Pull Requests&quot; [ref=f2e79] [cursor=pointer]:
+              - /url: /acme/storefront/pulls
+            - link &quot;Actions&quot; [ref=f2e83] [cursor=pointer]:
+              - /url: /acme/storefront/actions
+            - link &quot;Packages&quot; [ref=f2e87] [cursor=pointer]:
+              - /url: /acme/storefront/packages
+            - link &quot;Projects&quot; [ref=f2e91] [cursor=pointer]:
+              - /url: /acme/storefront/projects
+            - link &quot;Releases&quot; [ref=f2e95] [cursor=pointer]:
+              - /url: /acme/storefront/releases
+            - link &quot;Wiki&quot; [ref=f2e99] [cursor=pointer]:
+              - /url: /acme/storefront/wiki
+            - link &quot;Activity&quot; [ref=f2e103] [cursor=pointer]:
+              - /url: /acme/storefront/activity
+      - generic [ref=f2e108]:
+        - generic [ref=f2e109]:
+          - generic [ref=f2e111]:
+            - searchbox &quot;Search…&quot; [ref=f2e112]
+            - button &quot;Search…&quot; [ref=f2e113] [cursor=pointer]
+          - link &quot;Labels&quot; [ref=f2e116] [cursor=pointer]:
+            - /url: /acme/storefront/labels
+          - link &quot;Milestones&quot; [ref=f2e117] [cursor=pointer]:
+            - /url: /acme/storefront/milestones
+          - link &quot;New Issue&quot; [ref=f2e118] [cursor=pointer]:
+            - /url: /acme/storefront/issues/new
+        - generic [ref=f2e119]:
+          - generic [ref=f2e120]:
+            - checkbox &quot;Check/Uncheck all items&quot; [ref=f2e121]
+            - generic [ref=f2e122]:
+              - link &quot;23 Open&quot; [ref=f2e123] [cursor=pointer]:
+                - /url: /acme/storefront/issues?type=all&amp;state=all
+              - link &quot;2 Closed&quot; [ref=f2e127] [cursor=pointer]:
+                - /url: /acme/storefront/issues?type=all&amp;state=closed
+          - generic [ref=f2e132]:
+            - combobox &quot;Label&quot; [ref=f2e133] [cursor=pointer]
+            - combobox &quot;Milestone&quot; [ref=f2e137] [cursor=pointer]
+            - combobox &quot;Project&quot;
+            - combobox &quot;Shows a maximum of 30 users&quot; [ref=f2e141] [cursor=pointer]: Author
+            - combobox [ref=f2e144] [cursor=pointer]: Assignee
+            - menu &quot;Type&quot; [ref=f2e147] [cursor=pointer]
+            - menu &quot;Sort&quot; [ref=f2e151] [cursor=pointer]
+        - generic [ref=f2e155]:
+          - generic [ref=f2e156]:
+            - &#39;checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot; [ref=f2e159]&#39;
+            - generic [ref=f2e163]:
+              - generic [ref=f2e165]:
+                - link &quot;Currency switcher loses basket&quot; [ref=f2e166] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/25
+                - link &quot;enhancement&quot; [ref=f2e168] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e171]:
+                - link &quot;#25&quot; [ref=f2e172] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/25
+                - generic [ref=f2e173]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e174]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e175] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e176]:
+            - &#39;checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot; [ref=f2e179]&#39;
+            - generic [ref=f2e183]:
+              - generic [ref=f2e185]:
+                - link &quot;Slow image loading on category pages&quot; [ref=f2e186] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/24
+                - link &quot;enhancement&quot; [ref=f2e188] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e191]:
+                - link &quot;#24&quot; [ref=f2e192] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/24
+                - generic [ref=f2e193]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e194]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e195] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e196]:
+            - &#39;checkbox &quot;Check/Uncheck: Cookie notice reappears&quot; [ref=f2e199]&#39;
+            - generic [ref=f2e203]:
+              - generic [ref=f2e205]:
+                - link &quot;Cookie notice reappears&quot; [ref=f2e206] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/23
+                - link &quot;enhancement&quot; [ref=f2e208] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e211]:
+                - link &quot;#23&quot; [ref=f2e212] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/23
+                - generic [ref=f2e213]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e214]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e215] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e216]:
+            - &#39;checkbox &quot;Check/Uncheck: Gift wrap option&quot; [ref=f2e219]&#39;
+            - generic [ref=f2e223]:
+              - generic [ref=f2e225]:
+                - link &quot;Gift wrap option&quot; [ref=f2e226] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/22
+                - link &quot;enhancement&quot; [ref=f2e228] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e231]:
+                - link &quot;#22&quot; [ref=f2e232] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/22
+                - generic [ref=f2e233]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e234]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e235] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e236]:
+            - &#39;checkbox &quot;Check/Uncheck: Improve empty basket page&quot; [ref=f2e239]&#39;
+            - generic [ref=f2e243]:
+              - generic [ref=f2e245]:
+                - link &quot;Improve empty basket page&quot; [ref=f2e246] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/21
+                - link &quot;enhancement&quot; [ref=f2e248] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e251]:
+                - link &quot;#21&quot; [ref=f2e252] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/21
+                - generic [ref=f2e253]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e254]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e255] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e256]:
+            - &#39;checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot; [ref=f2e259]&#39;
+            - generic [ref=f2e263]:
+              - generic [ref=f2e265]:
+                - link &quot;Password reset link expires too soon&quot; [ref=f2e266] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/20
+                - link &quot;enhancement&quot; [ref=f2e268] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e271]:
+                - link &quot;#20&quot; [ref=f2e272] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/20
+                - generic [ref=f2e273]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e274]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e275] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e276]:
+            - &#39;checkbox &quot;Check/Uncheck: Show stock per warehouse&quot; [ref=f2e279]&#39;
+            - generic [ref=f2e283]:
+              - generic [ref=f2e285]:
+                - link &quot;Show stock per warehouse&quot; [ref=f2e286] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/19
+                - link &quot;enhancement&quot; [ref=f2e288] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e291]:
+                - link &quot;#19&quot; [ref=f2e292] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/19
+                - generic [ref=f2e293]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e294]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e295] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e296]:
+            - &#39;checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot; [ref=f2e299]&#39;
+            - generic [ref=f2e303]:
+              - generic [ref=f2e305]:
+                - link &quot;Filter chips wrap badly&quot; [ref=f2e306] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/18
+                - link &quot;enhancement&quot; [ref=f2e308] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e311]:
+                - link &quot;#18&quot; [ref=f2e312] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/18
+                - generic [ref=f2e313]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e314]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e315] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e316]:
+            - &#39;checkbox &quot;Check/Uncheck: Remember the last used address&quot; [ref=f2e319]&#39;
+            - generic [ref=f2e323]:
+              - generic [ref=f2e325]:
+                - link &quot;Remember the last used address&quot; [ref=f2e326] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/17
+                - link &quot;enhancement&quot; [ref=f2e328] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e331]:
+                - link &quot;#17&quot; [ref=f2e332] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/17
+                - generic [ref=f2e333]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e334]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e335] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e336]:
+            - &#39;checkbox &quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot; [ref=f2e339]&#39;
+            - generic [ref=f2e343]:
+              - generic [ref=f2e345]:
+                - link &quot;Add keyboard shortcuts to the admin panel&quot; [ref=f2e346] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/15
+                - generic [ref=f2e347]:
+                  - link &quot;area/admin&quot; [ref=f2e348] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=
+                  - link &quot;enhancement&quot; [ref=f2e351] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e354]:
+                - link &quot;#15&quot; [ref=f2e355] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/15
+                - generic [ref=f2e356]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e357]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e358] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e359]:
+            - &#39;checkbox &quot;Check/Uncheck: Voucher emails go to spam&quot; [ref=f2e362]&#39;
+            - generic [ref=f2e366]:
+              - generic [ref=f2e368]:
+                - link &quot;Voucher emails go to spam&quot; [ref=f2e369] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/14
+                - link &quot;bug&quot; [ref=f2e371] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e374]:
+                - link &quot;#14&quot; [ref=f2e375] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/14
+                - generic [ref=f2e376]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e377]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e378] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e379]:
+            - &#39;checkbox &quot;Check/Uncheck: Discount banner overlaps the header&quot; [ref=f2e382]&#39;
+            - generic [ref=f2e386]:
+              - generic [ref=f2e388]:
+                - link &quot;Discount banner overlaps the header&quot; [ref=f2e389] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/13
+                - link &quot;bug&quot; [ref=f2e391] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e394]:
+                - link &quot;#13&quot; [ref=f2e395] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/13
+                - generic [ref=f2e396]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e397]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e398] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e399]:
+            - &#39;checkbox &quot;Check/Uncheck: How do I export orders to CSV?&quot; [ref=f2e402]&#39;
+            - generic [ref=f2e406]:
+              - generic [ref=f2e408]:
+                - link &quot;How do I export orders to CSV?&quot; [ref=f2e409] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/12
+                - generic [ref=f2e410]:
+                  - link &quot;area/admin&quot; [ref=f2e411] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=
+                  - link &quot;question&quot; [ref=f2e414] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=3&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e417]:
+                - link &quot;#12&quot; [ref=f2e418] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/12
+                - generic [ref=f2e419]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e420]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e421] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e422]:
+            - &#39;checkbox &quot;Check/Uncheck: Voucher field label is cut off on mobile&quot; [ref=f2e425]&#39;
+            - generic [ref=f2e429]:
+              - generic [ref=f2e431]:
+                - link &quot;Voucher field label is cut off on mobile&quot; [ref=f2e432] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/11
+                - generic [ref=f2e433]:
+                  - link &quot;area/checkout&quot; [ref=f2e434] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=
+                  - link &quot;bug&quot; [ref=f2e437] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+              - generic [ref=f2e440]:
+                - link &quot;#11&quot; [ref=f2e441] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/11
+                - generic [ref=f2e442]:
+                  - text: opened
+                  - generic &quot;Dec 29, 2026, 9:28 AM&quot; [ref=f2e443]: 8 hours ago
+                  - text: by
+                  - link &quot;ops-admin&quot; [ref=f2e444] [cursor=pointer]:
+                    - /url: /ops-admin
+          - generic [ref=f2e445]:
+            - &#39;checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot; [ref=f2e448]&#39;
+            - generic [ref=f2e452]:
+              - generic [ref=f2e454]:
+                - link &quot;Order summary shows wrong amount after voucher&quot; [ref=f2e455] [cursor=pointer]:
+                  - /url: /acme/storefront/issues/10
+                - generic [ref=f2e456]:
+                  - link &quot;area/checkout&quot; [ref=f2e457] [cursor=pointer]:
+                    - /url: /acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=
+                  - link &quot;bug&quot; [ref=f2e460] [cursor=pointer]:
+                    - /url:</pre><p>Cut here. The .jsonl file has the full text.</p></details></div></li>
+<li class="turn"><time>0:14.3</time><div>Model turn 4: 29,178 input tokens, 17,579 of them cached</div></li>
+<li class="call"><time>0:15.6</time><div><strong>Call 4: shell</strong><pre>for u in &quot;issues?state=open&amp;page=2&quot; &quot;issues?state=open&amp;q=basket&quot; &quot;issues?state=open&amp;q=discount&quot;; do playwright-cli goto &quot;http://localhost:3310/acme/storefront/$u&quot; &gt;/dev/null; echo &quot;== $u&quot;; playwright-cli --raw eval &quot;[...document.querySelectorAll(&#39;a[href*=\&quot;/storefront/issues/\&quot;]&#39;)].map(a=&gt;a.getAttribute(&#39;href&#39;).split(&#39;/&#39;).pop()+&#39; &#39;+a.textContent.trim()).filter(s=&gt;!/ #/.test(s)).join(&#39; | &#39;)&quot;; done</pre></div></li>
+<li class="requests"><time>0:16.3</time><div><details><summary>6 server requests</summary><pre>0:16.3  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:16.4  GET /-/ws  no status
+0:18.4  GET /acme/storefront/issues?state=open&amp;q=basket  200
+0:18.5  GET /-/ws  no status
+0:20.4  GET /acme/storefront/issues?state=open&amp;q=discount  200
+0:20.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:21.8</time><div>Result of call 4 after 6.2 s<pre>== issues?state=open&amp;page=2
+&quot;new New Issue | 3 Add size guide | 2 Product image zoom is blurry | 1 Update footer links&quot;
+== issues?state=open&amp;q=basket
+&quot;new New Issue | 21 Improve empty basket page | 10 Order summary shows wrong amount after voucher&quot;
+== issues?state=open&amp;q=discount
+&quot;new New Issue | 13 Discount banner overlaps the header | 10 Order summary shows wrong amount after voucher&quot;</pre></div></li>
+<li class="turn"><time>0:23.8</time><div>Model turn 5: 29,716 input tokens, 29,176 of them cached</div></li>
+<li class="call"><time>0:23.8</time><div><strong>Call 5: shell</strong><pre>playwright-cli goto http://localhost:3310/acme/storefront/issues/10 &gt;/dev/null; playwright-cli --raw eval &quot;document.querySelector(&#39;.page-content&#39;).innerText&quot; ; playwright-cli snapshot | tail -3</pre></div></li>
+<li class="requests"><time>0:24.5</time><div><details><summary>11 server requests</summary><pre>0:24.5  GET /acme/storefront/issues/10  200
+0:24.7  GET /acme/storefront/issues/10/content-history/overview  200
+0:24.7  GET /assets/css/dropzone.EW8l899O.css  200
+0:24.7  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:24.7  GET /assets/js/emoji.Ck-iiosF.js  200
+0:24.7  GET /assets/js/issue.C9biJ81B.js  200
+0:24.7  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:24.7  GET /-/ws  no status
+0:24.8  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:24.8  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:24.8  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200</pre></details></div></li>
+<li class="result"><time>0:26.9</time><div>Result of call 5 after 3.2 s<details><summary>Show 962 characters</summary><pre>&quot;acme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented \nOwner\n\nSteps: add two items, apply a 10% voucher, go back and remove one item.\n\nThe discount is still calculated from the old basket, so the customer is charged too little.\n\nops-admin added the \nbug\narea/checkout\n labels \nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\n\n\nNo dependencies set.\n\nAdd dependency…\nReference: acme/storefront#10&quot;
+      - link &quot;API&quot; [ref=f6e335] [cursor=pointer]:
+        - /url: /api/swagger
+```</pre></details></div></li>
+<li class="turn"><time>0:28.8</time><div>Model turn 6: 30,397 input tokens, 29,714 of them cached</div></li>
+<li class="call"><time>0:29.4</time><div><strong>Call 6: shell</strong><pre>playwright-cli snapshot &gt;/dev/null; playwright-cli find --regex &quot;/combobox|Labels|Milestone|Assignees/&quot;</pre></div></li>
+<li class="result"><time>0:30.8</time><div>Result of call 6 after 1.4 s<details><summary>Show 2,007 characters</summary><pre>### Result
+Found 4 matches for /C:\/Program Files\/Git\/combobox|Labels|Milestone|Assignees\//:
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - navigation &quot;Navigation Bar&quot; [ref=f6e3]:
+      - generic [ref=f6e6]:
+        - link &quot;Issues&quot; [ref=f6e7] [cursor=pointer]:
+          - /url: /issues
+        - link &quot;Pull Requests&quot; [ref=f6e8] [cursor=pointer]:
+          - /url: /pulls
+        - link &quot;Milestones&quot; [ref=f6e9] [cursor=pointer]:
+          - /url: /milestones
+        - link &quot;Explore&quot; [ref=f6e10] [cursor=pointer]:
+          - /url: /explore/repos
+
+----
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e209]:
+            - combobox [ref=f6e210] [cursor=pointer]:
+              - generic [ref=f6e211]: No Branch/Tag Specified
+            - generic [ref=f6e216]:
+              - combobox [ref=f6e217] [cursor=pointer]:
+                - strong [ref=f6e219]: Labels
+              - generic [ref=f6e222]:
+                - link &quot;area/checkout&quot; [ref=f6e223] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?labels=7
+
+----
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e209]:
+            - generic [ref=f6e216]:
+              - generic [ref=f6e222]:
+                ...
+                - link &quot;bug&quot; [ref=f6e226] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?labels=1
+            - generic [ref=f6e230]:
+              - combobox [ref=f6e231] [cursor=pointer]:
+                - strong [ref=f6e233]: Milestone
+              - generic [ref=f6e236]: No Milestone
+            - generic [ref=f6e239]:
+              - menu &quot;Projects&quot; [ref=f6e240] [cursor=pointer]:
+                - strong [ref=f6e242]: Projects</pre></details></div></li>
+<li class="turn"><time>0:32.5</time><div>Model turn 7: 31,543 input tokens, 30,395 of them cached</div></li>
+<li class="call"><time>0:32.5</time><div><strong>Call 7: shell</strong><pre>playwright-cli click f6e217 &gt;/dev/null; sleep 1; playwright-cli snapshot f6e216</pre></div></li>
+<li class="result"><time>0:36.0</time><div>Result of call 7 after 3.5 s<details><summary>Show 1,084 characters</summary><pre>### Page
+- Page URL: http://localhost:3310/acme/storefront/issues/10
+- Page Title: #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+### Snapshot
+```yaml
+- generic [ref=f6e216]:
+  - combobox [expanded] [ref=f6e217] [cursor=pointer]:
+    - strong [ref=f6e219]: Labels
+    - listbox [ref=f6e376]:
+      - combobox &quot;Filter Label&quot; [expanded] [active] [ref=f6e378]
+      - generic [ref=f6e379]:
+        - option &quot;Clear labels&quot; [ref=f6e380]
+        - option &quot;area/admin&quot; [ref=f6e382]
+        - option &quot;area/checkout&quot; [ref=f6e385]
+        - option &quot;area/search&quot; [ref=f6e391]
+        - option &quot;bug&quot; [ref=f6e394]
+        - option &quot;enhancement&quot; [ref=f6e400]
+        - option &quot;priority/high&quot; [ref=f6e403]
+        - option &quot;priority/low&quot; [ref=f6e406]
+        - option &quot;priority/medium&quot; [ref=f6e409]
+        - option &quot;question&quot; [ref=f6e412]
+  - generic [ref=f6e222]:
+    - link &quot;area/checkout&quot; [ref=f6e223] [cursor=pointer]:
+      - /url: /acme/storefront/issues?labels=7
+    - link &quot;bug&quot; [ref=f6e226] [cursor=pointer]:
+      - /url: /acme/storefront/issues?labels=1
+```</pre></details></div></li>
+<li class="turn"><time>0:38.2</time><div>Model turn 8: 32,190 input tokens, 31,541 of them cached</div></li>
+<li class="call"><time>0:38.2</time><div><strong>Call 8: shell</strong><pre>playwright-cli click f6e403 &gt;/dev/null; playwright-cli press Escape &gt;/dev/null; sleep 2; playwright-cli snapshot &gt;/dev/null; playwright-cli --raw eval &quot;document.querySelector(&#39;.issue-content-right&#39;).innerText&quot;; playwright-cli find --regex &quot;strong.*(Milestone|Assignees)|combobox \[ref&quot;</pre></div></li>
+<li class="requests"><time>0:40.4</time><div><details><summary>3 server requests</summary><pre>0:40.4  POST /acme/storefront/issues/labels?issue_ids=10  200
+0:40.5  GET /acme/storefront/issues/10  200
+0:40.6  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200</pre></details></div></li>
+<li class="result"><time>0:45.3</time><div>Result of call 8 after 7.1 s<details><summary>Show 3,108 characters</summary><pre>&quot;No Branch/Tag Specified\nLabels\narea/checkout\nbug\npriority/high\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\nNo Assignees\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\n\n\nNo dependencies set.\n\nAdd dependency…\nReference: acme/storefront#10&quot;
+### Result
+Found 7 matches for /strong.*(Milestone|Assignees)|combobox \[ref/:
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e85]:
+            ...
+            - generic [ref=f6e123]:
+              ...
+              - generic [ref=f6e128]:
+                ...
+                - generic [ref=f6e202]:
+                  - button &quot;Close Issue&quot; [ref=f6e203] [cursor=pointer]
+                  - button &quot;Comment&quot; [disabled]
+          - generic [ref=f6e445]:
+            - combobox [ref=f6e446] [cursor=pointer]:
+              - generic [ref=f6e447]: No Branch/Tag Specified
+            - generic [ref=f6e452]:
+              - combobox [ref=f6e453] [cursor=pointer]:
+                - strong [ref=f6e455]: Labels
+              - generic [ref=f6e458]:
+                - link &quot;area/checkout&quot; [ref=f6e459] [cursor=pointer]:
+
+----
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e445]:
+            - generic [ref=f6e452]:
+              - generic [ref=f6e458]:
+                ...
+                - link &quot;priority/high&quot; [ref=f6e465] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?labels=6
+            - generic [ref=f6e469]:
+              - combobox [ref=f6e470] [cursor=pointer]:
+                - strong [ref=f6e472]: Milestone
+              - generic [ref=f6e475]: No Milestone
+            - generic [ref=f6e478]:
+              - menu &quot;Projects&quot; [ref=f6e479] [cursor=pointer]:
+                - strong [ref=f6e481]: Projects
+              - generic [ref=f6e484]: No projects
+            - generic [ref=f6e487]:
+              - combobox [ref=f6e488] [cursor=pointer]:
+                - strong [ref=f6e490]: Assignees
+              - generic [ref=f6e493]: No Assignees
+            - strong [ref=f6e497]: 1 Participants
+            - link &quot;ops-admin&quot; [ref=f6e499] [cursor=pointer]:
+
+----
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e445]:
+            - generic [ref=f6e533]:
+              - paragraph [ref=f6e536]: No dependencies set.
+              - generic [ref=f6e539]:
+                - generic [ref=f6e540] [cursor=pointer]:
+                  - combobox [ref=f6e543]
+                  - generic [ref=f6e544]: Add dependency…
+                - button [ref=f6e545] [cursor=pointer]
+            - generic &quot;acme/storefront#10&quot; [ref=f6e549]:</pre></details></div></li>
+<li class="turn"><time>0:47.1</time><div>Model turn 9: 33,779 input tokens, 32,188 of them cached</div></li>
+<li class="call"><time>0:47.1</time><div><strong>Call 9: shell</strong><pre>playwright-cli click f6e488 &gt;/dev/null; sleep 1; playwright-cli find --regex &quot;option &quot;</pre></div></li>
+<li class="requests"><time>0:47.9</time><div><details><summary>2 server requests</summary><pre>0:47.9  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+0:47.9  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="result"><time>0:50.7</time><div>Result of call 9 after 3.6 s<details><summary>Show 1,273 characters</summary><pre>### Result
+Found 5 matches for /option /:
+
+- generic [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e445]:
+            - generic [ref=f6e487]:
+              - combobox [expanded] [ref=f6e488] [cursor=pointer]:
+                - listbox [ref=f6e556]:
+                  - combobox &quot;Filter Assignee&quot; [expanded] [active] [ref=f6e558]
+                  - generic [ref=f6e559]:
+                    - option &quot;Clear assignees&quot; [ref=f6e560]
+                    - option &quot;maya maya&quot; [ref=f6e562]:
+                      - img &quot;maya&quot; [ref=f6e563]
+                      - generic [ref=f6e564]: maya
+                    - option &quot;dana dana&quot; [ref=f6e565]:
+                      - img &quot;dana&quot; [ref=f6e566]
+                      - generic [ref=f6e567]: dana
+                    - option &quot;omar omar&quot; [ref=f6e568]:
+                      - img &quot;omar&quot; [ref=f6e569]
+                      - generic [ref=f6e570]: omar
+                    - option &quot;ops-admin ops-admin&quot; [ref=f6e571]:
+                      - img &quot;ops-admin&quot; [ref=f6e572]
+                      - generic [ref=f6e573]: ops-admin
+              - generic [ref=f6e493]: No Assignees</pre></details></div></li>
+<li class="turn"><time>0:52.8</time><div>Model turn 10: 34,439 input tokens, 33,777 of them cached</div></li>
+<li class="call"><time>0:52.8</time><div><strong>Call 10: shell</strong><pre>playwright-cli click f6e565 &gt;/dev/null; playwright-cli press Escape &gt;/dev/null; sleep 2; playwright-cli snapshot &gt;/dev/null; playwright-cli --raw eval &quot;document.querySelector(&#39;.issue-content-right&#39;).innerText&quot;; playwright-cli find --regex &quot;strong \[ref.*Milestone&quot; </pre></div></li>
+<li class="requests"><time>0:54.7</time><div><details><summary>2 server requests</summary><pre>0:54.7  POST /acme/storefront/issues/assignee?issue_ids=10  200
+0:54.9  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:59.6</time><div>Result of call 10 after 6.8 s<details><summary>Show 1,137 characters</summary><pre>&quot;No Branch/Tag Specified\nLabels\narea/checkout\nbug\npriority/high\nMilestone\nNo Milestone\nProjects\nNo projects\nAssignees\ndana\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\n\n\nNo dependencies set.\n\nAdd dependency…\nReference: acme/storefront#10&quot;
+### Result
+Found 1 match for /strong \[ref.*Milestone/:
+
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e612]:
+            - generic [ref=f6e619]:
+              ...
+              - generic [ref=f6e625]:
+                ...
+                - link &quot;priority/high&quot; [ref=f6e632] [cursor=pointer]:
+                  - /url: /acme/storefront/issues?labels=6
+            - generic [ref=f6e636]:
+              - combobox [ref=f6e637] [cursor=pointer]:
+                - strong [ref=f6e639]: Milestone
+              - generic [ref=f6e642]: No Milestone
+            - generic [ref=f6e645]:
+              - menu &quot;Projects&quot; [ref=f6e646] [cursor=pointer]:</pre></details></div></li>
+<li class="turn"><time>1:01.4</time><div>Model turn 11: 35,178 input tokens, 34,437 of them cached</div></li>
+<li class="call"><time>1:01.4</time><div><strong>Call 11: shell</strong><pre>playwright-cli click f6e637 &gt;/dev/null; sleep 1; playwright-cli find --regex &quot;option &quot;</pre></div></li>
+<li class="result"><time>1:04.4</time><div>Result of call 11 after 3.1 s<details><summary>Show 1,514 characters</summary><pre>### Result
+Found 5 matches for /option /:
+
+- generic [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e612]:
+            - generic [ref=f6e636]:
+              - combobox [expanded] [ref=f6e637] [cursor=pointer]:
+                - listbox [ref=f6e725]:
+                  - combobox &quot;Filter Milestone&quot; [expanded] [active] [ref=f6e727]
+                  - generic [ref=f6e728]:
+                    - option &quot;Clear milestone&quot; [ref=f6e729]
+                    - generic [ref=f6e731]: Open milestones
+                    - option &quot;v2.3&quot; [ref=f6e732]
+                    - option &quot;v2.4&quot; [ref=f6e736]
+                    - option &quot;v2.5&quot; [ref=f6e740]
+              - generic [ref=f6e642]: No Milestone
+            - generic [ref=f6e645]:
+              - menu &quot;Projects&quot; [ref=f6e646] [cursor=pointer]:
+
+----
+
+- generic [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - main &quot;#10 - Order summary shows wrong amount after voucher&quot; [ref=f6e30]:
+      - generic [ref=f6e68]:
+        - generic [ref=f6e83]:
+          - generic [ref=f6e612]:
+            - generic [ref=f6e654]:
+              - combobox [ref=f6e655] [cursor=pointer]:
+                - strong [ref=f6e657]: Assignees
+              - option &quot;dana dana&quot; [ref=f6e661] [cursor=pointer]:
+                - img &quot;dana&quot; [ref=f6e662]
+                - generic [ref=f6e663]: dana
+            - strong [ref=f6e666]: 1 Participants</pre></details></div></li>
+<li class="turn"><time>1:06.0</time><div>Model turn 12: 36,009 input tokens, 35,176 of them cached</div></li>
+<li class="call"><time>1:06.6</time><div><strong>Call 12: shell</strong><pre>playwright-cli click f6e736 &gt;/dev/null; sleep 2; playwright-cli reload &gt;/dev/null; playwright-cli --raw eval &quot;document.querySelector(&#39;.page-content&#39;).innerText&quot;</pre></div></li>
+<li class="requests"><time>1:07.3</time><div><details><summary>5 server requests</summary><pre>1:07.3  POST /acme/storefront/issues/milestone?issue_ids=10  200
+1:07.4  GET /acme/storefront/issues/10  200
+1:11.2  GET /acme/storefront/issues/10  200
+1:11.4  GET /acme/storefront/issues/10/content-history/overview  200
+1:11.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:13.0</time><div>Result of call 12 after 6.4 s<details><summary>Show 987 characters</summary><pre>&quot;acme\n/\nstorefront\nWatch\n1\nStar\n0\nFork\n0\nCode\nIssues\n23\nPull Requests\nActions\nPackages\nProjects\nReleases\nWiki\nActivity\nOrder summary shows wrong amount after voucher #10\nEdit\nNew Issue\nOpen\nopened  by ops-admin · 0 comments\nops-admin commented \nOwner\n\nSteps: add two items, apply a 10% voucher, go back and remove one item.\n\nThe discount is still calculated from the old basket, so the customer is charged too little.\n\nops-admin added the \nbug\narea/checkout\n labels \nmaya added the \npriority/high\n label \ndana was assigned by maya \nmaya added this to the v2.4 milestone \nWrite\nPreview\nDrop files here to upload\nClose Issue\nComment\nNo Branch/Tag Specified\nLabels\narea/checkout\nbug\npriority/high\nMilestone\nv2.4\nProjects\nNo projects\nAssignees\ndana\n1 Participants\nNotifications\nSubscribe\nTime Tracker\nStart timer\nDue Date\nNo due date set.\nDependencies\n\n\nNo dependencies set.\n\nAdd dependency…\nReference: acme/storefront#10&quot;</pre></details></div></li>
+<li class="turn"><time>1:14.5</time><div>Model turn 13: 36,702 input tokens, 36,007 of them cached</div></li>
+<li class="call"><time>1:14.7</time><div><strong>Call 13: shell</strong><pre>playwright-cli close</pre></div></li>
+<li class="result"><time>1:15.7</time><div>Result of call 13 after 1.0 s<pre>Browser &#39;triage-issue-playwright-cli-2-a1adbb&#39; closed</pre></div></li>
+<li class="turn"><time>1:17.7</time><div>Model turn 14: 36,854 input tokens, 36,700 of them cached</div></li>
+<li class="end"><time>1:17.7</time><div><strong>Final answer</strong><pre>I updated issue #10 in acme/storefront, &quot;Order summary shows wrong amount after voucher&quot;. Its description says &quot;the discount is still calculated from the old basket&quot;.
+
+After a page reload it showed:
+- **Labels:** `area/checkout`, `bug` and `priority/high`, so the existing two are kept
+- **Assignee:** dana
+- **Milestone:** v2.4
+
+I didn&#39;t change any other issue.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:17.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

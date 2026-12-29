@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>agent-browser: Read a Wikipedia page history, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>agent-browser 0.45.1: Read a Wikipedia page history, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="wikipedia-history-agent-browser-3-34e1e3.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>15 s</dd></div><div><dt>Turns</dt><dd>5</dd></div><div><dt>Input tokens</dt><dd>58,080</dd></div><div><dt>Cost</dt><dd>$0.037</dd></div></dl>
+<ol><li class="turn"><time>0:02.0</time><div>Model turn 1: 9,627 input tokens, 6,076 of them cached</div></li>
+<li class="call"><time>0:02.0</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;agent-browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.1</time><div>Result of call 1 after 0.0 s<pre>Launching skill: agent-browser</pre></div></li>
+<li class="turn"><time>0:03.8</time><div>Model turn 2: 10,608 input tokens, 9,625 of them cached</div></li>
+<li class="call"><time>0:03.8</time><div><strong>Call 2: shell</strong><pre>agent-browser open &quot;https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history&quot; &amp;&amp; agent-browser snapshot -c | head -80</pre></div></li>
+<li class="result"><time>0:08.0</time><div>Result of call 2 after 4.2 s<details><summary>Show 3,119 characters</summary><pre>[agent-browser] launched browser
+✓ Web browser: Revision history - Wikipedia
+  https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history
+- generic
+  - link &quot;Jump to content&quot; [ref=e1]
+  - banner
+    - navigation &quot;Site&quot; [ref=e2]
+      - generic
+        - button &quot;Main menu&quot; [ref=e5]
+    - link &quot;Wikipedia The Free Encyclopedia&quot; [ref=e3]
+      - image &quot;Wikipedia&quot;
+      - image &quot;The Free Encyclopedia&quot;
+    - search
+      - form
+        - generic
+          - searchbox &quot;Search Wikipedia&quot; [ref=e24]
+        - button &quot;Search&quot; [ref=e6]
+    - navigation &quot;Personal tools&quot; [ref=e4]
+      - list
+        - listitem [level=1]
+          - link &quot;Donate&quot; [ref=e25]
+        - listitem [level=1]
+          - link &quot;Create account&quot; [ref=e26]
+        - listitem [level=1]
+          - link &quot;Log in&quot; [ref=e27]
+  - main
+    - sectionheader
+      - heading &quot;Web browser: Revision history&quot; [level=1, ref=e7]
+        - StaticText &quot;Web browser&quot;
+        - StaticText &quot;: Revision history&quot;
+      - link &quot;Help&quot; [ref=e28]
+        - StaticText &quot;Help&quot;
+    - navigation &quot;Namespaces&quot; [ref=e8]
+      - list
+        - listitem [level=1]
+          - link &quot;Article&quot; [ref=e88]
+            - StaticText &quot;Article&quot;
+        - listitem [level=1]
+          - link &quot;Talk&quot; [ref=e89]
+            - StaticText &quot;Talk&quot;
+    - generic
+      - navigation &quot;Views&quot; [ref=e9]
+        - list
+          - listitem [level=1]
+            - link &quot;Read&quot; [ref=e90]
+              - StaticText &quot;Read&quot;
+          - listitem [level=1]
+            - link &quot;View source&quot; [ref=e91]
+              - StaticText &quot;View source&quot;
+          - listitem [level=1]
+            - link &quot;View history&quot; [ref=e92]
+              - StaticText &quot;View history&quot;
+      - navigation &quot;Page tools&quot; [ref=e10]
+        - generic
+          - button &quot;Tools&quot; [ref=e29]
+    - navigation &quot;Appearance&quot; [ref=e11]
+      - generic
+        - generic
+          - StaticText &quot;Appearance&quot;
+          - button &quot;Hide Appearance&quot; [ref=e93]
+            - StaticText &quot;hide&quot;
+        - generic
+          - StaticText &quot;Text&quot;
+          - list
+            - listitem [level=1]
+              - form
+                - generic
+                  - radio &quot;Small&quot; [checked=false, disabled, ref=e546]
+                  - LabelText
+                    - StaticText &quot;Small&quot;
+                - generic
+                  - radio &quot;Standard&quot; [checked=false, disabled, ref=e547] hint=&quot;name:skin-client-pref-vector-feature-custom-font; in:Small Standard Large This page always uses sm&quot;
+                  - LabelText
+                    - StaticText &quot;Standard&quot;
+                - generic
+                  - radio &quot;Large&quot; [checked=false, disabled, ref=e548]
+                  - LabelText
+                    - StaticText &quot;Large&quot;
+              - paragraph
+                - StaticText &quot;This page always uses small font size.&quot;
+        - generic
+          - StaticText &quot;Width&quot;
+          - list
+
+thread &#39;main&#39; (23440) panicked at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\io\stdio.rs:1209:9:
+failed printing to stdout: The pipe has been ended. (os error 109)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</pre></details></div></li>
+<li class="turn"><time>0:09.8</time><div>Model turn 3: 11,924 input tokens, 10,606 of them cached</div></li>
+<li class="call"><time>0:09.8</time><div><strong>Call 3: shell</strong><pre>agent-browser snapshot &gt; snap.txt; grep -n -m1 -A45 &#39;Compare selected revisions&#39; snap.txt</pre></div></li>
+<li class="result"><time>0:10.7</time><div>Result of call 3 after 0.9 s<details><summary>Show 2,273 characters</summary><pre>175:          - button &quot;Compare selected revisions&quot; [ref=e49]
+176-          - generic
+177-            - heading &quot;17 December 2026&quot; [level=4, ref=e50]
+178-            - list
+179-              - listitem [level=1]
+180-                - ListMarker &quot;• &quot;
+181-                - generic
+182-                  - StaticText &quot;(&quot;
+183-                  - StaticText &quot;cur&quot;
+184-                  - StaticText &quot; | &quot;
+185-                  - link &quot;prev&quot; [ref=e347] hint=&quot;in:cur 07:45, 17 December 2026 Sdkb talk contrib&quot;
+186-                  - StaticText &quot;)&quot;
+187-                - radio [checked=true, ref=e104] hint=&quot;name:diff; in:curprev 07:45, 17 December 2026 Sdkb talk con&quot;
+188-                - link &quot;07:45, 17 December 2026&quot; [ref=e105]
+189-                - link &quot;Sdkb&quot; [ref=e106]
+190-                - generic
+191-                  - StaticText &quot;(&quot;
+192-                  - link &quot;talk&quot; [ref=e348] hint=&quot;in:curprev 07:45, 17 December 2026 Sdkb contribs&quot;
+193-                  - StaticText &quot;| &quot;
+194-                  - link &quot;contribs&quot; [ref=e349] hint=&quot;in:curprev 07:45, 17 December 2026 Sdkb talk m 3&quot;
+195-                  - StaticText &quot;)&quot;
+196-                - Abbr &quot;This is a minor edit&quot;
+197-                  - StaticText &quot;m&quot;
+198-                - StaticText &quot;. .&quot;
+199-                - StaticText &quot;(&quot;
+200-                - StaticText &quot;34,702 bytes&quot;
+201-                - StaticText &quot;)&quot;
+202-                - generic
+203-                  - StaticText &quot;(&quot;
+204-                  - StaticText &quot;−24&quot;
+205-                  - StaticText &quot;)&quot;
+206-                - StaticText &quot;. .&quot;
+207-                - StaticText &quot;(&quot;
+208-                - StaticText &quot;Fix erroneously italicized comma and &quot;
+209-                - link &quot;general fixes&quot; [ref=e107]
+210-                - StaticText &quot;)&quot;
+211-                - StaticText &quot;(&quot;
+212-                - link &quot;Tag&quot; [ref=e108] hint=&quot;in:curprev 07:45, 17 December 2026 Sdkb talk con&quot;
+213-                - StaticText &quot;: &quot;
+214-                - link &quot;AWB&quot; [ref=e109] hint=&quot;in:curprev 07:45, 17 December 2026 Sdkb talk con&quot;
+215-                - StaticText &quot;)&quot;
+216-            - heading &quot;2 December 2026&quot; [level=4, ref=e51]
+217-            - list
+218-              - listitem [level=1]
+219-                - ListMarker &quot;• &quot;
+220-                - generic</pre></details></div></li>
+<li class="turn"><time>0:12.5</time><div>Model turn 4: 12,890 input tokens, 11,922 of them cached</div></li>
+<li class="call"><time>0:12.6</time><div><strong>Call 4: shell</strong><pre>agent-browser close</pre></div></li>
+<li class="result"><time>0:13.4</time><div>Result of call 4 after 0.7 s<pre>✓ Browser closed</pre></div></li>
+<li class="turn"><time>0:15.1</time><div>Model turn 5: 13,031 input tokens, 12,888 of them cached</div></li>
+<li class="end"><time>0:15.1</time><div><strong>Final answer</strong><pre>The most recent edit to &quot;Web browser&quot; was made at 07:45 on 17 December 2026 by Sdkb. It was a minor edit (−24 bytes), and the page history lists the article at 34,702 bytes after it.
+
+ANSWER: 34702
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:15.1</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected 34702</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

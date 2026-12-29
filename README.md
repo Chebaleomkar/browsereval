@@ -6,6 +6,35 @@ BrowseEval gives the same tasks to the same agent and model, and changes only th
 
 It covers eleven drivers and two agent harnesses, Claude Code and OpenCode. [How it measures](docs/method.md) explains the rules, what was left out and the known limits.
 
+## Results
+
+See the [full tables](leaderboard/leaderboard.md), the [data for every run](leaderboard/results.json) and a step-by-step [trace of every run](leaderboard/traces). To browse them as a page, clone this repository and open `leaderboard/index.html`.
+
+These are 440 runs from 29 December 2026: 11 drivers, 8 tasks, 5 trials each, with Claude Code and `claude-sonnet-5-6` at medium effort.
+
+**Almost every driver can do the work, so choose on cost and speed.** 438 of 440 runs passed. The table covers the six controlled tasks, 30 runs per driver.
+
+| Driver | Passed | Cost per success | Median time |
+|---|---|---|---|
+| `browser-use` | 30/30 | $0.104 | 48 s |
+| `chrome-devtools-cli` | 30/30 | $0.134 | 57 s |
+| `selenium-mcp` | 30/30 | $0.141 | 40 s |
+| `vibium` | 30/30 | $0.150 | 80 s |
+| `agent-browser` | 30/30 | $0.159 | 48 s |
+| `playwright-cli` | 30/30 | $0.162 | 54 s |
+| `playwright-mcp` | 30/30 | $0.194 | 32 s |
+| `wdio-mcp` | 30/30 | $0.218 | 46 s |
+| `kimi-webbridge` | 30/30 | $0.229 | 72 s |
+| `chrome-devtools-mcp` | 30/30 | $0.247 | 33 s |
+| `puppeteer-mcp` | 28/30 | $0.189 | 70 s |
+
+- **Lowest cost:** `browser-use`. It was the cheapest on 4 of the 8 tasks. It put many steps in one script and returned little text to the model.
+- **Shortest time:** `playwright-mcp` and `chrome-devtools-mcp`. They also cost more, because they return the most page text per action.
+- **The only failures:** `puppeteer-mcp` ran out of time twice on the same task. The browser stopped responding after the agent left a page with unsaved edits.
+- **When the server silently dropped a save**, every driver's agent noticed and saved again.
+
+Up to four runs shared one computer, so treat time as weaker evidence than cost. Results for other models, sites or computers may differ.
+
 ## Drivers
 
 | Driver | Used as | Package |

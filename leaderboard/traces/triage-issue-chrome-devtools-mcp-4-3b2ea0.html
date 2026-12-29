@@ -1,0 +1,1657 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chrome-devtools-mcp: Find and triage an issue, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>chrome-devtools-mcp 1.17.0: Find and triage an issue, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-issue-chrome-devtools-mcp-4-3b2ea0.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>28 s</dd></div><div><dt>Turns</dt><dd>11</dd></div><div><dt>Input tokens</dt><dd>337,894</dd></div><div><dt>Cost</dt><dd>$0.248</dd></div></dl>
+<ol><li class="turn"><time>0:03.5</time><div>Model turn 1: 8,791 input tokens, 4,680 of them cached</div></li>
+<li class="call"><time>0:03.5</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__chrome-devtools__navigate_page,mcp__chrome-devtools__take_snapshot,mcp__chrome-devtools__click,mcp__chrome-devtools__fill,mcp__chrome-devtools__fill_form,mcp__chrome-devtools__press_key,mcp__chrome-devtools__wait_for,mcp__chrome-devtools__take_screenshot&quot;,
+  &quot;max_results&quot;: 8
+}</pre></div></li>
+<li class="result"><time>0:03.5</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:04.9</time><div>Model turn 2: 12,208 input tokens, 8,789 of them cached</div></li>
+<li class="call"><time>0:05.3</time><div><strong>Call 2: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/user/login&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.5</time><div><strong>Call 3: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:06.2</time><div><details><summary>13 server requests</summary><pre>0:06.2  GET /user/login  200
+0:06.3  GET /assets/css/index.BKfBFVjg.css  200
+0:06.3  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:06.3  GET /assets/js/iife.1IvaWjpF.js  200
+0:06.3  GET /assets/img/logo.svg  200
+0:06.3  GET /assets/js/index.DJLIwXVu.js  200
+0:06.4  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:06.4  GET /assets/js/colord.84Q3-V57.js  200
+0:06.4  GET /assets/js/errors.BeaYkwGQ.js  200
+0:06.4  GET /assets/js/dom.CaXPWsJj.js  200
+0:06.4  GET /assets/js/preload-helper.R788qrqa.js  200
+0:06.5  GET /assets/img/favicon.png  200
+0:06.5  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:06.7</time><div>Result of call 2 after 1.3 s<pre>Successfully navigated to http://localhost:3320/user/login.
+## Pages
+1: Sign In - Acme Git (http://localhost:3320/user/login) [selected]</pre></div></li>
+<li class="result"><time>0:06.7</time><div>Result of call 3 after 1.2 s<details><summary>Show 1,415 characters</summary><pre>## Latest page snapshot
+uid=1_0 RootWebArea &quot;Sign In - Acme Git&quot; url=&quot;http://localhost:3320/user/login&quot;
+  uid=1_1 navigation &quot;Navigation Bar&quot;
+    uid=1_2 link &quot;Home&quot; url=&quot;http://localhost:3320/&quot;
+    uid=1_3 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=1_5 link &quot;Help&quot; url=&quot;https://docs.gitea.com/&quot;
+    uid=1_7 link &quot;Sign In&quot; url=&quot;http://localhost:3320/user/login&quot;
+  uid=1_9 main &quot;Sign In&quot;
+    uid=1_10 heading &quot;Sign In&quot; level=&quot;4&quot;
+    uid=1_11 form
+      uid=1_12 &quot;Username or Email Address&quot;
+      &quot;*&quot;
+      uid=1_13 textbox &quot;Username or Email Address *&quot; focusable focused required
+      uid=1_14 &quot;Password&quot;
+      &quot;*&quot;
+      uid=1_15 textbox &quot;Password *&quot; required
+      uid=1_16 checkbox &quot;Remember me&quot; checked
+      uid=1_17 button &quot;Sign In&quot;
+      uid=1_18 link &quot;Forgot password?&quot; url=&quot;http://localhost:3320/user/forgot_password&quot;
+    uid=1_20 &quot;or&quot;
+    uid=1_21 button &quot;Sign in with a passkey&quot;
+    uid=1_22 checkbox &quot;Remember me&quot; checked
+  uid=1_23 contentinfo &quot;About Software&quot;
+    uid=1_24 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=1_26 &quot;Version: 29.0.0&quot;
+    uid=1_27 &quot;Page: &quot;
+    uid=1_28 &quot;23ms&quot;
+    uid=1_29 &quot; Template: &quot;
+    uid=1_30 &quot;21ms&quot;
+  uid=1_31 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=1_32 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=1_33 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=1_35 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:08.3</time><div>Model turn 3: 13,260 input tokens, 12,206 of them cached</div></li>
+<li class="call"><time>0:08.3</time><div><strong>Call 4: chrome-devtools: fill_form</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;elements&quot;: [
+    {
+      &quot;uid&quot;: &quot;1_13&quot;,
+      &quot;value&quot;: &quot;maya&quot;
+    },
+    {
+      &quot;uid&quot;: &quot;1_15&quot;,
+      &quot;value&quot;: &quot;maya-Pw-4821&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="call"><time>0:08.7</time><div><strong>Call 5: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;1_17&quot;
+}</pre></div></li>
+<li class="result"><time>0:08.7</time><div>Result of call 4 after 0.4 s<pre>Successfully filled out the form</pre></div></li>
+<li class="requests"><time>0:08.8</time><div><details><summary>7 server requests</summary><pre>0:08.8  POST /user/login  303
+0:08.9  GET /  200
+0:09.1  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:09.1  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:09.1  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:09.1  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:09.1  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:09.1</time><div><strong>Call 6: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="result"><time>0:09.2</time><div>Result of call 5 after 0.6 s<pre>Successfully clicked on the element
+Page navigated to http://localhost:3320/.</pre></div></li>
+<li class="requests"><time>0:09.2</time><div><details><summary>1 server request</summary><pre>0:09.2  GET /acme/storefront/issues?state=open  200</pre></details></div></li>
+<li class="call"><time>0:09.3</time><div><strong>Call 7: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:09.6</time><div><details><summary>1 server request</summary><pre>0:09.6  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:09.7</time><div>Result of call 6 after 0.5 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?state=open.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?state=open) [selected]</pre></div></li>
+<li class="result"><time>0:09.8</time><div>Result of call 7 after 0.5 s<details><summary>Show 15,504 characters</summary><pre>## Latest page snapshot
+uid=2_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&quot;
+  uid=2_1 navigation &quot;Navigation Bar&quot;
+    uid=2_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=2_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=2_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=2_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=2_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=2_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=2_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=2_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=2_14 main &quot;Issues&quot;
+    uid=2_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=2_17 &quot;/&quot;
+    uid=2_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=2_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=2_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=2_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=2_23 button &quot;Star&quot;
+    uid=2_24 button &quot;Fork 0&quot;
+    uid=2_25 navigation
+      uid=2_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=2_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=2_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=2_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=2_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=2_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=2_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=2_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=2_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=2_45 form
+      uid=2_46 searchbox &quot;Search…&quot;
+      uid=2_47 button &quot;Search…&quot;
+    uid=2_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=2_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=2_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=2_54 checkbox &quot;Check/Uncheck all items&quot;
+    uid=2_55 link &quot;23 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&quot;
+    uid=2_57 link &quot;2 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&quot;
+    uid=2_59 combobox &quot;Label&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Label&quot;
+    uid=2_60 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=2_61 combobox &quot;Project&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Project&quot;
+    uid=2_62 combobox &quot;Shows a maximum of 30 users&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Author&quot;
+    uid=2_63 combobox expandable haspopup=&quot;listbox&quot; value=&quot;Assignee&quot;
+    uid=2_64 menu &quot;Type&quot; orientation=&quot;vertical&quot;
+    uid=2_65 menu &quot;Sort&quot; orientation=&quot;vertical&quot;
+    uid=2_66 checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot;
+    uid=2_67 link &quot;Currency switcher loses basket&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=2_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_71 link &quot;#25&quot; url=&quot;http://localhost:3320/acme/storefront/issues/25&quot;
+    uid=2_73 &quot;opened&quot;
+    uid=2_74 &quot;9 hours ago&quot;
+    uid=2_75 &quot;by&quot;
+    uid=2_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_78 checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot;
+    uid=2_79 link &quot;Slow image loading on category pages&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=2_81 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_83 link &quot;#24&quot; url=&quot;http://localhost:3320/acme/storefront/issues/24&quot;
+    uid=2_85 &quot;opened&quot;
+    uid=2_86 &quot;9 hours ago&quot;
+    uid=2_87 &quot;by&quot;
+    uid=2_88 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_90 checkbox &quot;Check/Uncheck: Cookie notice reappears&quot;
+    uid=2_91 link &quot;Cookie notice reappears&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=2_93 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_95 link &quot;#23&quot; url=&quot;http://localhost:3320/acme/storefront/issues/23&quot;
+    uid=2_97 &quot;opened&quot;
+    uid=2_98 &quot;9 hours ago&quot;
+    uid=2_99 &quot;by&quot;
+    uid=2_100 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_102 checkbox &quot;Check/Uncheck: Gift wrap option&quot;
+    uid=2_103 link &quot;Gift wrap option&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=2_105 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_107 link &quot;#22&quot; url=&quot;http://localhost:3320/acme/storefront/issues/22&quot;
+    uid=2_109 &quot;opened&quot;
+    uid=2_110 &quot;9 hours ago&quot;
+    uid=2_111 &quot;by&quot;
+    uid=2_112 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_114 checkbox &quot;Check/Uncheck: Improve empty basket page&quot;
+    uid=2_115 link &quot;Improve empty basket page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=2_117 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_119 link &quot;#21&quot; url=&quot;http://localhost:3320/acme/storefront/issues/21&quot;
+    uid=2_121 &quot;opened&quot;
+    uid=2_122 &quot;9 hours ago&quot;
+    uid=2_123 &quot;by&quot;
+    uid=2_124 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_126 checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot;
+    uid=2_127 link &quot;Password reset link expires too soon&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=2_129 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_131 link &quot;#20&quot; url=&quot;http://localhost:3320/acme/storefront/issues/20&quot;
+    uid=2_133 &quot;opened&quot;
+    uid=2_134 &quot;9 hours ago&quot;
+    uid=2_135 &quot;by&quot;
+    uid=2_136 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_138 checkbox &quot;Check/Uncheck: Show stock per warehouse&quot;
+    uid=2_139 link &quot;Show stock per warehouse&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=2_141 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_143 link &quot;#19&quot; url=&quot;http://localhost:3320/acme/storefront/issues/19&quot;
+    uid=2_145 &quot;opened&quot;
+    uid=2_146 &quot;9 hours ago&quot;
+    uid=2_147 &quot;by&quot;
+    uid=2_148 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_150 checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot;
+    uid=2_151 link &quot;Filter chips wrap badly&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=2_153 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_155 link &quot;#18&quot; url=&quot;http://localhost:3320/acme/storefront/issues/18&quot;
+    uid=2_157 &quot;opened&quot;
+    uid=2_158 &quot;9 hours ago&quot;
+    uid=2_159 &quot;by&quot;
+    uid=2_160 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_162 checkbox &quot;Check/Uncheck: Remember the last used address&quot;
+    uid=2_163 link &quot;Remember the last used address&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=2_165 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_167 link &quot;#17&quot; url=&quot;http://localhost:3320/acme/storefront/issues/17&quot;
+    uid=2_169 &quot;opened&quot;
+    uid=2_170 &quot;9 hours ago&quot;
+    uid=2_171 &quot;by&quot;
+    uid=2_172 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_174 checkbox &quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot;
+    uid=2_175 link &quot;Add keyboard shortcuts to the admin panel&quot; url=&quot;http://localhost:3320/acme/storefront/issues/15&quot;
+    uid=2_177 link &quot;area/admin&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_179 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_181 link &quot;#15&quot; url=&quot;http://localhost:3320/acme/storefront/issues/15&quot;
+    uid=2_183 &quot;opened&quot;
+    uid=2_184 &quot;9 hours ago&quot;
+    uid=2_185 &quot;by&quot;
+    uid=2_186 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_188 checkbox &quot;Check/Uncheck: Voucher emails go to spam&quot;
+    uid=2_189 link &quot;Voucher emails go to spam&quot; url=&quot;http://localhost:3320/acme/storefront/issues/14&quot;
+    uid=2_191 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_193 link &quot;#14&quot; url=&quot;http://localhost:3320/acme/storefront/issues/14&quot;
+    uid=2_195 &quot;opened&quot;
+    uid=2_196 &quot;9 hours ago&quot;
+    uid=2_197 &quot;by&quot;
+    uid=2_198 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_200 checkbox &quot;Check/Uncheck: Discount banner overlaps the header&quot;
+    uid=2_201 link &quot;Discount banner overlaps the header&quot; url=&quot;http://localhost:3320/acme/storefront/issues/13&quot;
+    uid=2_203 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_205 link &quot;#13&quot; url=&quot;http://localhost:3320/acme/storefront/issues/13&quot;
+    uid=2_207 &quot;opened&quot;
+    uid=2_208 &quot;9 hours ago&quot;
+    uid=2_209 &quot;by&quot;
+    uid=2_210 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_212 checkbox &quot;Check/Uncheck: How do I export orders to CSV?&quot;
+    uid=2_213 link &quot;How do I export orders to CSV?&quot; url=&quot;http://localhost:3320/acme/storefront/issues/12&quot;
+    uid=2_215 link &quot;area/admin&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_217 link &quot;question&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=3&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_219 link &quot;#12&quot; url=&quot;http://localhost:3320/acme/storefront/issues/12&quot;
+    uid=2_221 &quot;opened&quot;
+    uid=2_222 &quot;9 hours ago&quot;
+    uid=2_223 &quot;by&quot;
+    uid=2_224 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_226 checkbox &quot;Check/Uncheck: Voucher field label is cut off on mobile&quot;
+    uid=2_227 link &quot;Voucher field label is cut off on mobile&quot; url=&quot;http://localhost:3320/acme/storefront/issues/11&quot;
+    uid=2_229 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_231 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_233 link &quot;#11&quot; url=&quot;http://localhost:3320/acme/storefront/issues/11&quot;
+    uid=2_235 &quot;opened&quot;
+    uid=2_236 &quot;9 hours ago&quot;
+    uid=2_237 &quot;by&quot;
+    uid=2_238 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_240 checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot;
+    uid=2_241 link &quot;Order summary shows wrong amount after voucher&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=2_243 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_245 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_247 link &quot;#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=2_249 &quot;opened&quot;
+    uid=2_250 &quot;9 hours ago&quot;
+    uid=2_251 &quot;by&quot;
+    uid=2_252 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_254 checkbox &quot;Check/Uncheck: Admin order list is slow&quot;
+    uid=2_255 link &quot;Admin order list is slow&quot; url=&quot;http://localhost:3320/acme/storefront/issues/9&quot;
+    uid=2_257 link &quot;area/admin&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_259 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_261 link &quot;#9&quot; url=&quot;http://localhost:3320/acme/storefront/issues/9&quot;
+    uid=2_263 &quot;opened&quot;
+    uid=2_264 &quot;9 hours ago&quot;
+    uid=2_265 &quot;by&quot;
+    uid=2_266 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_268 checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot;
+    uid=2_269 link &quot;Allow stacking two vouchers&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=2_271 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_273 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_275 link &quot;#8&quot; url=&quot;http://localhost:3320/acme/storefront/issues/8&quot;
+    uid=2_277 &quot;opened&quot;
+    uid=2_278 &quot;9 hours ago&quot;
+    uid=2_279 &quot;by&quot;
+    uid=2_280 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_282 checkbox &quot;Check/Uncheck: Search returns nothing for accented characters&quot;
+    uid=2_283 link &quot;Search returns nothing for accented characters&quot; url=&quot;http://localhost:3320/acme/storefront/issues/6&quot;
+    uid=2_285 link &quot;area/search&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=8&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_287 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_289 link &quot;#6&quot; url=&quot;http://localhost:3320/acme/storefront/issues/6&quot;
+    uid=2_291 &quot;opened&quot;
+    uid=2_292 &quot;9 hours ago&quot;
+    uid=2_293 &quot;by&quot;
+    uid=2_294 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_296 checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot;
+    uid=2_297 link &quot;Sort by newest is ignored&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=2_299 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_301 link &quot;#5&quot; url=&quot;http://localhost:3320/acme/storefront/issues/5&quot;
+    uid=2_303 &quot;opened&quot;
+    uid=2_304 &quot;9 hours ago&quot;
+    uid=2_305 &quot;by&quot;
+    uid=2_306 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_308 checkbox &quot;Check/Uncheck: Typo on returns page&quot;
+    uid=2_309 link &quot;Typo on returns page&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=2_311 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=2_313 link &quot;#4&quot; url=&quot;http://localhost:3320/acme/storefront/issues/4&quot;
+    uid=2_315 &quot;opened&quot;
+    uid=2_316 &quot;9 hours ago&quot;
+    uid=2_317 &quot;by&quot;
+    uid=2_318 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=2_320 navigation &quot;Pagination&quot;
+      uid=2_321 link &quot;Previous&quot; disableable disabled
+      uid=2_322 &quot;1&quot;
+      uid=2_323 link &quot;2&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;
+      uid=2_325 link &quot;Next&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;
+  uid=2_326 contentinfo &quot;About Software&quot;
+    uid=2_327 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=2_329 &quot;Version: 29.0.0&quot;
+    uid=2_330 &quot;Page: &quot;
+    uid=2_331 &quot;235ms&quot;
+    uid=2_332 &quot; Template: &quot;
+    uid=2_333 &quot;163ms&quot;
+  uid=2_334 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=2_335 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=2_336 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=2_338 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:11.3</time><div>Model turn 4: 21,336 input tokens, 13,258 of them cached</div></li>
+<li class="call"><time>0:11.7</time><div><strong>Call 8: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;
+}</pre></div></li>
+<li class="requests"><time>0:11.7</time><div><details><summary>2 server requests</summary><pre>0:11.7  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:11.9  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:12.0</time><div><strong>Call 9: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="result"><time>0:12.0</time><div>Result of call 8 after 0.3 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues?state=open&amp;page=2.
+## Pages
+1: Issues - storefront - Acme Git (http://localhost:3320/acme/storefront/issues?state=open&amp;page=2) [selected]</pre></div></li>
+<li class="result"><time>0:12.1</time><div>Result of call 9 after 0.1 s<details><summary>Show 5,281 characters</summary><pre>## Latest page snapshot
+uid=3_0 RootWebArea &quot;Issues - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;
+  uid=3_1 navigation &quot;Navigation Bar&quot;
+    uid=3_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=3_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=3_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=3_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=3_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=3_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=3_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=3_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=3_14 main &quot;Issues&quot;
+    uid=3_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=3_17 &quot;/&quot;
+    uid=3_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=3_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=3_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=3_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=3_23 button &quot;Star&quot;
+    uid=3_24 button &quot;Fork 0&quot;
+    uid=3_25 navigation
+      uid=3_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=3_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=3_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=3_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=3_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=3_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=3_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=3_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=3_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=3_45 form
+      uid=3_46 searchbox &quot;Search…&quot;
+      uid=3_47 button &quot;Search…&quot;
+    uid=3_48 link &quot;Labels&quot; url=&quot;http://localhost:3320/acme/storefront/labels&quot;
+    uid=3_50 link &quot;Milestones&quot; url=&quot;http://localhost:3320/acme/storefront/milestones&quot;
+    uid=3_52 link &quot;New Issue&quot; url=&quot;http://localhost:3320/acme/storefront/issues/new&quot;
+    uid=3_54 checkbox &quot;Check/Uncheck all items&quot;
+    uid=3_55 link &quot;23 Open&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=all&quot;
+    uid=3_57 link &quot;2 Closed&quot; url=&quot;http://localhost:3320/acme/storefront/issues?type=all&amp;state=closed&quot;
+    uid=3_59 combobox &quot;Label&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Label&quot;
+    uid=3_60 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=3_61 combobox &quot;Project&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Project&quot;
+    uid=3_62 combobox &quot;Shows a maximum of 30 users&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Author&quot;
+    uid=3_63 combobox expandable haspopup=&quot;listbox&quot; value=&quot;Assignee&quot;
+    uid=3_64 menu &quot;Type&quot; orientation=&quot;vertical&quot;
+    uid=3_65 menu &quot;Sort&quot; orientation=&quot;vertical&quot;
+    uid=3_66 checkbox &quot;Check/Uncheck: Add size guide&quot;
+    uid=3_67 link &quot;Add size guide&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_69 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_71 link &quot;#3&quot; url=&quot;http://localhost:3320/acme/storefront/issues/3&quot;
+    uid=3_73 &quot;opened&quot;
+    uid=3_74 &quot;9 hours ago&quot;
+    uid=3_75 &quot;by&quot;
+    uid=3_76 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_78 checkbox &quot;Check/Uncheck: Product image zoom is blurry&quot;
+    uid=3_79 link &quot;Product image zoom is blurry&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_81 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_83 link &quot;#2&quot; url=&quot;http://localhost:3320/acme/storefront/issues/2&quot;
+    uid=3_85 &quot;opened&quot;
+    uid=3_86 &quot;9 hours ago&quot;
+    uid=3_87 &quot;by&quot;
+    uid=3_88 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_90 checkbox &quot;Check/Uncheck: Update footer links&quot;
+    uid=3_91 link &quot;Update footer links&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_93 link &quot;enhancement&quot; url=&quot;http://localhost:3320/acme/storefront/issues?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=&quot;
+    uid=3_95 link &quot;#1&quot; url=&quot;http://localhost:3320/acme/storefront/issues/1&quot;
+    uid=3_97 &quot;opened&quot;
+    uid=3_98 &quot;9 hours ago&quot;
+    uid=3_99 &quot;by&quot;
+    uid=3_100 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=3_102 navigation &quot;Pagination&quot;
+      uid=3_103 link &quot;Previous&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=1&quot;
+      uid=3_104 link &quot;1&quot; url=&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=1&quot;
+      uid=3_106 &quot;2&quot;
+      uid=3_107 link &quot;Next&quot; disableable disabled
+  uid=3_108 contentinfo &quot;About Software&quot;
+    uid=3_109 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=3_111 &quot;Version: 29.0.0&quot;
+    uid=3_112 &quot;Page: &quot;
+    uid=3_113 &quot;77ms&quot;
+    uid=3_114 &quot; Template: &quot;
+    uid=3_115 &quot;9ms&quot;
+  uid=3_116 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=3_117 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=3_118 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=3_120 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="call"><time>0:12.5</time><div><strong>Call 10: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;url&quot;: &quot;http://localhost:3320/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:12.5</time><div><details><summary>1 server request</summary><pre>0:12.5  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:12.6</time><div><strong>Call 11: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:12.7</time><div><details><summary>7 server requests</summary><pre>0:12.7  GET /acme/storefront/issues/10/content-history/overview  200
+0:12.7  GET /assets/css/dropzone.EW8l899O.css  200
+0:12.7  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:12.7  GET /assets/js/emoji.Ck-iiosF.js  200
+0:12.7  GET /assets/js/issue.C9biJ81B.js  200
+0:12.7  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:12.7  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:12.9</time><div>Result of call 10 after 0.4 s<pre>Successfully navigated to http://localhost:3320/acme/storefront/issues/10.
+## Pages
+1: #10 - Order summary shows wrong amount after vo... (http://localhost:3320/acme/storefront/issues/10) [selected]</pre></div></li>
+<li class="requests"><time>0:12.9</time><div><details><summary>3 server requests</summary><pre>0:12.9  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:12.9  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:12.9  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200</pre></details></div></li>
+<li class="result"><time>0:12.9</time><div>Result of call 11 after 0.3 s<details><summary>Show 7,239 characters</summary><pre>## Latest page snapshot
+uid=4_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=4_1 navigation &quot;Navigation Bar&quot;
+    uid=4_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=4_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=4_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=4_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=4_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=4_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=4_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=4_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=4_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=4_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=4_17 &quot;/&quot;
+    uid=4_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=4_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=4_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=4_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=4_23 button &quot;Star&quot;
+    uid=4_24 button &quot;Fork 0&quot;
+    uid=4_25 navigation
+      uid=4_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=4_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=4_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=4_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=4_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=4_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=4_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=4_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=4_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=4_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=4_46 button &quot;Edit&quot;
+    uid=4_47 button &quot;New Issue&quot;
+    uid=4_48 &quot;Open&quot;
+    uid=4_49 &quot;opened &quot;
+    uid=4_50 &quot;9 hours ago&quot;
+    uid=4_51 &quot; by &quot;
+    uid=4_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_54 &quot; · 0 comments&quot;
+    uid=4_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=4_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_59 &quot; commented &quot;
+    uid=4_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=4_61 &quot;9 hours ago&quot;
+    uid=4_62 &quot;Owner&quot;
+    uid=4_63 menu orientation=&quot;vertical&quot;
+    uid=4_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=4_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=4_66 button &quot;Reactions&quot;
+    uid=4_67 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_68 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=4_69 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_71 &quot; added the &quot;
+    uid=4_72 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=4_74 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=4_76 &quot; labels &quot;
+    uid=4_77 &quot;9 hours ago&quot;
+    uid=4_78 link url=&quot;http://localhost:3320/maya&quot;
+      uid=4_79 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=4_80 form
+      uid=4_81 &quot;Write&quot;
+      uid=4_82 &quot;Preview&quot;
+      uid=4_83 toolbar orientation=&quot;horizontal&quot;
+        uid=4_84 button &quot;Add heading&quot;
+        uid=4_85 button &quot;Add heading&quot;
+        uid=4_86 button &quot;Add heading&quot;
+        uid=4_87 button &quot;Add bold text&quot;
+        uid=4_88 button &quot;Add italic text&quot;
+        uid=4_89 button &quot;Add strikethrough text&quot;
+        uid=4_90 button &quot;Quote text&quot;
+        uid=4_91 button &quot;Add code&quot;
+        uid=4_92 button &quot;Add a link&quot;
+        uid=4_93 button &quot;Add a bullet list&quot;
+        uid=4_94 button &quot;Add a numbered list&quot;
+        uid=4_95 button &quot;Add a list of tasks&quot;
+        uid=4_96 button &quot;Add a table&quot;
+        uid=4_97 button &quot;Mention a user or team&quot;
+        uid=4_98 button &quot;Reference an issue or pull request&quot;
+        uid=4_99 button
+        uid=4_100 button &quot;Use the legacy editor instead&quot;
+      uid=4_101 textbox &quot;Leave a comment&quot; multiline
+      uid=4_102 button &quot;Drop files here to upload&quot;
+      uid=4_103 button &quot;Close Issue&quot;
+      uid=4_104 button &quot;Comment&quot; disableable disabled
+    uid=4_105 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=4_106 combobox &quot;Labels&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+    uid=4_107 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=4_109 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=4_111 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=4_112 &quot;No Milestone&quot;
+    uid=4_113 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=4_114 &quot;No projects&quot;
+    uid=4_115 combobox &quot;Assignees&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+    uid=4_116 &quot;No Assignees&quot;
+    uid=4_117 &quot;1 Participants&quot;
+    uid=4_118 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_119 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=4_120 &quot;Notifications&quot;
+    uid=4_121 button &quot;Subscribe&quot;
+    uid=4_122 &quot;Time Tracker&quot;
+    uid=4_123 button &quot;Set estimated time&quot;
+    uid=4_124 button &quot;Start timer&quot;
+    uid=4_125 button &quot;Add Time&quot;
+    uid=4_126 &quot;Due Date&quot;
+    uid=4_127 &quot;No due date set.&quot;
+    uid=4_128 form
+      uid=4_129 Date invalid=&quot;true&quot;
+        uid=4_130 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=4_131 &quot;-&quot;
+        uid=4_132 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=4_133 &quot;-&quot;
+        uid=4_134 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=4_135 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=4_136 button
+    uid=4_137 &quot;Dependencies&quot;
+    uid=4_138 LineBreak &quot;
+&quot;
+    uid=4_139 &quot;No dependencies set.&quot;
+    uid=4_140 form
+      uid=4_141 combobox expandable haspopup=&quot;listbox&quot;
+      uid=4_142 &quot;Add dependency…&quot;
+      uid=4_143 button
+    uid=4_144 &quot;Reference: &quot;
+    uid=4_145 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=4_147 button
+  uid=4_148 contentinfo &quot;About Software&quot;
+    uid=4_149 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=4_151 &quot;Version: 29.0.0&quot;
+    uid=4_152 &quot;Page: &quot;
+    uid=4_153 &quot;163ms&quot;
+    uid=4_154 &quot; Template: &quot;
+    uid=4_155 &quot;41ms&quot;
+  uid=4_156 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=4_157 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=4_158 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=4_160 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:14.3</time><div>Model turn 5: 28,014 input tokens, 21,334 of them cached</div></li>
+<li class="call"><time>0:14.7</time><div><strong>Call 12: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;4_106&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:14.9</time><div>Result of call 12 after 0.3 s<details><summary>Show 7,796 characters</summary><pre>Successfully clicked on the element
+## Latest page snapshot
+uid=4_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=4_1 navigation &quot;Navigation Bar&quot;
+    uid=4_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=4_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=4_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=4_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=4_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=4_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=4_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=4_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=4_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=4_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=4_17 &quot;/&quot;
+    uid=4_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=4_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=4_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=4_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=4_23 button &quot;Star&quot;
+    uid=4_24 button &quot;Fork 0&quot;
+    uid=4_25 navigation
+      uid=4_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=4_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=4_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=4_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=4_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=4_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=4_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=4_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=4_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=4_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=4_46 button &quot;Edit&quot;
+    uid=4_47 button &quot;New Issue&quot;
+    uid=4_48 &quot;Open&quot;
+    uid=4_49 &quot;opened &quot;
+    uid=4_50 &quot;9 hours ago&quot;
+    uid=4_51 &quot; by &quot;
+    uid=4_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_54 &quot; · 0 comments&quot;
+    uid=4_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=4_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_59 &quot; commented &quot;
+    uid=4_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=4_61 &quot;9 hours ago&quot;
+    uid=4_62 &quot;Owner&quot;
+    uid=4_63 menu orientation=&quot;vertical&quot;
+    uid=4_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=4_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=4_66 button &quot;Reactions&quot;
+    uid=4_67 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_68 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=4_69 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_71 &quot; added the &quot;
+    uid=4_72 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=4_74 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=4_76 &quot; labels &quot;
+    uid=4_77 &quot;9 hours ago&quot;
+    uid=4_78 link url=&quot;http://localhost:3320/maya&quot;
+      uid=4_79 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=4_80 form
+      uid=4_81 &quot;Write&quot;
+      uid=4_82 &quot;Preview&quot;
+      uid=4_83 toolbar orientation=&quot;horizontal&quot;
+        uid=4_84 button &quot;Add heading&quot;
+        uid=4_85 button &quot;Add heading&quot;
+        uid=4_86 button &quot;Add heading&quot;
+        uid=4_87 button &quot;Add bold text&quot;
+        uid=4_88 button &quot;Add italic text&quot;
+        uid=4_89 button &quot;Add strikethrough text&quot;
+        uid=4_90 button &quot;Quote text&quot;
+        uid=4_91 button &quot;Add code&quot;
+        uid=4_92 button &quot;Add a link&quot;
+        uid=4_93 button &quot;Add a bullet list&quot;
+        uid=4_94 button &quot;Add a numbered list&quot;
+        uid=4_95 button &quot;Add a list of tasks&quot;
+        uid=4_96 button &quot;Add a table&quot;
+        uid=4_97 button &quot;Mention a user or team&quot;
+        uid=4_98 button &quot;Reference an issue or pull request&quot;
+        uid=4_99 button
+        uid=4_100 button &quot;Use the legacy editor instead&quot;
+      uid=4_101 textbox &quot;Leave a comment&quot; multiline
+      uid=4_102 button &quot;Drop files here to upload&quot;
+      uid=4_103 button &quot;Close Issue&quot;
+      uid=4_104 button &quot;Comment&quot; disableable disabled
+    uid=4_105 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=4_106 combobox &quot;Labels&quot; expandable expanded haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+      uid=5_0 listbox orientation=&quot;vertical&quot;
+        uid=5_1 combobox &quot;Filter Label&quot; expandable expanded focusable focused haspopup=&quot;listbox&quot;
+        uid=5_2 option &quot;Clear labels&quot;
+        uid=5_3 option &quot;area/admin&quot;
+        uid=5_4 option &quot;area/checkout&quot;
+        uid=5_5 option &quot;area/search&quot;
+        uid=5_6 option &quot;bug&quot;
+        uid=5_7 option &quot;enhancement&quot;
+        uid=5_8 option &quot;priority/high&quot;
+        uid=5_9 option &quot;priority/low&quot;
+        uid=5_10 option &quot;priority/medium&quot;
+        uid=5_11 option &quot;question&quot;
+    uid=4_107 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=4_109 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=4_111 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=4_112 &quot;No Milestone&quot;
+    uid=4_113 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=4_114 &quot;No projects&quot;
+    uid=4_115 combobox &quot;Assignees&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+    uid=4_116 &quot;No Assignees&quot;
+    uid=4_117 &quot;1 Participants&quot;
+    uid=4_118 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_119 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=4_120 &quot;Notifications&quot;
+    uid=4_121 button &quot;Subscribe&quot;
+    uid=4_122 &quot;Time Tracker&quot;
+    uid=4_123 button &quot;Set estimated time&quot;
+    uid=4_124 button &quot;Start timer&quot;
+    uid=4_125 button &quot;Add Time&quot;
+    uid=4_126 &quot;Due Date&quot;
+    uid=4_127 &quot;No due date set.&quot;
+    uid=4_128 form
+      uid=4_129 Date invalid=&quot;true&quot;
+        uid=4_130 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=4_131 &quot;-&quot;
+        uid=4_132 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=4_133 &quot;-&quot;
+        uid=4_134 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=4_135 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=4_136 button
+    uid=4_137 &quot;Dependencies&quot;
+    uid=4_138 LineBreak &quot;
+&quot;
+    uid=4_139 &quot;No dependencies set.&quot;
+    uid=4_140 form
+      uid=4_141 combobox expandable haspopup=&quot;listbox&quot;
+      uid=4_142 &quot;Add dependency…&quot;
+      uid=4_143 button
+    uid=4_144 &quot;Reference: &quot;
+    uid=4_145 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=4_147 button
+  uid=4_148 contentinfo &quot;About Software&quot;
+    uid=4_149 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=4_151 &quot;Version: 29.0.0&quot;
+    uid=4_152 &quot;Page: &quot;
+    uid=4_153 &quot;163ms&quot;
+    uid=4_154 &quot; Template: &quot;
+    uid=4_155 &quot;41ms&quot;
+  uid=4_156 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=4_157 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=4_158 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=4_160 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:16.4</time><div>Model turn 6: 31,864 input tokens, 28,012 of them cached</div></li>
+<li class="call"><time>0:16.7</time><div><strong>Call 13: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;5_8&quot;
+}</pre></div></li>
+<li class="result"><time>0:17.0</time><div>Result of call 13 after 0.3 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="call"><time>0:17.1</time><div><strong>Call 14: chrome-devtools: press_key</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;key&quot;: &quot;Escape&quot;
+}</pre></div></li>
+<li class="requests"><time>0:17.1</time><div><details><summary>2 server requests</summary><pre>0:17.1  POST /acme/storefront/issues/labels?issue_ids=10  200
+0:17.3  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:17.4</time><div>Result of call 14 after 0.2 s<pre>Successfully pressed key: Escape</pre></div></li>
+<li class="requests"><time>0:17.4</time><div><details><summary>1 server request</summary><pre>0:17.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200</pre></details></div></li>
+<li class="call"><time>0:17.4</time><div><strong>Call 15: chrome-devtools: wait_for</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;text&quot;: [
+    &quot;priority/high&quot;
+  ]
+}</pre></div></li>
+<li class="result"><time>0:17.5</time><div>Result of call 15 after 0.1 s<details><summary>Show 7,756 characters</summary><pre>Element matching one of [&quot;priority/high&quot;] found.
+## Latest page snapshot
+uid=4_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=4_1 navigation &quot;Navigation Bar&quot;
+    uid=4_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=4_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=4_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=4_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=4_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=4_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=4_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=4_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=4_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=4_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=4_17 &quot;/&quot;
+    uid=4_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=4_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=4_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=4_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=4_23 button &quot;Star&quot;
+    uid=4_24 button &quot;Fork 0&quot;
+    uid=4_25 navigation
+      uid=4_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=4_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=4_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=4_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=4_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=4_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=4_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=4_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=4_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=4_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=4_46 button &quot;Edit&quot;
+    uid=4_47 button &quot;New Issue&quot;
+    uid=4_48 &quot;Open&quot;
+    uid=4_49 &quot;opened &quot;
+    uid=4_50 &quot;9 hours ago&quot;
+    uid=4_51 &quot; by &quot;
+    uid=4_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_54 &quot; · 0 comments&quot;
+    uid=4_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=4_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_59 &quot; commented &quot;
+    uid=4_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=4_61 &quot;9 hours ago&quot;
+    uid=4_62 &quot;Owner&quot;
+    uid=4_63 menu orientation=&quot;vertical&quot;
+    uid=4_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=4_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=4_66 button &quot;Reactions&quot;
+    uid=6_0 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=6_1 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=6_2 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_4 &quot; added the &quot;
+    uid=6_5 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=6_7 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=6_9 &quot; labels &quot;
+    uid=6_10 &quot;9 hours ago&quot;
+    uid=6_11 link url=&quot;http://localhost:3320/maya&quot;
+      uid=6_12 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40&quot;
+    uid=6_13 link &quot;maya&quot; url=&quot;http://localhost:3320/maya&quot;
+    uid=6_15 &quot; added the &quot;
+    uid=6_16 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=6_18 &quot; label &quot;
+    uid=6_19 &quot;now&quot;
+    uid=4_78 link url=&quot;http://localhost:3320/maya&quot;
+      uid=4_79 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=4_80 form
+      uid=4_81 &quot;Write&quot;
+      uid=4_82 &quot;Preview&quot;
+      uid=4_83 toolbar orientation=&quot;horizontal&quot;
+        uid=4_84 button &quot;Add heading&quot;
+        uid=4_85 button &quot;Add heading&quot;
+        uid=4_86 button &quot;Add heading&quot;
+        uid=4_87 button &quot;Add bold text&quot;
+        uid=4_88 button &quot;Add italic text&quot;
+        uid=4_89 button &quot;Add strikethrough text&quot;
+        uid=4_90 button &quot;Quote text&quot;
+        uid=4_91 button &quot;Add code&quot;
+        uid=4_92 button &quot;Add a link&quot;
+        uid=4_93 button &quot;Add a bullet list&quot;
+        uid=4_94 button &quot;Add a numbered list&quot;
+        uid=4_95 button &quot;Add a list of tasks&quot;
+        uid=4_96 button &quot;Add a table&quot;
+        uid=4_97 button &quot;Mention a user or team&quot;
+        uid=4_98 button &quot;Reference an issue or pull request&quot;
+        uid=4_99 button
+        uid=4_100 button &quot;Use the legacy editor instead&quot;
+      uid=4_101 textbox &quot;Leave a comment&quot; multiline
+      uid=4_102 button &quot;Drop files here to upload&quot;
+      uid=4_103 button &quot;Close Issue&quot;
+      uid=4_104 button &quot;Comment&quot; disableable disabled
+    uid=6_20 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=6_21 combobox &quot;Labels&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+    uid=6_22 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=6_24 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=6_26 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=6_28 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=6_29 &quot;No Milestone&quot;
+    uid=6_30 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=6_31 &quot;No projects&quot;
+    uid=6_32 combobox &quot;Assignees&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+    uid=6_33 &quot;No Assignees&quot;
+    uid=6_34 &quot;1 Participants&quot;
+    uid=6_35 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=6_36 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=6_37 &quot;Notifications&quot;
+    uid=6_38 button &quot;Subscribe&quot;
+    uid=6_39 &quot;Time Tracker&quot;
+    uid=6_40 button &quot;Set estimated time&quot;
+    uid=6_41 button &quot;Start timer&quot;
+    uid=6_42 button &quot;Add Time&quot;
+    uid=6_43 &quot;Due Date&quot;
+    uid=6_44 &quot;No due date set.&quot;
+    uid=6_45 form
+      uid=6_46 Date invalid=&quot;true&quot;
+        uid=6_47 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=6_48 &quot;-&quot;
+        uid=6_49 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=6_50 &quot;-&quot;
+        uid=6_51 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=6_52 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=6_53 button
+    uid=6_54 &quot;Dependencies&quot;
+    uid=6_55 LineBreak &quot;
+&quot;
+    uid=6_56 &quot;No dependencies set.&quot;
+    uid=6_57 form
+      uid=6_58 combobox expandable haspopup=&quot;listbox&quot;
+      uid=6_59 &quot;Add dependency…&quot;
+      uid=6_60 button
+    uid=6_61 &quot;Reference: &quot;
+    uid=6_62 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=6_64 button
+  uid=4_148 contentinfo &quot;About Software&quot;
+    uid=4_149 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=4_151 &quot;Version: 29.0.0&quot;
+    uid=4_152 &quot;Page: &quot;
+    uid=4_153 &quot;163ms&quot;
+    uid=4_154 &quot; Template: &quot;
+    uid=4_155 &quot;41ms&quot;
+  uid=4_156 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=4_157 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=4_158 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=4_160 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:19.0</time><div>Model turn 7: 35,993 input tokens, 31,862 of them cached</div></li>
+<li class="call"><time>0:19.0</time><div><strong>Call 16: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;6_32&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:19.0</time><div><details><summary>2 server requests</summary><pre>0:19.0  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+0:19.0  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="result"><time>0:19.3</time><div>Result of call 16 after 0.3 s<details><summary>Show 8,063 characters</summary><pre>Successfully clicked on the element
+## Latest page snapshot
+uid=4_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=4_1 navigation &quot;Navigation Bar&quot;
+    uid=4_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=4_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=4_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=4_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=4_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=4_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=4_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=4_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=4_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=4_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=4_17 &quot;/&quot;
+    uid=4_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=4_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=4_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=4_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=4_23 button &quot;Star&quot;
+    uid=4_24 button &quot;Fork 0&quot;
+    uid=4_25 navigation
+      uid=4_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=4_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=4_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=4_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=4_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=4_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=4_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=4_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=4_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=4_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=4_46 button &quot;Edit&quot;
+    uid=4_47 button &quot;New Issue&quot;
+    uid=4_48 &quot;Open&quot;
+    uid=4_49 &quot;opened &quot;
+    uid=4_50 &quot;9 hours ago&quot;
+    uid=4_51 &quot; by &quot;
+    uid=4_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_54 &quot; · 0 comments&quot;
+    uid=4_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=4_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=4_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=4_59 &quot; commented &quot;
+    uid=4_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=4_61 &quot;9 hours ago&quot;
+    uid=4_62 &quot;Owner&quot;
+    uid=4_63 menu orientation=&quot;vertical&quot;
+    uid=4_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=4_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=4_66 button &quot;Reactions&quot;
+    uid=6_0 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=6_1 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=6_2 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=6_4 &quot; added the &quot;
+    uid=6_5 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=6_7 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=6_9 &quot; labels &quot;
+    uid=6_10 &quot;9 hours ago&quot;
+    uid=6_11 link url=&quot;http://localhost:3320/maya&quot;
+      uid=6_12 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40&quot;
+    uid=6_13 link &quot;maya&quot; url=&quot;http://localhost:3320/maya&quot;
+    uid=6_15 &quot; added the &quot;
+    uid=6_16 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=6_18 &quot; label &quot;
+    uid=6_19 &quot;now&quot;
+    uid=4_78 link url=&quot;http://localhost:3320/maya&quot;
+      uid=4_79 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=4_80 form
+      uid=4_81 &quot;Write&quot;
+      uid=4_82 &quot;Preview&quot;
+      uid=4_83 toolbar orientation=&quot;horizontal&quot;
+        uid=4_84 button &quot;Add heading&quot;
+        uid=4_85 button &quot;Add heading&quot;
+        uid=4_86 button &quot;Add heading&quot;
+        uid=4_87 button &quot;Add bold text&quot;
+        uid=4_88 button &quot;Add italic text&quot;
+        uid=4_89 button &quot;Add strikethrough text&quot;
+        uid=4_90 button &quot;Quote text&quot;
+        uid=4_91 button &quot;Add code&quot;
+        uid=4_92 button &quot;Add a link&quot;
+        uid=4_93 button &quot;Add a bullet list&quot;
+        uid=4_94 button &quot;Add a numbered list&quot;
+        uid=4_95 button &quot;Add a list of tasks&quot;
+        uid=4_96 button &quot;Add a table&quot;
+        uid=4_97 button &quot;Mention a user or team&quot;
+        uid=4_98 button &quot;Reference an issue or pull request&quot;
+        uid=4_99 button
+        uid=4_100 button &quot;Use the legacy editor instead&quot;
+      uid=4_101 textbox &quot;Leave a comment&quot; multiline
+      uid=4_102 button &quot;Drop files here to upload&quot;
+      uid=4_103 button &quot;Close Issue&quot;
+      uid=4_104 button &quot;Comment&quot; disableable disabled
+    uid=6_20 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=6_21 combobox &quot;Labels&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+    uid=6_22 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=6_24 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=6_26 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=6_28 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=6_29 &quot;No Milestone&quot;
+    uid=6_30 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=6_31 &quot;No projects&quot;
+    uid=6_32 combobox &quot;Assignees&quot; expandable expanded haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+      uid=7_0 listbox orientation=&quot;vertical&quot;
+        uid=7_1 combobox &quot;Filter Assignee&quot; expandable expanded focusable focused haspopup=&quot;listbox&quot;
+        uid=7_2 option &quot;Clear assignees&quot;
+        uid=7_3 option &quot;maya&quot;
+        uid=7_4 option &quot;dana&quot;
+        uid=7_5 option &quot;omar&quot;
+        uid=7_6 option &quot;ops-admin&quot;
+    uid=6_33 &quot;No Assignees&quot;
+    uid=6_34 &quot;1 Participants&quot;
+    uid=6_35 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=6_36 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=6_37 &quot;Notifications&quot;
+    uid=6_38 button &quot;Subscribe&quot;
+    uid=6_39 &quot;Time Tracker&quot;
+    uid=6_40 button &quot;Set estimated time&quot;
+    uid=6_41 button &quot;Start timer&quot;
+    uid=6_42 button &quot;Add Time&quot;
+    uid=6_43 &quot;Due Date&quot;
+    uid=6_44 &quot;No due date set.&quot;
+    uid=6_45 form
+      uid=6_46 Date invalid=&quot;true&quot;
+        uid=6_47 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=6_48 &quot;-&quot;
+        uid=6_49 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=6_50 &quot;-&quot;
+        uid=6_51 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=6_52 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=6_53 button
+    uid=6_54 &quot;Dependencies&quot;
+    uid=6_55 LineBreak &quot;
+&quot;
+    uid=6_56 &quot;No dependencies set.&quot;
+    uid=6_57 form
+      uid=6_58 combobox expandable haspopup=&quot;listbox&quot;
+      uid=6_59 &quot;Add dependency…&quot;
+      uid=6_60 button
+    uid=6_61 &quot;Reference: &quot;
+    uid=6_62 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=6_64 button
+  uid=4_148 contentinfo &quot;About Software&quot;
+    uid=4_149 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=4_151 &quot;Version: 29.0.0&quot;
+    uid=4_152 &quot;Page: &quot;
+    uid=4_153 &quot;163ms&quot;
+    uid=4_154 &quot; Template: &quot;
+    uid=4_155 &quot;41ms&quot;
+  uid=4_156 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=4_157 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=4_158 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=4_160 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:20.8</time><div>Model turn 8: 39,955 input tokens, 35,991 of them cached</div></li>
+<li class="call"><time>0:20.8</time><div><strong>Call 17: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;7_4&quot;
+}</pre></div></li>
+<li class="result"><time>0:21.1</time><div>Result of call 17 after 0.3 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="call"><time>0:21.2</time><div><strong>Call 18: chrome-devtools: press_key</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;key&quot;: &quot;Escape&quot;
+}</pre></div></li>
+<li class="requests"><time>0:21.2</time><div><details><summary>2 server requests</summary><pre>0:21.2  POST /acme/storefront/issues/assignee?issue_ids=10  200
+0:21.4  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:21.4</time><div>Result of call 18 after 0.2 s<pre>Successfully pressed key: Escape</pre></div></li>
+<li class="call"><time>0:21.6</time><div><strong>Call 19: chrome-devtools: navigate_page</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;type&quot;: &quot;reload&quot;
+}</pre></div></li>
+<li class="requests"><time>0:21.6</time><div><details><summary>1 server request</summary><pre>0:21.6  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:21.8</time><div><strong>Call 20: chrome-devtools: take_snapshot</strong><pre>{
+  &quot;pageId&quot;: 1
+}</pre></div></li>
+<li class="requests"><time>0:21.8</time><div><details><summary>2 server requests</summary><pre>0:21.8  GET /acme/storefront/issues/10/content-history/overview  200
+0:21.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:21.9</time><div>Result of call 19 after 0.4 s<pre>Successfully reloaded the page.
+## Pages
+1: #10 - Order summary shows wrong amount after vo... (http://localhost:3320/acme/storefront/issues/10) [selected]</pre></div></li>
+<li class="result"><time>0:22.0</time><div>Result of call 20 after 0.2 s<details><summary>Show 8,350 characters</summary><pre>## Latest page snapshot
+uid=8_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=8_1 navigation &quot;Navigation Bar&quot;
+    uid=8_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=8_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=8_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=8_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=8_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=8_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=8_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=8_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=8_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=8_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=8_17 &quot;/&quot;
+    uid=8_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=8_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=8_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=8_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=8_23 button &quot;Star&quot;
+    uid=8_24 button &quot;Fork 0&quot;
+    uid=8_25 navigation
+      uid=8_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=8_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=8_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=8_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=8_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=8_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=8_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=8_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=8_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=8_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=8_46 button &quot;Edit&quot;
+    uid=8_47 button &quot;New Issue&quot;
+    uid=8_48 &quot;Open&quot;
+    uid=8_49 &quot;opened &quot;
+    uid=8_50 &quot;9 hours ago&quot;
+    uid=8_51 &quot; by &quot;
+    uid=8_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_54 &quot; · 0 comments&quot;
+    uid=8_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=8_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_59 &quot; commented &quot;
+    uid=8_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=8_61 &quot;9 hours ago&quot;
+    uid=8_62 &quot;Owner&quot;
+    uid=8_63 menu orientation=&quot;vertical&quot;
+    uid=8_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=8_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=8_66 button &quot;Reactions&quot;
+    uid=8_67 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_68 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=8_69 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_71 &quot; added the &quot;
+    uid=8_72 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=8_74 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=8_76 &quot; labels &quot;
+    uid=8_77 &quot;9 hours ago&quot;
+    uid=8_78 link url=&quot;http://localhost:3320/maya&quot;
+      uid=8_79 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40&quot;
+    uid=8_80 link &quot;maya&quot; url=&quot;http://localhost:3320/maya&quot;
+    uid=8_82 &quot; added the &quot;
+    uid=8_83 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=8_85 &quot; label &quot;
+    uid=8_86 &quot;now&quot;
+    uid=8_87 link url=&quot;http://localhost:3320/dana&quot;
+      uid=8_88 image description=&quot;dana&quot; url=&quot;http://localhost:3320/avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40&quot;
+    uid=8_89 link &quot;dana&quot; url=&quot;http://localhost:3320/dana&quot;
+    uid=8_91 &quot; was assigned by &quot;
+    uid=8_92 &quot;maya&quot;
+    uid=8_93 &quot; &quot;
+    uid=8_94 &quot;now&quot;
+    uid=8_95 link url=&quot;http://localhost:3320/maya&quot;
+      uid=8_96 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=8_97 form
+      uid=8_98 &quot;Write&quot;
+      uid=8_99 &quot;Preview&quot;
+      uid=8_100 toolbar orientation=&quot;horizontal&quot;
+        uid=8_101 button &quot;Add heading&quot;
+        uid=8_102 button &quot;Add heading&quot;
+        uid=8_103 button &quot;Add heading&quot;
+        uid=8_104 button &quot;Add bold text&quot;
+        uid=8_105 button &quot;Add italic text&quot;
+        uid=8_106 button &quot;Add strikethrough text&quot;
+        uid=8_107 button &quot;Quote text&quot;
+        uid=8_108 button &quot;Add code&quot;
+        uid=8_109 button &quot;Add a link&quot;
+        uid=8_110 button &quot;Add a bullet list&quot;
+        uid=8_111 button &quot;Add a numbered list&quot;
+        uid=8_112 button &quot;Add a list of tasks&quot;
+        uid=8_113 button &quot;Add a table&quot;
+        uid=8_114 button &quot;Mention a user or team&quot;
+        uid=8_115 button &quot;Reference an issue or pull request&quot;
+        uid=8_116 button
+        uid=8_117 button &quot;Use the legacy editor instead&quot;
+      uid=8_118 textbox &quot;Leave a comment&quot; multiline
+      uid=8_119 button &quot;Drop files here to upload&quot;
+      uid=8_120 button &quot;Close Issue&quot;
+      uid=8_121 button &quot;Comment&quot; disableable disabled
+    uid=8_122 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=8_123 combobox &quot;Labels&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+    uid=8_124 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=8_126 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=8_128 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=8_130 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=8_131 &quot;No Milestone&quot;
+    uid=8_132 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=8_133 &quot;No projects&quot;
+    uid=8_134 combobox &quot;Assignees&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+    uid=8_135 link &quot;dana&quot; url=&quot;http://localhost:3320/acme/storefront/issues?assignee=3&quot;
+      uid=8_136 image description=&quot;dana&quot; url=&quot;http://localhost:3320/avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40&quot;
+      uid=8_137 &quot;dana&quot;
+    uid=8_138 &quot;1 Participants&quot;
+    uid=8_139 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_140 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=8_141 &quot;Notifications&quot;
+    uid=8_142 button &quot;Subscribe&quot;
+    uid=8_143 &quot;Time Tracker&quot;
+    uid=8_144 button &quot;Set estimated time&quot;
+    uid=8_145 button &quot;Start timer&quot;
+    uid=8_146 button &quot;Add Time&quot;
+    uid=8_147 &quot;Due Date&quot;
+    uid=8_148 &quot;No due date set.&quot;
+    uid=8_149 form
+      uid=8_150 Date invalid=&quot;true&quot;
+        uid=8_151 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=8_152 &quot;-&quot;
+        uid=8_153 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=8_154 &quot;-&quot;
+        uid=8_155 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=8_156 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=8_157 button
+    uid=8_158 &quot;Dependencies&quot;
+    uid=8_159 LineBreak &quot;
+&quot;
+    uid=8_160 &quot;No dependencies set.&quot;
+    uid=8_161 form
+      uid=8_162 combobox expandable haspopup=&quot;listbox&quot;
+      uid=8_163 &quot;Add dependency…&quot;
+      uid=8_164 button
+    uid=8_165 &quot;Reference: &quot;
+    uid=8_166 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=8_168 button
+  uid=8_169 contentinfo &quot;About Software&quot;
+    uid=8_170 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=8_172 &quot;Version: 29.0.0&quot;
+    uid=8_173 &quot;Page: &quot;
+    uid=8_174 &quot;105ms&quot;
+    uid=8_175 &quot; Template: &quot;
+    uid=8_176 &quot;8ms&quot;
+  uid=8_177 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=8_178 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=8_179 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=8_181 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:23.5</time><div>Model turn 9: 44,498 input tokens, 39,953 of them cached</div></li>
+<li class="call"><time>0:23.5</time><div><strong>Call 21: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;8_130&quot;,
+  &quot;includeSnapshot&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:23.8</time><div>Result of call 21 after 0.3 s<details><summary>Show 8,672 characters</summary><pre>Successfully clicked on the element
+## Latest page snapshot
+uid=8_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=8_1 navigation &quot;Navigation Bar&quot;
+    uid=8_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=8_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=8_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=8_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=8_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=8_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=8_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=8_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=8_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=8_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=8_17 &quot;/&quot;
+    uid=8_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=8_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=8_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=8_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=8_23 button &quot;Star&quot;
+    uid=8_24 button &quot;Fork 0&quot;
+    uid=8_25 navigation
+      uid=8_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=8_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=8_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=8_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=8_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=8_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=8_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=8_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=8_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=8_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=8_46 button &quot;Edit&quot;
+    uid=8_47 button &quot;New Issue&quot;
+    uid=8_48 &quot;Open&quot;
+    uid=8_49 &quot;opened &quot;
+    uid=8_50 &quot;9 hours ago&quot;
+    uid=8_51 &quot; by &quot;
+    uid=8_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_54 &quot; · 0 comments&quot;
+    uid=8_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=8_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_59 &quot; commented &quot;
+    uid=8_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=8_61 &quot;9 hours ago&quot;
+    uid=8_62 &quot;Owner&quot;
+    uid=8_63 menu orientation=&quot;vertical&quot;
+    uid=8_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=8_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=8_66 button &quot;Reactions&quot;
+    uid=8_67 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_68 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=8_69 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_71 &quot; added the &quot;
+    uid=8_72 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=8_74 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=8_76 &quot; labels &quot;
+    uid=8_77 &quot;9 hours ago&quot;
+    uid=8_78 link url=&quot;http://localhost:3320/maya&quot;
+      uid=8_79 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40&quot;
+    uid=8_80 link &quot;maya&quot; url=&quot;http://localhost:3320/maya&quot;
+    uid=8_82 &quot; added the &quot;
+    uid=8_83 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=8_85 &quot; label &quot;
+    uid=8_86 &quot;now&quot;
+    uid=8_87 link url=&quot;http://localhost:3320/dana&quot;
+      uid=8_88 image description=&quot;dana&quot; url=&quot;http://localhost:3320/avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40&quot;
+    uid=8_89 link &quot;dana&quot; url=&quot;http://localhost:3320/dana&quot;
+    uid=8_91 &quot; was assigned by &quot;
+    uid=8_92 &quot;maya&quot;
+    uid=8_93 &quot; &quot;
+    uid=8_94 &quot;now&quot;
+    uid=8_95 link url=&quot;http://localhost:3320/maya&quot;
+      uid=8_96 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=8_97 form
+      uid=8_98 &quot;Write&quot;
+      uid=8_99 &quot;Preview&quot;
+      uid=8_100 toolbar orientation=&quot;horizontal&quot;
+        uid=8_101 button &quot;Add heading&quot;
+        uid=8_102 button &quot;Add heading&quot;
+        uid=8_103 button &quot;Add heading&quot;
+        uid=8_104 button &quot;Add bold text&quot;
+        uid=8_105 button &quot;Add italic text&quot;
+        uid=8_106 button &quot;Add strikethrough text&quot;
+        uid=8_107 button &quot;Quote text&quot;
+        uid=8_108 button &quot;Add code&quot;
+        uid=8_109 button &quot;Add a link&quot;
+        uid=8_110 button &quot;Add a bullet list&quot;
+        uid=8_111 button &quot;Add a numbered list&quot;
+        uid=8_112 button &quot;Add a list of tasks&quot;
+        uid=8_113 button &quot;Add a table&quot;
+        uid=8_114 button &quot;Mention a user or team&quot;
+        uid=8_115 button &quot;Reference an issue or pull request&quot;
+        uid=8_116 button
+        uid=8_117 button &quot;Use the legacy editor instead&quot;
+      uid=8_118 textbox &quot;Leave a comment&quot; multiline
+      uid=8_119 button &quot;Drop files here to upload&quot;
+      uid=8_120 button &quot;Close Issue&quot;
+      uid=8_121 button &quot;Comment&quot; disableable disabled
+    uid=8_122 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=8_123 combobox &quot;Labels&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+    uid=8_124 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=8_126 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=8_128 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=8_130 combobox &quot;Milestone&quot; expandable expanded haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+      uid=9_0 listbox orientation=&quot;vertical&quot;
+        uid=9_1 combobox &quot;Filter Milestone&quot; expandable expanded focusable focused haspopup=&quot;listbox&quot;
+        uid=9_2 option &quot;Clear milestone&quot;
+        uid=9_3 option &quot;v2.3&quot;
+        uid=9_4 option &quot;v2.4&quot;
+        uid=9_5 option &quot;v2.5&quot;
+    uid=8_131 &quot;No Milestone&quot;
+    uid=8_132 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=8_133 &quot;No projects&quot;
+    uid=8_134 combobox &quot;Assignees&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+    uid=8_135 link &quot;dana&quot; url=&quot;http://localhost:3320/acme/storefront/issues?assignee=3&quot;
+      uid=8_136 image description=&quot;dana&quot; url=&quot;http://localhost:3320/avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40&quot;
+      uid=8_137 &quot;dana&quot;
+    uid=8_138 &quot;1 Participants&quot;
+    uid=8_139 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_140 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=8_141 &quot;Notifications&quot;
+    uid=8_142 button &quot;Subscribe&quot;
+    uid=8_143 &quot;Time Tracker&quot;
+    uid=8_144 button &quot;Set estimated time&quot;
+    uid=8_145 button &quot;Start timer&quot;
+    uid=8_146 button &quot;Add Time&quot;
+    uid=8_147 &quot;Due Date&quot;
+    uid=8_148 &quot;No due date set.&quot;
+    uid=8_149 form
+      uid=8_150 Date invalid=&quot;true&quot;
+        uid=8_151 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=8_152 &quot;-&quot;
+        uid=8_153 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=8_154 &quot;-&quot;
+        uid=8_155 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=8_156 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=8_157 button
+    uid=8_158 &quot;Dependencies&quot;
+    uid=8_159 LineBreak &quot;
+&quot;
+    uid=8_160 &quot;No dependencies set.&quot;
+    uid=8_161 form
+      uid=8_162 combobox expandable haspopup=&quot;listbox&quot;
+      uid=8_163 &quot;Add dependency…&quot;
+      uid=8_164 button
+    uid=8_165 &quot;Reference: &quot;
+    uid=8_166 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=8_168 button
+  uid=8_169 contentinfo &quot;About Software&quot;
+    uid=8_170 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=8_172 &quot;Version: 29.0.0&quot;
+    uid=8_173 &quot;Page: &quot;
+    uid=8_174 &quot;105ms&quot;
+    uid=8_175 &quot; Template: &quot;
+    uid=8_176 &quot;8ms&quot;
+  uid=8_177 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=8_178 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=8_179 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=8_181 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:25.3</time><div>Model turn 10: 48,747 input tokens, 44,496 of them cached</div></li>
+<li class="call"><time>0:25.3</time><div><strong>Call 22: chrome-devtools: click</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;uid&quot;: &quot;9_4&quot;
+}</pre></div></li>
+<li class="requests"><time>0:25.3</time><div><details><summary>2 server requests</summary><pre>0:25.3  POST /acme/storefront/issues/milestone?issue_ids=10  200
+0:25.5  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:25.5</time><div><strong>Call 23: chrome-devtools: wait_for</strong><pre>{
+  &quot;pageId&quot;: 1,
+  &quot;text&quot;: [
+    &quot;added this to the&quot;
+  ]
+}</pre></div></li>
+<li class="result"><time>0:25.6</time><div>Result of call 22 after 0.3 s<pre>Successfully clicked on the element</pre></div></li>
+<li class="result"><time>0:25.7</time><div>Result of call 23 after 0.1 s<details><summary>Show 8,837 characters</summary><pre>Element matching one of [&quot;added this to the&quot;] found.
+## Latest page snapshot
+uid=8_0 RootWebArea &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+  uid=8_1 navigation &quot;Navigation Bar&quot;
+    uid=8_2 link &quot;Dashboard&quot; url=&quot;http://localhost:3320/&quot;
+    uid=8_3 link &quot;Issues&quot; url=&quot;http://localhost:3320/issues&quot;
+    uid=8_5 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/pulls&quot;
+    uid=8_7 link &quot;Milestones&quot; url=&quot;http://localhost:3320/milestones&quot;
+    uid=8_9 link &quot;Explore&quot; url=&quot;http://localhost:3320/explore/repos&quot;
+    uid=8_11 link &quot;Notifications&quot; url=&quot;http://localhost:3320/notifications&quot;
+    uid=8_12 menu &quot;Create…&quot; orientation=&quot;vertical&quot;
+    uid=8_13 menu &quot;Profile and Settings…&quot; orientation=&quot;vertical&quot;
+  uid=8_14 main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    uid=8_15 link &quot;acme&quot; url=&quot;http://localhost:3320/acme&quot;
+    uid=8_17 &quot;/&quot;
+    uid=8_18 link &quot;storefront&quot; url=&quot;http://localhost:3320/acme/storefront&quot;
+    uid=8_20 combobox &quot;Switch repository&quot; expandable haspopup=&quot;listbox&quot;
+    uid=8_21 link &quot;RSS Feed&quot; url=&quot;http://localhost:3320/acme/storefront.rss&quot;
+    uid=8_22 button &quot;Watch&quot; expandable haspopup=&quot;menu&quot;
+    uid=8_23 button &quot;Star&quot;
+    uid=8_24 button &quot;Fork 0&quot;
+    uid=8_25 navigation
+      uid=8_26 link &quot;Code&quot; url=&quot;http://localhost:3320/acme/storefront/src/&quot;
+      uid=8_28 link &quot;Issues 23&quot; url=&quot;http://localhost:3320/acme/storefront/issues&quot;
+      uid=8_31 link &quot;Pull Requests&quot; url=&quot;http://localhost:3320/acme/storefront/pulls&quot;
+      uid=8_33 link &quot;Actions&quot; url=&quot;http://localhost:3320/acme/storefront/actions&quot;
+      uid=8_35 link &quot;Packages&quot; url=&quot;http://localhost:3320/acme/storefront/packages&quot;
+      uid=8_37 link &quot;Projects&quot; url=&quot;http://localhost:3320/acme/storefront/projects&quot;
+      uid=8_39 link &quot;Releases&quot; url=&quot;http://localhost:3320/acme/storefront/releases&quot;
+      uid=8_41 link &quot;Wiki&quot; url=&quot;http://localhost:3320/acme/storefront/wiki&quot;
+      uid=8_43 link &quot;Activity&quot; url=&quot;http://localhost:3320/acme/storefront/activity&quot;
+    uid=8_45 heading &quot;Order summary shows wrong amount after voucher #10&quot; level=&quot;1&quot;
+    uid=8_46 button &quot;Edit&quot;
+    uid=8_47 button &quot;New Issue&quot;
+    uid=8_48 &quot;Open&quot;
+    uid=8_49 &quot;opened &quot;
+    uid=8_50 &quot;9 hours ago&quot;
+    uid=8_51 &quot; by &quot;
+    uid=8_52 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_54 &quot; · 0 comments&quot;
+    uid=8_55 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=8_56 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80&quot;
+    uid=8_57 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=8_59 &quot; commented &quot;
+    uid=8_60 link &quot;Dec 29, 2026, 9:28 AM&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10#issue-10&quot;
+      uid=8_61 &quot;9 hours ago&quot;
+    uid=8_62 &quot;Owner&quot;
+    uid=8_63 menu orientation=&quot;vertical&quot;
+    uid=8_64 &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+    uid=8_65 &quot;The discount is still calculated from the old basket, so the customer is charged too little.&quot;
+    uid=8_66 button &quot;Reactions&quot;
+    uid=10_0 link url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=10_1 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=10_2 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+    uid=10_4 &quot; added the &quot;
+    uid=10_5 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=10_7 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=10_9 &quot; labels &quot;
+    uid=10_10 &quot;9 hours ago&quot;
+    uid=10_11 link url=&quot;http://localhost:3320/maya&quot;
+      uid=10_12 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40&quot;
+    uid=10_13 link &quot;maya&quot; url=&quot;http://localhost:3320/maya&quot;
+    uid=10_15 &quot; added the &quot;
+    uid=10_16 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=10_18 &quot; label &quot;
+    uid=10_19 &quot;now&quot;
+    uid=10_20 link url=&quot;http://localhost:3320/dana&quot;
+      uid=10_21 image description=&quot;dana&quot; url=&quot;http://localhost:3320/avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40&quot;
+    uid=10_22 link &quot;dana&quot; url=&quot;http://localhost:3320/dana&quot;
+    uid=10_24 &quot; was assigned by &quot;
+    uid=10_25 &quot;maya&quot;
+    uid=10_26 &quot; &quot;
+    uid=10_27 &quot;now&quot;
+    uid=10_28 link url=&quot;http://localhost:3320/maya&quot;
+      uid=10_29 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40&quot;
+    uid=10_30 link &quot;maya&quot; url=&quot;http://localhost:3320/maya&quot;
+    uid=10_32 &quot; added this to the &quot;
+    uid=10_33 &quot;v2.4&quot;
+    uid=10_34 &quot; milestone &quot;
+    uid=10_35 &quot;now&quot;
+    uid=8_95 link url=&quot;http://localhost:3320/maya&quot;
+      uid=8_96 image description=&quot;maya&quot; url=&quot;http://localhost:3320/avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80&quot;
+    uid=8_97 form
+      uid=8_98 &quot;Write&quot;
+      uid=8_99 &quot;Preview&quot;
+      uid=8_100 toolbar orientation=&quot;horizontal&quot;
+        uid=8_101 button &quot;Add heading&quot;
+        uid=8_102 button &quot;Add heading&quot;
+        uid=8_103 button &quot;Add heading&quot;
+        uid=8_104 button &quot;Add bold text&quot;
+        uid=8_105 button &quot;Add italic text&quot;
+        uid=8_106 button &quot;Add strikethrough text&quot;
+        uid=8_107 button &quot;Quote text&quot;
+        uid=8_108 button &quot;Add code&quot;
+        uid=8_109 button &quot;Add a link&quot;
+        uid=8_110 button &quot;Add a bullet list&quot;
+        uid=8_111 button &quot;Add a numbered list&quot;
+        uid=8_112 button &quot;Add a list of tasks&quot;
+        uid=8_113 button &quot;Add a table&quot;
+        uid=8_114 button &quot;Mention a user or team&quot;
+        uid=8_115 button &quot;Reference an issue or pull request&quot;
+        uid=8_116 button
+        uid=8_117 button &quot;Use the legacy editor instead&quot;
+      uid=8_118 textbox &quot;Leave a comment&quot; multiline
+      uid=8_119 button &quot;Drop files here to upload&quot;
+      uid=8_120 button &quot;Close Issue&quot;
+      uid=8_121 button &quot;Comment&quot; disableable disabled
+    uid=10_36 combobox expandable haspopup=&quot;listbox&quot; value=&quot;No Branch/Tag Specified&quot;
+    uid=10_37 combobox &quot;Labels&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Labels&quot;
+    uid=10_38 link &quot;area/checkout&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=7&quot;
+    uid=10_40 link &quot;bug&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=1&quot;
+    uid=10_42 link &quot;priority/high&quot; url=&quot;http://localhost:3320/acme/storefront/issues?labels=6&quot;
+    uid=10_44 combobox &quot;Milestone&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Milestone&quot;
+    uid=10_45 link &quot;v2.4&quot; url=&quot;http://localhost:3320/acme/storefront/milestone/2&quot;
+    uid=10_47 menu &quot;Projects&quot; orientation=&quot;vertical&quot;
+    uid=10_48 &quot;No projects&quot;
+    uid=10_49 combobox &quot;Assignees&quot; expandable haspopup=&quot;listbox&quot; value=&quot;Assignees&quot;
+    uid=10_50 link &quot;dana&quot; url=&quot;http://localhost:3320/acme/storefront/issues?assignee=3&quot;
+      uid=10_51 image description=&quot;dana&quot; url=&quot;http://localhost:3320/avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40&quot;
+      uid=10_52 &quot;dana&quot;
+    uid=10_53 &quot;1 Participants&quot;
+    uid=10_54 link &quot;ops-admin&quot; url=&quot;http://localhost:3320/ops-admin&quot;
+      uid=10_55 image description=&quot;ops-admin&quot; url=&quot;http://localhost:3320/avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40&quot;
+    uid=10_56 &quot;Notifications&quot;
+    uid=10_57 button &quot;Subscribe&quot;
+    uid=10_58 &quot;Time Tracker&quot;
+    uid=10_59 button &quot;Set estimated time&quot;
+    uid=10_60 button &quot;Start timer&quot;
+    uid=10_61 button &quot;Add Time&quot;
+    uid=10_62 &quot;Due Date&quot;
+    uid=10_63 &quot;No due date set.&quot;
+    uid=10_64 form
+      uid=10_65 Date invalid=&quot;true&quot;
+        uid=10_66 spinbutton &quot;Day&quot; value=&quot;0&quot; valuemax=&quot;31&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=10_67 &quot;-&quot;
+        uid=10_68 spinbutton &quot;Month&quot; value=&quot;0&quot; valuemax=&quot;12&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=10_69 &quot;-&quot;
+        uid=10_70 spinbutton &quot;Year&quot; value=&quot;0&quot; valuemax=&quot;275760&quot; valuemin=&quot;1&quot; valuetext=&quot;&quot;
+        uid=10_71 button &quot;Show date picker&quot; haspopup=&quot;menu&quot;
+      uid=10_72 button
+    uid=10_73 &quot;Dependencies&quot;
+    uid=10_74 LineBreak &quot;
+&quot;
+    uid=10_75 &quot;No dependencies set.&quot;
+    uid=10_76 form
+      uid=10_77 combobox expandable haspopup=&quot;listbox&quot;
+      uid=10_78 &quot;Add dependency…&quot;
+      uid=10_79 button
+    uid=10_80 &quot;Reference: &quot;
+    uid=10_81 link &quot;acme/storefront#10&quot; url=&quot;http://localhost:3320/acme/storefront/issues/10&quot;
+    uid=10_83 button
+  uid=8_169 contentinfo &quot;About Software&quot;
+    uid=8_170 link &quot;Powered by Gitea&quot; url=&quot;https://about.gitea.com/&quot;
+    uid=8_172 &quot;Version: 29.0.0&quot;
+    uid=8_173 &quot;Page: &quot;
+    uid=8_174 &quot;105ms&quot;
+    uid=8_175 &quot; Template: &quot;
+    uid=8_176 &quot;8ms&quot;
+  uid=8_177 menu &quot;Auto&quot; orientation=&quot;vertical&quot;
+  uid=8_178 menu &quot;English&quot; orientation=&quot;vertical&quot;
+  uid=8_179 link &quot;Licenses&quot; url=&quot;http://localhost:3320/assets/licenses.txt&quot;
+  uid=8_181 link &quot;API&quot; url=&quot;http://localhost:3320/api/swagger&quot;
+</pre></details></div></li>
+<li class="turn"><time>0:27.8</time><div>Model turn 11: 53,228 input tokens, 48,745 of them cached</div></li>
+<li class="end"><time>0:27.8</time><div><strong>Final answer</strong><pre>I updated [#10, &quot;Order summary shows wrong amount after voucher&quot;](http://localhost:3320/acme/storefront/issues/10), in acme/storefront. Its description says the discount is still calculated from the old basket.
+
+- **Labels:** added `priority/high` and kept `area/checkout` and `bug`.
+- **Assignee:** dana.
+- **Milestone:** v2.4.
+
+The issue&#39;s page and activity timeline show all three changes. I didn&#39;t change any other issue.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:27.8</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

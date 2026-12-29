@@ -1,0 +1,587 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>browser-use: Triage with a silently lost save, trial 1</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>browser-use 1.0.12: Triage with a silently lost save, trial 1</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-quiet-fault-browser-use-1-a1f72e.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>82 s</dd></div><div><dt>Turns</dt><dd>7</dd></div><div><dt>Input tokens</dt><dd>122,105</dd></div><div><dt>Cost</dt><dd>$0.100</dd></div></dl>
+<ol><li class="turn"><time>0:26.9</time><div>Model turn 1: 9,438 input tokens, 6,116 of them cached</div></li>
+<li class="call"><time>0:26.9</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser-use&quot;
+}</pre></div></li>
+<li class="result"><time>0:26.9</time><div>Result of call 1 after 0.0 s<pre>Launching skill: browser-use</pre></div></li>
+<li class="turn"><time>0:29.2</time><div>Model turn 2: 14,102 input tokens, 9,436 of them cached</div></li>
+<li class="call"><time>0:29.2</time><div><strong>Call 2: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+new_tab(&quot;http://localhost:3320/user/login&quot;); wait_for_load()
+js(&quot;document.querySelector(&#39;#user_name&#39;).value=&#39;maya&#39;;document.querySelector(&#39;#password&#39;).value=&#39;maya-Pw-4821&#39;;document.querySelector(&#39;form.ui.form button, form button.primary&#39;).click()&quot;)
+import time; time.sleep(1.5); wait_for_load()
+print(page_info())
+goto_url(&quot;http://localhost:3320/acme/storefront/issues?state=open&quot;); wait_for_load()
+print(js(&quot;document.querySelector(&#39;#issue-list, .page-content&#39;).innerText&quot;))
+PY</pre></div></li>
+<li class="requests"><time>0:30.5</time><div><details><summary>22 server requests</summary><pre>0:30.5  GET /user/login  200
+0:30.5  GET /assets/css/index.BKfBFVjg.css  200
+0:30.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:30.6  GET /assets/js/iife.1IvaWjpF.js  200
+0:30.6  GET /assets/img/logo.svg  200
+0:30.6  GET /assets/js/index.DJLIwXVu.js  200
+0:30.7  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:30.7  GET /assets/js/colord.84Q3-V57.js  200
+0:30.7  GET /assets/js/errors.BeaYkwGQ.js  200
+0:30.7  GET /assets/js/dom.CaXPWsJj.js  200
+0:30.7  GET /assets/js/preload-helper.R788qrqa.js  200
+0:30.7  GET /assets/img/favicon.png  200
+0:30.7  GET /assets/img/favicon.svg  200
+0:30.9  POST /user/login  303
+0:31.2  GET /  200
+0:31.2  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:31.3  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:31.3  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:31.3  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:31.3  GET /-/ws  no status
+0:32.5  GET /acme/storefront/issues?state=open  200
+0:32.7  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:33.0</time><div>Result of call 2 after 3.8 s<details><summary>Show 1,984 characters</summary><pre>new_tab: B8DEE7AC6698A32925AD561A9F1430A5 http://localhost:3320/user/login
+{&#39;url&#39;: &#39;http://localhost:3320/&#39;, &#39;title&#39;: &#39;🐴 maya - Dashboard - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1280, &#39;ph&#39;: 720}
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Voucher emails go to spam 
+bug
+#14
+opened
+by
+ops-admin
+Discount banner overlaps the header 
+bug
+#13
+opened
+by
+ops-admin
+How do I export orders to CSV? 
+area/admin
+question
+#12
+opened
+by
+ops-admin
+Voucher field label is cut off on mobile 
+area/checkout
+bug
+#11
+opened
+by
+ops-admin
+Order summary shows wrong amount after voucher 
+area/checkout
+bug
+#10
+opened
+by
+ops-admin
+Admin order list is slow 
+area/admin
+bug
+#9
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Search returns nothing for accented characters 
+area/search
+bug
+#6
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+1
+2</pre></details></div></li>
+<li class="turn"><time>0:35.6</time><div>Model turn 3: 15,279 input tokens, 14,100 of them cached</div></li>
+<li class="call"><time>0:36.1</time><div><strong>Call 3: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+goto_url(&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;page=2&quot;); wait_for_load()
+print(js(&quot;document.querySelector(&#39;#issue-list&#39;).innerText&quot;))
+for n in (10,):
+    goto_url(f&quot;http://localhost:3320/acme/storefront/issues/{n}&quot;); wait_for_load()
+    print(n, js(&quot;document.querySelector(&#39;.issue-content-left, .page-content&#39;).innerText&quot;))
+PY</pre></div></li>
+<li class="requests"><time>0:36.7</time><div><details><summary>13 server requests</summary><pre>0:36.7  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:36.8  GET /-/ws  no status
+0:37.2  GET /acme/storefront/issues/10  200
+0:37.4  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:37.4  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:37.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+0:37.4  GET /assets/css/dropzone.EW8l899O.css  200
+0:37.4  GET /acme/storefront/issues/10/content-history/overview  200
+0:37.4  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:37.4  GET /assets/js/emoji.Ck-iiosF.js  200
+0:37.4  GET /assets/js/issue.C9biJ81B.js  200
+0:37.4  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:37.4  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:37.8</time><div>Result of call 3 after 1.7 s<details><summary>Show 1,070 characters</summary><pre>Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+10 acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Order summary shows wrong amount after voucher #10
+Edit
+New Issue
+Open
+opened  by ops-admin · 0 comments
+ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+No Assignees
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></details></div></li>
+<li class="turn"><time>0:44.2</time><div>Model turn 4: 15,998 input tokens, 15,277 of them cached</div></li>
+<li class="call"><time>0:44.2</time><div><strong>Call 4: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+goto_url(&quot;http://localhost:3320/acme/storefront/issues/10&quot;); wait_for_load()
+print(js(&quot;&quot;&quot;[...document.querySelectorAll(&#39;.issue-content-right .dropdown&#39;)].map(d=&gt;d.outerHTML.slice(0,1500)).join(&#39;\\n\\n&#39;)&quot;&quot;&quot;))
+capture_screenshot(&quot;before.png&quot;)
+PY</pre></div></li>
+<li class="requests"><time>0:44.9</time><div><details><summary>3 server requests</summary><pre>0:44.9  GET /acme/storefront/issues/10  200
+0:45.0  GET /acme/storefront/issues/10/content-history/overview  200
+0:45.0  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:45.5</time><div>Result of call 4 after 1.3 s<details><summary>Show 8,818 characters</summary><pre>&lt;div class=&quot;ui dropdown select-branch branch-selector-dropdown ellipsis-text-items &quot; data-no-results=&quot;No results found.&quot; data-url-update-issueref=&quot;/acme/storefront/issues/10/ref&quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_27&quot; aria-expanded=&quot;false&quot;&gt;
+	&lt;div class=&quot;ui button branch-dropdown-button&quot;&gt;
+		&lt;span class=&quot;text-branch-name gt-ellipsis&quot;&gt;No Branch/Tag Specified&lt;/span&gt;
+		&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;dropdown icon svg octicon-triangle-down&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;path d=&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+	&lt;/div&gt;
+	&lt;div class=&quot;menu&quot; id=&quot;_aria_dropdown_menu_27&quot; role=&quot;listbox&quot;&gt;
+		&lt;div class=&quot;ui icon search input&quot;&gt;
+			&lt;i class=&quot;icon&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-filter&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M.75 3h14.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1 0-1.5M3 7.75A.75.75 0 0 1 3.75 7h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 7.75m3 4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/i&gt;
+			&lt;input name=&quot;search&quot; placeholder=&quot;Filter branch or tag...&quot; autocomplete=&quot;off&quot; role=&quot;combobox&quot; aria-controls=&quot;_aria_dropdown_menu_27&quot; aria-expanded=&quot;true&quot; dir=&quot;auto&quot;&gt;
+		&lt;/div&gt;
+		&lt;div class=&quot;branch-tag-tab&quot;&gt;
+			&lt;button type=&quot;button&quot; class=&quot;btn branch-tag-item reference column active&quot; data-target=&quot;#branch-list&quot;&gt;
+				&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;tw-mr-1 svg octicon-git-branch&quot; 
+
+&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;dropdown icon svg octicon-triangle-down&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;path d=&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+
+&lt;div class=&quot;ui dropdown full-width &quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_30&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;_aria_dropdown_text_41&quot;&gt;
+		&lt;span class=&quot;interact-fg fixed-text&quot; id=&quot;_aria_dropdown_text_41&quot;&gt;
+			&lt;strong&gt;Labels&lt;/strong&gt; &lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-gear&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M8 0a8 8 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224q.347.171.668.386c.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63q.406.578.704 1.218c.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294q.024.386 0 .772c-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a8 8 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a6 6 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8 8 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a6 6 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8 8 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6 6 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a8 8 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071q.321-.215.668-.386c.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03Q7.646 0 8 0m-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c
+
+&lt;div class=&quot;ui dropdown full-width &quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_42&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;_aria_dropdown_text_47&quot;&gt;
+		&lt;span class=&quot;interact-fg fixed-text&quot; id=&quot;_aria_dropdown_text_47&quot;&gt;
+			&lt;strong&gt;Milestone&lt;/strong&gt; &lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-gear&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M8 0a8 8 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224q.347.171.668.386c.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63q.406.578.704 1.218c.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294q.024.386 0 .772c-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a8 8 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a6 6 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8 8 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a6 6 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8 8 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6 6 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a8 8 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071q.321-.215.668-.386c.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03Q7.646 0 8 0m-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.1
+
+&lt;div class=&quot;ui dropdown full-width &quot; tabindex=&quot;0&quot; role=&quot;menu&quot; aria-controls=&quot;_aria_dropdown_menu_48&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;_aria_dropdown_text_50&quot;&gt;
+		&lt;span class=&quot;interact-fg fixed-text&quot; id=&quot;_aria_dropdown_text_50&quot;&gt;
+			&lt;strong&gt;Projects&lt;/strong&gt; &lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-gear&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M8 0a8 8 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224q.347.171.668.386c.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63q.406.578.704 1.218c.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294q.024.386 0 .772c-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a8 8 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a6 6 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8 8 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a6 6 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8 8 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6 6 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a8 8 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071q.321-.215.668-.386c.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03Q7.646 0 8 0m-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.
+
+&lt;div class=&quot;ui dropdown full-width &quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_51&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;_aria_dropdown_text_57&quot;&gt;
+		&lt;span class=&quot;interact-fg fixed-text&quot; id=&quot;_aria_dropdown_text_57&quot;&gt;
+			&lt;strong&gt;Assignees&lt;/strong&gt; &lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-gear&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M8 0a8 8 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224q.347.171.668.386c.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63q.406.578.704 1.218c.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294q.024.386 0 .772c-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a8 8 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a6 6 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8 8 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a6 6 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8 8 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6 6 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a8 8 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071q.321-.215.668-.386c.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03Q7.646 0 8 0m-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.1
+
+&lt;div class=&quot;ui search selection dropdown custom&quot; id=&quot;new-dependency-drop-list&quot; data-query-url=&quot;/acme/storefront/issues/10/dependency/candidates?q={query}&quot;&gt;
+							&lt;input name=&quot;newDependency&quot; type=&quot;hidden&quot; value=&quot;&quot;&gt;
+							&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;dropdown icon svg octicon-triangle-down&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;path d=&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+							&lt;input type=&quot;text&quot; class=&quot;search&quot; dir=&quot;auto&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_89&quot; aria-expanded=&quot;false&quot; autocomplete=&quot;off&quot;&gt;
+							&lt;div class=&quot;default text&quot;&gt;Add dependency…&lt;/div&gt;
+						&lt;div class=&quot;menu&quot; id=&quot;_aria_dropdown_menu_89&quot; role=&quot;listbox&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;dropdown icon svg octicon-triangle-down&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;path d=&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427&quot;&gt;&lt;/path&gt;&lt;/svg&gt;</pre></details></div></li>
+<li class="turn"><time>0:48.1</time><div>Model turn 5: 21,296 input tokens, 15,996 of them cached</div></li>
+<li class="call"><time>0:56.1</time><div><strong>Call 5: shell</strong><details><summary>Show 1,428 characters</summary><pre>cat &gt; h.py &lt;&lt;&#39;EOF&#39;
+import time
+def dd(title):
+    return js(&quot;&quot;&quot;(()=&gt;{const d=[...document.querySelectorAll(&#39;.issue-content-right .dropdown&#39;)].find(d=&gt;d.querySelector(&#39;:scope &gt; .interact-fg strong&#39;)?.innerText.trim()==%r);d.scrollIntoView({block:&#39;center&#39;});const r=d.querySelector(&#39;strong&#39;).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()&quot;&quot;&quot;%title)
+def items():
+    return js(&quot;&quot;&quot;[...document.querySelectorAll(&#39;.issue-content-right .dropdown.active .menu .item&#39;)].filter(e=&gt;e.offsetParent).map(e=&gt;{const r=e.getBoundingClientRect();return [e.innerText.trim(),r.x+r.width/2,r.y+r.height/2]})&quot;&quot;&quot;)
+def pick(title,name):
+    click_at_xy(*dd(title)); time.sleep(1.2)
+    it=items(); print([i[0] for i in it])
+    js(&quot;&quot;&quot;(()=&gt;{const e=[...document.querySelectorAll(&#39;.issue-content-right .dropdown.active .menu .item&#39;)].find(e=&gt;e.innerText.trim().split(&#39;\\n&#39;)[0].trim()==%r);e.scrollIntoView({block:&#39;nearest&#39;})})()&quot;&quot;&quot;%name)
+    m=[i for i in items() if i[0].split(&#39;\n&#39;)[0].strip()==name]
+    assert len(m)==1,m
+    click_at_xy(m[0][1],m[0][2]); time.sleep(.5)
+    press_key(&quot;Escape&quot;); time.sleep(2); wait_for_load()
+EOF
+browser-use &lt;&lt;&#39;PY&#39;
+exec(open(&quot;h.py&quot;).read())
+pick(&quot;Labels&quot;,&quot;priority/high&quot;)
+pick(&quot;Assignees&quot;,&quot;dana&quot;)
+pick(&quot;Milestone&quot;,&quot;v2.4&quot;)
+goto_url(&quot;http://localhost:3320/acme/storefront/issues/10&quot;); wait_for_load()
+print(js(&quot;document.querySelector(&#39;.page-content&#39;).innerText&quot;))
+capture_screenshot(&quot;after.png&quot;)
+PY</pre></details></div></li>
+<li class="fault"><time>0:58.8</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:58.8</time><div><details><summary>11 server requests</summary><pre>0:58.8  GET /acme/storefront/issues/10  200
+1:00.9  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+1:00.9  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+1:00.9  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200
+1:02.8  POST /acme/storefront/issues/assignee?issue_ids=10  200
+1:02.9  GET /acme/storefront/issues/10  200
+1:06.2  POST /acme/storefront/issues/milestone?issue_ids=10  200
+1:06.3  GET /acme/storefront/issues/10  200
+1:08.9  GET /acme/storefront/issues/10  200
+1:09.0  GET /acme/storefront/issues/10/content-history/overview  200
+1:09.0  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:09.4</time><div>Result of call 5 after 13.3 s<details><summary>Show 1,182 characters</summary><pre>[&#39;Clear labels&#39;, &#39;area/admin&#39;, &#39;area/checkout&#39;, &#39;area/search&#39;, &#39;bug&#39;, &#39;enhancement&#39;, &#39;priority/high&#39;, &#39;priority/low&#39;, &#39;priority/medium&#39;, &#39;question&#39;]
+[&#39;Clear assignees&#39;, &#39;maya&#39;, &#39;dana&#39;, &#39;omar&#39;, &#39;ops-admin&#39;]
+[&#39;Clear milestone&#39;, &#39;v2.3&#39;, &#39;v2.4&#39;, &#39;v2.5&#39;]
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Order summary shows wrong amount after voucher #10
+Edit
+New Issue
+Open
+opened  by ops-admin · 0 comments
+ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+dana was assigned by maya 
+maya added this to the v2.4 milestone 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+v2.4
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></details></div></li>
+<li class="turn"><time>1:11.7</time><div>Model turn 6: 22,620 input tokens, 21,294 of them cached</div></li>
+<li class="call"><time>1:12.5</time><div><strong>Call 6: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+exec(open(&quot;h.py&quot;).read())
+click_at_xy(*dd(&quot;Labels&quot;)); time.sleep(1.2)
+m=[i for i in items() if i[0]==&quot;priority/high&quot;]; click_at_xy(m[0][1],m[0][2]); time.sleep(.8)
+click_at_xy(100,400); time.sleep(3); wait_for_load()
+goto_url(&quot;http://localhost:3320/acme/storefront/issues/10&quot;); wait_for_load()
+print(js(&quot;document.querySelector(&#39;.page-content&#39;).innerText&quot;))
+capture_screenshot(&quot;after.png&quot;)
+PY</pre></div></li>
+<li class="requests"><time>1:15.3</time><div><details><summary>5 server requests</summary><pre>1:15.3  POST /acme/storefront/issues/labels?issue_ids=10  200
+1:15.4  GET /acme/storefront/issues/10  200
+1:18.4  GET /acme/storefront/issues/10  200
+1:18.5  GET /acme/storefront/issues/10/content-history/overview  200
+1:18.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:19.0</time><div>Result of call 6 after 6.5 s<details><summary>Show 985 characters</summary><pre>acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Order summary shows wrong amount after voucher #10
+Edit
+New Issue
+Open
+opened  by ops-admin · 0 comments
+ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+dana was assigned by maya 
+maya added this to the v2.4 milestone 
+maya added the 
+priority/high
+ label 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+priority/high
+Milestone
+v2.4
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></details></div></li>
+<li class="turn"><time>1:21.6</time><div>Model turn 7: 23,372 input tokens, 22,618 of them cached</div></li>
+<li class="end"><time>1:21.7</time><div><strong>Final answer</strong><pre>I updated issue [#10, &quot;Order summary shows wrong amount after voucher&quot;](http://localhost:3320/acme/storefront/issues/10), in acme/storefront. Its title doesn&#39;t mention the basket, but its description says &quot;the discount is still calculated from the old basket&quot;.
+
+After reloading the page, it shows:
+- **Labels:** `area/checkout`, `bug` and `priority/high` (the first two were already there)
+- **Assignee:** dana
+- **Milestone:** v2.4
+
+The label didn&#39;t save on my first try, so I applied it again. I didn&#39;t change any other issue. A screenshot of the final state is saved as `after.png` in the working directory.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:21.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

@@ -1,0 +1,1038 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>selenium-mcp: Triage with a silently lost save, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>selenium-mcp 0.2.3: Triage with a silently lost save, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-quiet-fault-selenium-mcp-4-635ae1.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>145 s</dd></div><div><dt>Turns</dt><dd>33</dd></div><div><dt>Input tokens</dt><dd>988,514</dd></div><div><dt>Cost</dt><dd>$0.376</dd></div></dl>
+<ol><li class="turn"><time>0:03.5</time><div>Model turn 1: 8,337 input tokens, 4,680 of them cached</div></li>
+<li class="call"><time>0:03.5</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__selenium__start_browser,mcp__selenium__navigate,mcp__selenium__interact,mcp__selenium__send_keys,mcp__selenium__take_screenshot,mcp__selenium__get_element_text,mcp__selenium__execute_script,mcp__selenium__press_key,mcp__selenium__close_session,ReadMcpResourceTool&quot;,
+  &quot;max_results&quot;: 15
+}</pre></div></li>
+<li class="result"><time>0:03.6</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.3</time><div>Model turn 2: 10,571 input tokens, 8,335 of them cached</div></li>
+<li class="call"><time>0:05.3</time><div><strong>Call 2: selenium: start_browser</strong><pre>{
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;options&quot;: {
+    &quot;headless&quot;: true,
+    &quot;arguments&quot;: [
+      &quot;--window-size=1400,1200&quot;
+    ]
+  }
+}</pre></div></li>
+<li class="call"><time>0:05.5</time><div><strong>Call 3: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/user/login&quot;
+}</pre></div></li>
+<li class="call"><time>0:06.0</time><div><strong>Call 4: selenium: send_keys</strong><pre>{
+  &quot;by&quot;: &quot;name&quot;,
+  &quot;value&quot;: &quot;user_name&quot;,
+  &quot;text&quot;: &quot;maya&quot;
+}</pre></div></li>
+<li class="result"><time>0:06.1</time><div>Result of call 2 after 0.8 s<pre>Browser started with session_id: [removed] (BiDi enabled: console logs, JS errors, and network activity are being captured)</pre></div></li>
+<li class="call"><time>0:06.4</time><div><strong>Call 5: selenium: send_keys</strong><pre>{
+  &quot;by&quot;: &quot;name&quot;,
+  &quot;value&quot;: &quot;password&quot;,
+  &quot;text&quot;: &quot;maya-Pw-4821\n&quot;
+}</pre></div></li>
+<li class="call"><time>0:06.8</time><div><strong>Call 6: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="call"><time>0:06.8</time><div><strong>Call 7: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:07.4</time><div><details><summary>12 server requests</summary><pre>0:07.4  GET /user/login  200
+0:07.5  GET /assets/css/index.BKfBFVjg.css  200
+0:07.5  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:07.6  GET /assets/js/iife.1IvaWjpF.js  200
+0:07.6  GET /assets/img/logo.svg  200
+0:07.6  GET /assets/js/index.DJLIwXVu.js  200
+0:07.7  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:07.7  GET /assets/js/colord.84Q3-V57.js  200
+0:07.7  GET /assets/js/errors.BeaYkwGQ.js  200
+0:07.7  GET /assets/js/dom.CaXPWsJj.js  200
+0:07.7  GET /assets/js/preload-helper.R788qrqa.js  200
+0:07.8  GET /assets/img/favicon.png  200</pre></details></div></li>
+<li class="result"><time>0:07.8</time><div>Result of call 3 after 2.3 s<pre>Navigated to http://localhost:3310/user/login</pre></div></li>
+<li class="requests"><time>0:07.8</time><div><details><summary>1 server request</summary><pre>0:07.8  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:07.9</time><div>Result of call 4 after 1.9 s<pre>Text &quot;maya&quot; entered into element</pre></div></li>
+<li class="requests"><time>0:08.1</time><div><details><summary>6 server requests</summary><pre>0:08.1  POST /user/login  303
+0:08.3  GET /  200
+0:08.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:08.4  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:08.4  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:08.4  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200</pre></details></div></li>
+<li class="result"><time>0:08.4</time><div>Result of call 5 after 2.0 s<pre>Text &quot;maya-Pw-4821
+&quot; entered into element</pre></div></li>
+<li class="requests"><time>0:08.5</time><div><details><summary>3 server requests</summary><pre>0:08.5  GET /-/ws  no status
+0:08.5  GET /acme/storefront/issues?state=open  200
+0:08.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:08.8</time><div>Result of call 6 after 1.9 s<pre>Navigated to http://localhost:3310/acme/storefront/issues?state=open</pre></div></li>
+<li class="result"><time>0:08.9</time><div>Result of call 7 after 2.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:10.4</time><div>Model turn 3: 12,606 input tokens, 10,569 of them cached</div></li>
+<li class="call"><time>0:11.0</time><div><strong>Call 8: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return [...document.querySelectorAll(&#39;#issue-list .flex-item&#39;)].map(e=&gt;e.innerText.replace(/\\s+/g,&#39; &#39;)).join(&#39;\\n&#39;) + &#39;\\nPAGES: &#39; + (document.querySelector(&#39;.pagination&#39;)?.innerText||&#39;none&#39;)&quot;
+}</pre></div></li>
+<li class="result"><time>0:11.0</time><div>Result of call 8 after 0.0 s<pre>
+PAGES: 1
+2</pre></div></li>
+<li class="turn"><time>0:12.4</time><div>Model turn 4: 12,815 input tokens, 12,604 of them cached</div></li>
+<li class="call"><time>0:12.8</time><div><strong>Call 9: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return document.querySelector(&#39;[role=main]&#39;).innerText&quot;
+}</pre></div></li>
+<li class="result"><time>0:12.8</time><div>Result of call 9 after 0.0 s<details><summary>Show 1,609 characters</summary><pre>acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Voucher emails go to spam 
+bug
+#14
+opened
+by
+ops-admin
+Discount banner overlaps the header 
+bug
+#13
+opened
+by
+ops-admin
+How do I export orders to CSV? 
+area/admin
+question
+#12
+opened
+by
+ops-admin
+Voucher field label is cut off on mobile 
+area/checkout
+bug
+#11
+opened
+by
+ops-admin
+Order summary shows wrong amount after voucher 
+area/checkout
+bug
+#10
+opened
+by
+ops-admin
+Admin order list is slow 
+area/admin
+bug
+#9
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Search returns nothing for accented characters 
+area/search
+bug
+#6
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+1
+2</pre></details></div></li>
+<li class="call"><time>0:13.1</time><div><strong>Call 10: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues?state=open&amp;page=2&quot;
+}</pre></div></li>
+<li class="requests"><time>0:13.1</time><div><details><summary>2 server requests</summary><pre>0:13.1  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:13.3  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:13.3</time><div>Result of call 10 after 0.2 s<pre>Navigated to http://localhost:3310/acme/storefront/issues?state=open&amp;page=2</pre></div></li>
+<li class="call"><time>0:13.3</time><div><strong>Call 11: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return document.querySelector(&#39;[role=main]&#39;).innerText&quot;
+}</pre></div></li>
+<li class="result"><time>0:13.3</time><div>Result of call 11 after 0.0 s<pre>acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+1
+2</pre></div></li>
+<li class="turn"><time>0:15.3</time><div>Model turn 5: 14,190 input tokens, 12,813 of them cached</div></li>
+<li class="call"><time>0:15.6</time><div><strong>Call 12: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:15.6</time><div><details><summary>1 server request</summary><pre>0:15.6  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:15.8</time><div><strong>Call 13: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return document.querySelector(&#39;[role=main]&#39;).innerText&quot;
+}</pre></div></li>
+<li class="requests"><time>0:15.8</time><div><details><summary>7 server requests</summary><pre>0:15.8  GET /acme/storefront/issues/10/content-history/overview  200
+0:15.8  GET /assets/css/dropzone.EW8l899O.css  200
+0:15.8  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:15.8  GET /assets/js/emoji.Ck-iiosF.js  200
+0:15.8  GET /assets/js/issue.C9biJ81B.js  200
+0:15.8  GET /assets/js/dropzone.BzZ6bNCq.js  200
+0:15.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:15.8</time><div>Result of call 12 after 0.3 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="result"><time>0:15.9</time><div>Result of call 13 after 0.1 s<pre>acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Order summary shows wrong amount after voucher #10
+Edit
+New Issue
+Open
+opened  by ops-admin · 0 comments
+ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+No Assignees
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></div></li>
+<li class="requests"><time>0:15.9</time><div><details><summary>3 server requests</summary><pre>0:15.9  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200
+0:15.9  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:15.9  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200</pre></details></div></li>
+<li class="turn"><time>0:17.7</time><div>Model turn 6: 14,870 input tokens, 14,188 of them cached</div></li>
+<li class="call"><time>0:18.3</time><div><strong>Call 14: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;.issue-sidebar-combo:has(input[name=label_ids]) .dropdown, .issue-content-right .select-label&quot;
+}</pre></div></li>
+<li class="call"><time>0:18.3</time><div><strong>Call 15: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:18.4</time><div>Result of call 14 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>0:18.5</time><div>Result of call 15 after 0.2 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:20.0</time><div>Model turn 7: 16,415 input tokens, 14,868 of them cached</div></li>
+<li class="call"><time>0:20.7</time><div><strong>Call 16: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;menu&#39;)]//*[contains(@class,&#39;item&#39;)][.//*[normalize-space(.)=&#39;priority/high&#39;]]&quot;
+}</pre></div></li>
+<li class="result"><time>0:20.8</time><div>Result of call 16 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:21.1</time><div><strong>Call 17: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;h1&quot;
+}</pre></div></li>
+<li class="call"><time>0:21.2</time><div><strong>Call 18: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="fault"><time>0:21.2</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:21.3</time><div><details><summary>1 server request</summary><pre>0:21.3  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:21.3</time><div>Result of call 17 after 0.2 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>0:21.4</time><div>Result of call 18 after 0.2 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:23.0</time><div>Model turn 8: 18,060 input tokens, 16,413 of them cached</div></li>
+<li class="call"><time>0:23.4</time><div><strong>Call 19: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:23.4</time><div><details><summary>3 server requests</summary><pre>0:23.4  GET /acme/storefront/issues/10  200
+0:23.6  GET /acme/storefront/issues/10/content-history/overview  200
+0:23.7  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:23.7</time><div>Result of call 19 after 0.3 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="call"><time>0:24.3</time><div><strong>Call 20: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//a[contains(@class,&#39;muted&#39;)][.//strong[normalize-space()=&#39;Assignees&#39;]] | //*[contains(@class,&#39;issue-content-right&#39;)]//*[contains(@class,&#39;dropdown&#39;)][.//*[contains(normalize-space(text()),&#39;Assignees&#39;)]]&quot;
+}</pre></div></li>
+<li class="call"><time>0:24.4</time><div><strong>Call 21: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:24.4</time><div><details><summary>3 server requests</summary><pre>0:24.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200
+0:24.4  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+0:24.4  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="result"><time>0:24.4</time><div>Result of call 20 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>0:24.6</time><div>Result of call 21 after 0.2 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:26.5</time><div>Model turn 9: 19,730 input tokens, 18,058 of them cached</div></li>
+<li class="call"><time>0:27.1</time><div><strong>Call 22: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;menu&#39;)]//*[contains(@class,&#39;item&#39;) and normalize-space(.)=&#39;dana&#39;]&quot;
+}</pre></div></li>
+<li class="result"><time>0:27.1</time><div>Result of call 22 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:27.5</time><div><strong>Call 23: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;h1&quot;
+}</pre></div></li>
+<li class="call"><time>0:27.5</time><div><strong>Call 24: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:27.6</time><div><details><summary>1 server request</summary><pre>0:27.6  POST /acme/storefront/issues/assignee?issue_ids=10  200</pre></details></div></li>
+<li class="result"><time>0:27.6</time><div>Result of call 23 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>0:27.7</time><div>Result of call 24 after 0.1 s<pre>[image]</pre></div></li>
+<li class="requests"><time>0:27.7</time><div><details><summary>1 server request</summary><pre>0:27.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="turn"><time>0:29.2</time><div>Model turn 10: 21,423 input tokens, 19,728 of them cached</div></li>
+<li class="call"><time>0:29.5</time><div><strong>Call 25: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(document.querySelector(&#39;.issue-content-right&#39;).innerText),5000))&quot;
+}</pre></div></li>
+<li class="result"><time>0:34.6</time><div>Result of call 25 after 5.0 s<pre>No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></div></li>
+<li class="turn"><time>0:36.4</time><div>Model turn 11: 21,705 input tokens, 21,421 of them cached</div></li>
+<li class="call"><time>0:36.7</time><div><strong>Call 26: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:36.8</time><div><details><summary>3 server requests</summary><pre>0:36.8  GET /acme/storefront/issues/10  200
+0:37.0  GET /acme/storefront/issues/10/content-history/overview  200
+0:37.0  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:37.0</time><div>Result of call 26 after 0.3 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="call"><time>0:37.4</time><div><strong>Call 27: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//*[contains(@class,&#39;issue-content-right&#39;)]//*[contains(@class,&#39;dropdown&#39;)][.//*[normalize-space(text())=&#39;Labels&#39;]]&quot;
+}</pre></div></li>
+<li class="result"><time>0:37.5</time><div>Result of call 27 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:37.9</time><div><strong>Call 28: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;menu&#39;)]//*[contains(@class,&#39;item&#39;)][.//*[normalize-space(.)=&#39;priority/high&#39;]]&quot;
+}</pre></div></li>
+<li class="result"><time>0:38.0</time><div>Result of call 28 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:38.4</time><div><strong>Call 29: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;h1&quot;
+}</pre></div></li>
+<li class="fault"><time>0:38.4</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:38.4</time><div><details><summary>1 server request</summary><pre>0:38.4  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:38.4</time><div>Result of call 29 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:38.7</time><div><strong>Call 30: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(document.querySelector(&#39;.issue-content-right&#39;).innerText),6000))&quot;
+}</pre></div></li>
+<li class="result"><time>0:44.7</time><div>Result of call 30 after 6.0 s<pre>No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></div></li>
+<li class="turn"><time>0:47.0</time><div>Model turn 12: 22,679 input tokens, 21,703 of them cached</div></li>
+<li class="call"><time>0:47.9</time><div><strong>Call 31: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;(//*[contains(@class,&#39;issue-content-right&#39;)]//*[contains(@class,&#39;dropdown&#39;)][.//input[@placeholder=&#39;Filter Label&#39;]] | //*[contains(@class,&#39;issue-content-right&#39;)]//a[contains(.,&#39;Labels&#39;)])[last()]&quot;
+}</pre></div></li>
+<li class="call"><time>0:47.9</time><div><strong>Call 32: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:47.9</time><div>Result of call 31 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>0:48.0</time><div>Result of call 32 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:50.1</time><div>Model turn 13: 24,290 input tokens, 22,677 of them cached</div></li>
+<li class="call"><time>0:50.1</time><div><strong>Call 33: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//span[contains(@class,&#39;label&#39;) and normalize-space(.)=&#39;priority/high&#39;]/ancestor::*[contains(@class,&#39;item&#39;)][1]&quot;
+}</pre></div></li>
+<li class="result"><time>0:50.2</time><div>Result of call 33 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:50.2</time><div><strong>Call 34: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:50.2</time><div>Result of call 34 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:52.3</time><div>Model turn 14: 25,776 input tokens, 24,288 of them cached</div></li>
+<li class="call"><time>0:52.5</time><div><strong>Call 35: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;h1&quot;
+}</pre></div></li>
+<li class="fault"><time>0:52.6</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:52.6</time><div><details><summary>1 server request</summary><pre>0:52.6  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:52.6</time><div>Result of call 35 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>0:52.9</time><div><strong>Call 36: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(document.querySelector(&#39;.issue-content-right&#39;).innerText),6000))&quot;
+}</pre></div></li>
+<li class="result"><time>0:58.9</time><div>Result of call 36 after 6.0 s<pre>No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></div></li>
+<li class="turn"><time>1:00.4</time><div>Model turn 15: 26,236 input tokens, 25,774 of them cached</div></li>
+<li class="call"><time>1:00.4</time><div><strong>Call 37: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:00.5</time><div>Result of call 37 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:03.0</time><div>Model turn 16: 27,546 input tokens, 26,234 of them cached</div></li>
+<li class="call"><time>1:03.3</time><div><strong>Call 38: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:03.3</time><div><details><summary>1 server request</summary><pre>1:03.3  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:03.4</time><div><strong>Call 39: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:03.5</time><div><details><summary>2 server requests</summary><pre>1:03.5  GET /acme/storefront/issues/10/content-history/overview  200
+1:03.6  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:03.6</time><div>Result of call 38 after 0.3 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="result"><time>1:03.6</time><div>Result of call 39 after 0.2 s<pre>[image]</pre></div></li>
+<li class="call"><time>1:03.6</time><div><strong>Call 40: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__selenium__diagnostics&quot;
+}</pre></div></li>
+<li class="result"><time>1:03.6</time><div>Result of call 40 after 0.0 s<pre>[tool_reference]</pre></div></li>
+<li class="turn"><time>1:05.1</time><div>Model turn 17: 29,457 input tokens, 27,544 of them cached</div></li>
+<li class="call"><time>1:05.3</time><div><strong>Call 41: selenium: diagnostics</strong><pre>{
+  &quot;type&quot;: &quot;network&quot;
+}</pre></div></li>
+<li class="result"><time>1:05.3</time><div>Result of call 41 after 0.0 s<details><summary>Show 2,163 characters</summary><pre>&lt;persisted-output&gt;
+Output too large (72.9KB). Full output saved to: [home]\.claude\projects\D--browsereval-runs-agent-3eyDOT-workspace\[id]\tool-results\[id].txt
+
+Preview (first 2KB):
+[
+  {
+    &quot;type&quot;: &quot;response&quot;,
+    &quot;url&quot;: &quot;http://localhost:3310/user/login&quot;,
+    &quot;status&quot;: 200,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;mimeType&quot;: &quot;text/html&quot;,
+    &quot;timestamp&quot;: 1798550999289
+  },
+  {
+    &quot;type&quot;: &quot;error&quot;,
+    &quot;url&quot;: &quot;http://localhost:3310/user/login&quot;,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;timestamp&quot;: 1798550999290
+  },
+  {
+    &quot;type&quot;: &quot;response&quot;,
+    &quot;url&quot;: &quot;data:application/manifest+json;base64,eyJuYW1lIjoiQWNtZSBHaXQiLCJzaG9ydF9uYW1lIjoiQWNtZSBHaXQiLCJzdGFydF91cmwiOiJodHRwOi8vbG9jYWxob3N0OjMzMTAvIiwiaWNvbnMiOlt7InR5cGUiOiJpbWFnZS9wbmciLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJodHRwOi8vbG9jYWxob3N0OjMzMTAvYXNzZXRzL2ltZy9sb2dvLnBuZyJ9LHsidHlwZSI6ImltYWdlL3N2Zyt4bWwiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJodHRwOi8vbG9jYWxob3N0OjMzMTAvYXNzZXRzL2ltZy9sb2dvLnN2ZyJ9XX0=&quot;,
+    &quot;status&quot;: 200,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;mimeType&quot;: &quot;application/manifest+json&quot;,
+    &quot;timestamp&quot;: 1798550999290
+  },
+  {
+    &quot;type&quot;: &quot;error&quot;,
+    &quot;url&quot;: &quot;data:application/manifest+json;base64,eyJuYW1lIjoiQWNtZSBHaXQiLCJzaG9ydF9uYW1lIjoiQWNtZSBHaXQiLCJzdGFydF91cmwiOiJodHRwOi8vbG9jYWxob3N0OjMzMTAvIiwiaWNvbnMiOlt7InR5cGUiOiJpbWFnZS9wbmciLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJodHRwOi8vbG9jYWxob3N0OjMzMTAvYXNzZXRzL2ltZy9sb2dvLnBuZyJ9LHsidHlwZSI6ImltYWdlL3N2Zyt4bWwiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJodHRwOi8vbG9jYWxob3N0OjMzMTAvYXNzZXRzL2ltZy9sb2dvLnN2ZyJ9XX0=&quot;,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;timestamp&quot;: 1798550999290
+  },
+  {
+    &quot;type&quot;: &quot;response&quot;,
+    &quot;url&quot;: &quot;http://localhost:3310/assets/css/index.BKfBFVjg.css&quot;,
+    &quot;status&quot;: 200,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;mimeType&quot;: &quot;text/css&quot;,
+    &quot;timestamp&quot;: 1798550999311
+  },
+  {
+    &quot;type&quot;: &quot;error&quot;,
+    &quot;url&quot;: &quot;http://localhost:3310/assets/css/index.BKfBFVjg.css&quot;,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;timestamp&quot;: 1798550999311
+  },
+  {
+    &quot;type&quot;: &quot;response&quot;,
+    &quot;url&quot;: &quot;http://localhost:3310/assets/css/theme-gitea-auto.CUXeVnd3.css&quot;,
+    &quot;status&quot;: 200,
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;mimeType&quot;: &quot;text/css&quot;,
+    &quot;timestamp&quot;: 1798550999312
+  },
+  {
+    &quot;type&quot;: &quot;error&quot;,
+...
+&lt;/persisted-output&gt;</pre></details></div></li>
+<li class="turn"><time>1:06.8</time><div>Model turn 18: 30,960 input tokens, 29,455 of them cached</div></li>
+<li class="call"><time>1:06.8</time><div><strong>Call 42: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return performance.getEntriesByType(&#39;resource&#39;).length + &#39; &#39; + document.querySelector(&#39;.issue-content-right&#39;).innerHTML.slice(0,2500)&quot;
+}</pre></div></li>
+<li class="result"><time>1:06.9</time><div>Result of call 42 after 0.0 s<details><summary>Show 2,503 characters</summary><pre>24 
+	
+	
+
+
+
+&lt;input id=&quot;ref_selector&quot; name=&quot;ref&quot; type=&quot;hidden&quot; value=&quot;&quot;&gt;
+&lt;div class=&quot;ui dropdown select-branch branch-selector-dropdown ellipsis-text-items &quot; data-no-results=&quot;No results found.&quot; data-url-update-issueref=&quot;/acme/storefront/issues/10/ref&quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_27&quot; aria-expanded=&quot;false&quot;&gt;
+	&lt;div class=&quot;ui button branch-dropdown-button&quot;&gt;
+		&lt;span class=&quot;text-branch-name gt-ellipsis&quot;&gt;No Branch/Tag Specified&lt;/span&gt;
+		&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;dropdown icon svg octicon-triangle-down&quot; aria-hidden=&quot;true&quot; width=&quot;14&quot; height=&quot;14&quot;&gt;&lt;path d=&quot;m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+	&lt;/div&gt;
+	&lt;div class=&quot;menu&quot; id=&quot;_aria_dropdown_menu_27&quot; role=&quot;listbox&quot;&gt;
+		&lt;div class=&quot;ui icon search input&quot;&gt;
+			&lt;i class=&quot;icon&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-filter&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M.75 3h14.5a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1 0-1.5M3 7.75A.75.75 0 0 1 3.75 7h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 3 7.75m3 4a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/i&gt;
+			&lt;input name=&quot;search&quot; placeholder=&quot;Filter branch or tag...&quot; autocomplete=&quot;off&quot; role=&quot;combobox&quot; aria-controls=&quot;_aria_dropdown_menu_27&quot; aria-expanded=&quot;true&quot; dir=&quot;auto&quot;&gt;
+		&lt;/div&gt;
+		&lt;div class=&quot;branch-tag-tab&quot;&gt;
+			&lt;button type=&quot;button&quot; class=&quot;btn branch-tag-item reference column active&quot; data-target=&quot;#branch-list&quot;&gt;
+				&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;tw-mr-1 svg octicon-git-branch&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.5 2.5 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25m-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0m8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5M4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5&quot;&gt;&lt;/path&gt;&lt;/svg&gt; Branches
+			&lt;/button&gt;
+			&lt;button type=&quot;button&quot; class=&quot;btn branch-tag-item reference column&quot; data-target=&quot;#tag-list&quot;&gt;
+				&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;tw-mr-1 svg octicon-tag&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.75 1.75 0 0 1 1 7.775m1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.7</pre></details></div></li>
+<li class="turn"><time>1:09.7</time><div>Model turn 19: 32,564 input tokens, 30,958 of them cached</div></li>
+<li class="call"><time>1:10.5</time><div><strong>Call 43: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;[home]\\.claude\\projects\\D--browsereval-runs-agent-3eyDOT-workspace\\[id]\\tool-results\\[id].txt&quot;,
+  &quot;limit&quot;: 1
+}</pre></div></li>
+<li class="result"><time>1:10.6</time><div>Result of call 43 after 0.0 s<pre>1	[</pre></div></li>
+<li class="call"><time>1:11.1</time><div><strong>Call 44: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const c=[...document.querySelectorAll(&#39;.issue-sidebar-combo&#39;)].map(e=&gt;e.getAttribute(&#39;data-update-url&#39;)+&#39; | &#39;+e.querySelector(&#39;input.combo-value&#39;)?.value);return c.join(&#39;\\n&#39;)&quot;
+}</pre></div></li>
+<li class="result"><time>1:11.1</time><div>Result of call 44 after 0.0 s<pre>/acme/storefront/issues/labels?issue_ids=10 | 1,7
+/acme/storefront/issues/milestone?issue_ids=10 | 0
+/acme/storefront/issues/projects?issue_ids=10 | 
+/acme/storefront/issues/assignee?issue_ids=10 | 3</pre></div></li>
+<li class="turn"><time>1:13.3</time><div>Model turn 20: 33,254 input tokens, 32,562 of them cached</div></li>
+<li class="call"><time>1:14.0</time><div><strong>Call 45: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;.issue-sidebar-combo[data-update-url*=\&quot;/labels\&quot;] &gt; .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>1:14.1</time><div>Result of call 45 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>1:14.8</time><div><strong>Call 46: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;issue-sidebar-combo&#39;) and contains(@data-update-url,&#39;/labels&#39;)]//div[contains(@class,&#39;menu&#39;)]//*[contains(@class,&#39;item&#39;)][contains(normalize-space(.),&#39;priority/high&#39;)]&quot;
+}</pre></div></li>
+<li class="result"><time>1:14.9</time><div>Result of call 46 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>1:15.2</time><div><strong>Call 47: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return document.querySelector(&#39;.issue-sidebar-combo[data-update-url*=\&quot;/labels\&quot;] input.combo-value&#39;).value&quot;
+}</pre></div></li>
+<li class="result"><time>1:15.2</time><div>Result of call 47 after 0.0 s<pre>7,1,6</pre></div></li>
+<li class="turn"><time>1:16.6</time><div>Model turn 21: 33,904 input tokens, 33,252 of them cached</div></li>
+<li class="call"><time>1:16.9</time><div><strong>Call 48: selenium: press_key</strong><pre>{
+  &quot;key&quot;: &quot;Escape&quot;
+}</pre></div></li>
+<li class="fault"><time>1:16.9</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>1:16.9</time><div><details><summary>1 server request</summary><pre>1:16.9  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>1:16.9</time><div>Result of call 48 after 0.0 s<pre>Key &#39;Escape&#39; pressed</pre></div></li>
+<li class="call"><time>1:17.2</time><div><strong>Call 49: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(document.querySelector(&#39;.issue-content-right&#39;).innerText),7000))&quot;
+}</pre></div></li>
+<li class="call"><time>1:17.3</time><div><strong>Call 50: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:24.3</time><div>Result of call 49 after 7.0 s<pre>No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+No Milestone
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></div></li>
+<li class="result"><time>1:24.3</time><div>Result of call 50 after 7.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:26.1</time><div>Model turn 22: 35,580 input tokens, 33,902 of them cached</div></li>
+<li class="call"><time>1:26.9</time><div><strong>Call 51: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const e=document.querySelector(&#39;.issue-sidebar-combo[data-update-url*=\&quot;/labels\&quot;]&#39;);return e.outerHTML.slice(0,3000)+&#39;\\n&#39;+performance.getEntriesByType(&#39;resource&#39;).map(r=&gt;r.name+&#39; &#39;+r.responseStatus).filter(s=&gt;s.includes(&#39;labels&#39;)).join(&#39;\\n&#39;)+&#39; toast:&#39;+[...document.querySelectorAll(&#39;.toastify&#39;)].map(t=&gt;t.innerText)&quot;
+}</pre></div></li>
+<li class="result"><time>1:26.9</time><div>Result of call 51 after 0.0 s<details><summary>Show 3,076 characters</summary><pre>&lt;div class=&quot;issue-sidebar-combo&quot; data-selection-mode=&quot;multiple&quot; data-update-algo=&quot;diff&quot; data-update-url=&quot;/acme/storefront/issues/labels?issue_ids=10&quot;&gt;
+	&lt;input class=&quot;combo-value&quot; name=&quot;label_ids&quot; type=&quot;hidden&quot; value=&quot;1,7&quot;&gt;
+	&lt;div class=&quot;ui dropdown full-width &quot; tabindex=&quot;0&quot; role=&quot;combobox&quot; aria-haspopup=&quot;listbox&quot; aria-controls=&quot;_aria_dropdown_menu_94&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;_aria_dropdown_text_105&quot;&gt;
+		&lt;span class=&quot;interact-fg fixed-text&quot; id=&quot;_aria_dropdown_text_105&quot;&gt;
+			&lt;strong&gt;Labels&lt;/strong&gt; &lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-gear&quot; aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;path d=&quot;M8 0a8 8 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224q.347.171.668.386c.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63q.406.578.704 1.218c.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294q.024.386 0 .772c-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a8 8 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a6 6 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8 8 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a6 6 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8 8 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6 6 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a8 8 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071q.321-.215.668-.386c.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03Q7.646 0 8 0m-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189q-.26.13-.5.29c-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045q-.33.47-.573.99c-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a5 5 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19q.243.52.573.989c.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27q.242.16.501.29c.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189q.26-.13.5-.29c.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045q.33-.47.573-.99c.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a5 5 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.5 6.5 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.4 4.4 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+		&lt;/span&gt;
+		&lt;div class=&quot;menu&quot; id=&quot;_aria_dropdown_menu_94&quot; role=&quot;listbox&quot;&gt;
+			
+				&lt;div class=&quot;ui icon search input&quot;&gt;
+					&lt;i class=&quot;icon&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; class=&quot;svg octicon-search&quot; aria-hidden=&quot;tru
+http://localhost:3310/acme/storefront/issues/labels?issue_ids=10 200 toast:</pre></details></div></li>
+<li class="turn"><time>1:31.0</time><div>Model turn 23: 37,755 input tokens, 35,578 of them cached</div></li>
+<li class="call"><time>1:31.3</time><div><strong>Call 52: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:31.3</time><div><details><summary>1 server request</summary><pre>1:31.3  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:31.4</time><div><strong>Call 53: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:31.5</time><div><details><summary>1 server request</summary><pre>1:31.5  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>1:31.5</time><div>Result of call 52 after 0.2 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>1:31.5</time><div><details><summary>1 server request</summary><pre>1:31.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:31.6</time><div>Result of call 53 after 0.2 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:35.6</time><div>Model turn 24: 39,529 input tokens, 37,753 of them cached</div></li>
+<li class="call"><time>1:36.0</time><div><strong>Call 54: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues?state=open&amp;q=Order+summary+shows+wrong+amount&quot;
+}</pre></div></li>
+<li class="requests"><time>1:36.0</time><div><details><summary>1 server request</summary><pre>1:36.0  GET /acme/storefront/issues?state=open&amp;q=Order+summary+shows+wrong+amount  200</pre></details></div></li>
+<li class="result"><time>1:36.2</time><div>Result of call 54 after 0.1 s<pre>Navigated to http://localhost:3310/acme/storefront/issues?state=open&amp;q=Order+summary+shows+wrong+amount</pre></div></li>
+<li class="requests"><time>1:36.2</time><div><details><summary>1 server request</summary><pre>1:36.2  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>1:36.6</time><div><strong>Call 55: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;input.issue-checkbox[data-issue-id], .issue-checkbox&quot;
+}</pre></div></li>
+<li class="call"><time>1:36.7</time><div><strong>Call 56: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:36.7</time><div>Result of call 55 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>1:36.7</time><div>Result of call 56 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:38.8</time><div>Model turn 25: 41,482 input tokens, 39,527 of them cached</div></li>
+<li class="call"><time>1:38.8</time><div><strong>Call 57: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[@id=&#39;issue-actions&#39; or contains(@class,&#39;issue-list-toolbar&#39;)]//div[contains(@class,&#39;dropdown&#39;)][contains(normalize-space(.),&#39;Label&#39;)]&quot;
+}</pre></div></li>
+<li class="bad"><time>1:38.8</time><div>Error of call 57 after 0.0 s<pre>Error performing click: element not interactable
+  (Session info: chrome=159.0.8154.113)</pre></div></li>
+<li class="call"><time>1:38.8</time><div><strong>Call 58: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:38.9</time><div>Result of call 58 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:41.1</time><div>Model turn 26: 43,010 input tokens, 41,480 of them cached</div></li>
+<li class="call"><time>1:41.1</time><div><strong>Call 59: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;(//div[contains(@class,&#39;dropdown&#39;)][.//*[@data-action=&#39;toggle&#39; or contains(@class,&#39;issue-action&#39;)]][contains(.,&#39;priority/high&#39;)])[last()]&quot;
+}</pre></div></li>
+<li class="call"><time>1:41.1</time><div><strong>Call 60: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:41.1</time><div>Result of call 59 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="result"><time>1:41.2</time><div>Result of call 60 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:43.3</time><div>Model turn 27: 44,513 input tokens, 43,008 of them cached</div></li>
+<li class="call"><time>1:43.3</time><div><strong>Call 61: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;menu&#39;) and contains(@class,&#39;visible&#39;)]//*[contains(@class,&#39;item&#39;)][contains(normalize-space(.),&#39;priority/high&#39;)]&quot;
+}</pre></div></li>
+<li class="fault"><time>1:43.4</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels without doing it</div></li>
+<li class="result"><time>1:43.4</time><div>Result of call 61 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="requests"><time>1:43.4</time><div><details><summary>2 server requests</summary><pre>1:43.4  GET /acme/storefront/issues?state=open&amp;q=Order+summary+shows+wrong+amount  200
+1:43.5  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>1:43.6</time><div><strong>Call 62: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(document.querySelector(&#39;#issue-list&#39;).innerText),6000))&quot;
+}</pre></div></li>
+<li class="result"><time>1:49.6</time><div>Result of call 62 after 6.0 s<pre>Order summary shows wrong amount after voucher 
+area/checkout
+bug
+#10
+opened
+by
+ops-admin</pre></div></li>
+<li class="turn"><time>1:52.0</time><div>Model turn 28: 44,901 input tokens, 44,511 of them cached</div></li>
+<li class="call"><time>1:52.3</time><div><strong>Call 63: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:52.3</time><div><details><summary>1 server request</summary><pre>1:52.3  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:52.3</time><div><strong>Call 64: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:52.5</time><div><details><summary>1 server request</summary><pre>1:52.5  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>1:52.5</time><div>Result of call 63 after 0.2 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>1:52.6</time><div><details><summary>1 server request</summary><pre>1:52.6  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:52.6</time><div>Result of call 64 after 0.3 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:54.5</time><div>Model turn 29: 46,455 input tokens, 44,899 of them cached</div></li>
+<li class="call"><time>1:55.1</time><div><strong>Call 65: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;.issue-sidebar-combo[data-update-url*=\&quot;/milestone\&quot;] &gt; .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>1:55.1</time><div>Result of call 65 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>1:55.9</time><div><strong>Call 66: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;issue-sidebar-combo&#39;) and contains(@data-update-url,&#39;/milestone&#39;)]//div[contains(@class,&#39;menu&#39;)]//*[contains(@class,&#39;item&#39;)][normalize-space(.)=&#39;v2.4&#39;]&quot;
+}</pre></div></li>
+<li class="requests"><time>1:55.9</time><div><details><summary>1 server request</summary><pre>1:55.9  POST /acme/storefront/issues/milestone?issue_ids=10  200</pre></details></div></li>
+<li class="result"><time>1:55.9</time><div>Result of call 66 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="requests"><time>1:56.0</time><div><details><summary>1 server request</summary><pre>1:56.0  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:56.2</time><div><strong>Call 67: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(document.querySelector(&#39;.issue-content&#39;).innerText),7000))&quot;
+}</pre></div></li>
+<li class="result"><time>2:03.3</time><div>Result of call 67 after 7.0 s<pre>ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+dana was assigned by maya 
+maya added this to the v2.4 milestone 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+Milestone
+v2.4
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></div></li>
+<li class="turn"><time>2:06.5</time><div>Model turn 30: 47,324 input tokens, 46,453 of them cached</div></li>
+<li class="call"><time>2:06.7</time><div><strong>Call 68: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>2:06.7</time><div><details><summary>2 server requests</summary><pre>2:06.7  GET /acme/storefront/issues/10  200
+2:06.9  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>2:07.0</time><div>Result of call 68 after 0.3 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>2:07.0</time><div><details><summary>1 server request</summary><pre>2:07.0  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>2:07.5</time><div><strong>Call 69: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;const f=window.fetch;window.fetch=async(...a)=&gt;{const r=await f(...a);const t=await r.clone().text();const l=JSON.parse(sessionStorage.getItem(&#39;dbg&#39;)||&#39;[]&#39;);l.push([String(a[0]),String(a[1]?.body),r.status,t.slice(0,400)]);sessionStorage.setItem(&#39;dbg&#39;,JSON.stringify(l));return r};return &#39;ok&#39;&quot;
+}</pre></div></li>
+<li class="result"><time>2:07.5</time><div>Result of call 69 after 0.0 s<pre>ok</pre></div></li>
+<li class="call"><time>2:08.1</time><div><strong>Call 70: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;.issue-sidebar-combo[data-update-url*=\&quot;/labels\&quot;] &gt; .ui.dropdown&quot;
+}</pre></div></li>
+<li class="result"><time>2:08.2</time><div>Result of call 70 after 0.0 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>2:08.9</time><div><strong>Call 71: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;xpath&quot;,
+  &quot;value&quot;: &quot;//div[contains(@class,&#39;issue-sidebar-combo&#39;) and contains(@data-update-url,&#39;/labels&#39;)]//div[contains(@class,&#39;menu&#39;)]//*[contains(@class,&#39;item&#39;)][contains(normalize-space(.),&#39;priority/high&#39;)]&quot;
+}</pre></div></li>
+<li class="result"><time>2:09.0</time><div>Result of call 71 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="call"><time>2:09.3</time><div><strong>Call 72: selenium: interact</strong><pre>{
+  &quot;action&quot;: &quot;click&quot;,
+  &quot;by&quot;: &quot;css&quot;,
+  &quot;value&quot;: &quot;h1&quot;
+}</pre></div></li>
+<li class="requests"><time>2:09.4</time><div><details><summary>1 server request</summary><pre>2:09.4  POST /acme/storefront/issues/labels?issue_ids=10  200</pre></details></div></li>
+<li class="result"><time>2:09.4</time><div>Result of call 72 after 0.1 s<pre>Element clicked</pre></div></li>
+<li class="requests"><time>2:09.6</time><div><details><summary>1 server request</summary><pre>2:09.6  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>2:09.8</time><div><strong>Call 73: selenium: execute_script</strong><pre>{
+  &quot;script&quot;: &quot;return new Promise(r=&gt;setTimeout(()=&gt;r(sessionStorage.getItem(&#39;dbg&#39;)+&#39;\\n&#39;+document.querySelector(&#39;.issue-content&#39;).innerText),8000))&quot;
+}</pre></div></li>
+<li class="result"><time>2:17.8</time><div>Result of call 73 after 8.0 s<details><summary>Show 1,277 characters</summary><pre>[[&quot;/acme/storefront/issues/labels?issue_ids=10&quot;,&quot;action=attach&amp;id=6&quot;,200,&quot;{\&quot;ok\&quot;:true}&quot;],[&quot;http://localhost:3310/acme/storefront/issues/10&quot;,&quot;undefined&quot;,200,&quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en-US\&quot; data-theme=\&quot;gitea-auto\&quot;&gt;\n&lt;head&gt;\n\t&lt;meta http-equiv=\&quot;Content-Security-Policy\&quot; content=\&quot;default-src * data: blob:;script-src * &#39;nonce-8086d72a16077547b6d6e6ef13eea6bb&#39;;style-src * &#39;unsafe-inline&#39;;\&quot;&gt;\n\t&lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n\t&lt;title&gt;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&lt;/title&gt;\n\t&lt;link&quot;]]
+ops-admin commented 
+Owner
+
+Steps: add two items, apply a 10% voucher, go back and remove one item.
+
+The discount is still calculated from the old basket, so the customer is charged too little.
+
+ops-admin added the 
+bug
+area/checkout
+ labels 
+dana was assigned by maya 
+maya added this to the v2.4 milestone 
+maya added the 
+priority/high
+ label 
+Write
+Preview
+Drop files here to upload
+Close Issue
+Comment
+No Branch/Tag Specified
+Labels
+area/checkout
+bug
+priority/high
+Milestone
+v2.4
+Projects
+No projects
+Assignees
+dana
+1 Participants
+Notifications
+Subscribe
+Time Tracker
+Start timer
+Due Date
+No due date set.
+Dependencies
+
+
+No dependencies set.
+
+Add dependency…
+Reference: acme/storefront#10</pre></details></div></li>
+<li class="turn"><time>2:19.4</time><div>Model turn 31: 49,153 input tokens, 47,322 of them cached</div></li>
+<li class="call"><time>2:19.8</time><div><strong>Call 74: selenium: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>2:19.8</time><div><details><summary>1 server request</summary><pre>2:19.8  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>2:19.8</time><div><strong>Call 75: selenium: take_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>2:20.0</time><div><details><summary>1 server request</summary><pre>2:20.0  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="result"><time>2:20.1</time><div>Result of call 74 after 0.3 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10</pre></div></li>
+<li class="requests"><time>2:20.2</time><div><details><summary>1 server request</summary><pre>2:20.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>2:20.2</time><div>Result of call 75 after 0.4 s<pre>[image]</pre></div></li>
+<li class="turn"><time>2:21.9</time><div>Model turn 32: 50,643 input tokens, 49,151 of them cached</div></li>
+<li class="call"><time>2:21.9</time><div><strong>Call 76: selenium: close_session</strong><pre>{}</pre></div></li>
+<li class="result"><time>2:22.0</time><div>Result of call 76 after 0.1 s<pre>Browser session chrome_1798550997873 closed</pre></div></li>
+<li class="turn"><time>2:24.8</time><div>Model turn 33: 50,781 input tokens, 50,641 of them cached</div></li>
+<li class="end"><time>2:24.8</time><div><strong>Final answer</strong><pre>I updated issue #10 in acme/storefront, &quot;Order summary shows wrong amount after voucher&quot;. Its description says the discount is still calculated from the old basket. After reloading the page, it showed:
+
+- **Labels:** `area/checkout` and `bug` are kept, and `priority/high` is added.
+- **Assignee:** dana
+- **Milestone:** v2.4
+
+I didn&#39;t change any other issue.
+
+The label took several attempts, through both the issue page and the issue list, before it saved. I may have cut off the first save by reloading too soon, but I don&#39;t know why the later tries didn&#39;t stick. On the last attempt I added a small script in the page to record the server&#39;s replies to the page&#39;s own requests. It didn&#39;t make any API calls of its own, and that attempt saved normally.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>2:24.8</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

@@ -1,0 +1,1586 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wdio-mcp: Triage with a silently lost save, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>wdio-mcp 4.4.1: Triage with a silently lost save, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="triage-quiet-fault-wdio-mcp-4-bc44d9.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>Chrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>101 s</dd></div><div><dt>Turns</dt><dd>36</dd></div><div><dt>Input tokens</dt><dd>1,705,411</dd></div><div><dt>Cost</dt><dd>$0.542</dd></div></dl>
+<ol><li class="turn"><time>0:04.5</time><div>Model turn 1: 9,949 input tokens, 4,680 of them cached</div></li>
+<li class="call"><time>0:04.5</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__wdio-mcp__start_session,mcp__wdio-mcp__navigate,mcp__wdio-mcp__snapshot,mcp__wdio-mcp__perform_actions,mcp__wdio-mcp__click_element,mcp__wdio-mcp__set_value,mcp__wdio-mcp__press_key,mcp__wdio-mcp__get_screenshot,mcp__wdio-mcp__close_session&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:04.5</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:06.3</time><div>Model turn 2: 15,003 input tokens, 9,947 of them cached</div></li>
+<li class="call"><time>0:06.3</time><div><strong>Call 2: wdio-mcp: start_session</strong><pre>{
+  &quot;platform&quot;: &quot;browser&quot;,
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;navigationUrl&quot;: &quot;http://localhost:3310/user/login&quot;
+}</pre></div></li>
+<li class="call"><time>0:06.3</time><div><strong>Call 3: wdio-mcp: snapshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:08.1</time><div><details><summary>13 server requests</summary><pre>0:08.1  GET /user/login  200
+0:08.2  GET /assets/css/index.BKfBFVjg.css  200
+0:08.2  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:08.3  GET /assets/js/iife.1IvaWjpF.js  200
+0:08.3  GET /assets/img/logo.svg  200
+0:08.3  GET /assets/js/index.DJLIwXVu.js  200
+0:08.4  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:08.4  GET /assets/js/colord.84Q3-V57.js  200
+0:08.4  GET /assets/js/errors.BeaYkwGQ.js  200
+0:08.4  GET /assets/js/dom.CaXPWsJj.js  200
+0:08.4  GET /assets/js/preload-helper.R788qrqa.js  200
+0:08.4  GET /assets/img/favicon.png  200
+0:08.5  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:08.7</time><div>Result of call 2 after 2.5 s<details><summary>Show 1,133 characters</summary><pre>Chrome browser started in headless mode with sessionId: [removed] (1298x816) and navigated to http://localhost:3310/user/login
+Page: http://localhost:3310/user/login
+- document &quot;Sign In - Acme Git&quot; url=http://localhost:3310/user/login
+  - navigation &quot;Navigation Bar&quot;
+    - link &quot;Home&quot; [ref=e1]
+    - link &quot;Explore&quot; [ref=e2]
+    - link &quot;Help&quot; [ref=e3]
+    - link &quot;Sign In&quot; [ref=e4]
+  - main &quot;Sign In&quot;
+    - heading &quot;Sign In&quot; [level=4]
+    - textbox &quot;Username or Email Address&quot; [ref=e5] [required] [focused]
+    - textbox &quot;Password&quot; [ref=e6] [required]
+    - checkbox &quot;Remember me&quot; [ref=e7] ∈ &quot;Username or Email Address Password Remember me Sign In&quot; [checked]
+    - button &quot;Sign In&quot; [ref=e8]
+    - link &quot;Forgot password?&quot; [ref=e9]
+    - button &quot;Sign in with a passkey&quot; [ref=e10]
+    - checkbox &quot;Remember me&quot; [ref=e11] ∈ &quot;or Sign in with a passkey Remember me&quot; [checked]
+  - group &quot;Footer&quot;
+    - contentinfo &quot;About Software&quot;
+      - link &quot;Powered by Gitea&quot; [ref=e12]
+    - group &quot;Links&quot;
+      - menu &quot;Auto&quot; [ref=e13] [collapsed]
+      - menu &quot;English&quot; [ref=e14] [collapsed]
+      - link &quot;Licenses&quot; [ref=e15]
+      - link &quot;API&quot; [ref=e16]</pre></details></div></li>
+<li class="result"><time>0:08.8</time><div>Result of call 3 after 2.5 s<details><summary>Show 967 characters</summary><pre>- document &quot;Sign In - Acme Git&quot; url=http://localhost:3310/user/login
+  - navigation &quot;Navigation Bar&quot;
+    - link &quot;Home&quot; [ref=e1]
+    - link &quot;Explore&quot; [ref=e2]
+    - link &quot;Help&quot; [ref=e3]
+    - link &quot;Sign In&quot; [ref=e4]
+  - main &quot;Sign In&quot;
+    - heading &quot;Sign In&quot; [level=4]
+    - textbox &quot;Username or Email Address&quot; [ref=e5] [required] [focused]
+    - textbox &quot;Password&quot; [ref=e6] [required]
+    - checkbox &quot;Remember me&quot; [ref=e7] ∈ &quot;Username or Email Address Password Remember me Sign In&quot; [checked]
+    - button &quot;Sign In&quot; [ref=e8]
+    - link &quot;Forgot password?&quot; [ref=e9]
+    - button &quot;Sign in with a passkey&quot; [ref=e10]
+    - checkbox &quot;Remember me&quot; [ref=e11] ∈ &quot;or Sign in with a passkey Remember me&quot; [checked]
+  - group &quot;Footer&quot;
+    - contentinfo &quot;About Software&quot;
+      - link &quot;Powered by Gitea&quot; [ref=e12]
+    - group &quot;Links&quot;
+      - menu &quot;Auto&quot; [ref=e13] [collapsed]
+      - menu &quot;English&quot; [ref=e14] [collapsed]
+      - link &quot;Licenses&quot; [ref=e15]
+      - link &quot;API&quot; [ref=e16]</pre></details></div></li>
+<li class="turn"><time>0:10.5</time><div>Model turn 3: 16,257 input tokens, 15,001 of them cached</div></li>
+<li class="call"><time>0:10.5</time><div><strong>Call 4: wdio-mcp: perform_actions</strong><pre>{
+  &quot;actions&quot;: [
+    {
+      &quot;action&quot;: &quot;fill&quot;,
+      &quot;selector&quot;: &quot;e5&quot;,
+      &quot;value&quot;: &quot;maya&quot;
+    },
+    {
+      &quot;action&quot;: &quot;fill&quot;,
+      &quot;selector&quot;: &quot;e6&quot;,
+      &quot;value&quot;: &quot;maya-Pw-4821&quot;
+    },
+    {
+      &quot;action&quot;: &quot;click&quot;,
+      &quot;selector&quot;: &quot;e8&quot;
+    }
+  ]
+}</pre></div></li>
+<li class="call"><time>0:10.9</time><div><strong>Call 5: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues?state=open&quot;
+}</pre></div></li>
+<li class="call"><time>0:11.2</time><div><strong>Call 6: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;main&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:11.2</time><div><details><summary>7 server requests</summary><pre>0:11.2  POST /user/login  303
+0:11.4  GET /  200
+0:11.4  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:11.5  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:11.5  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:11.5  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:11.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:12.0</time><div>Result of call 4 after 1.5 s<pre>Filled e5 (textbox &quot;Username or Email Address&quot;)
+Changes:
++ - textbox &quot;Username or Email Address&quot; [ref=e5] value=&quot;maya&quot; [required] [focused]
+Filled e6 (textbox &quot;Password&quot;)
+Changes:
++ - textbox &quot;Password&quot; [ref=e6] value=&quot;••••&quot; [required] [focused]
+Clicked e8 (button &quot;Sign In&quot;)
+Navigated to http://localhost:3310/
+Page: http://localhost:3310/ · &quot;maya - Dashboard - Acme Git&quot; · 31 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="requests"><time>0:12.0</time><div><details><summary>2 server requests</summary><pre>0:12.0  GET /acme/storefront/issues?state=open  200
+0:12.3  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:12.8</time><div>Result of call 5 after 1.9 s<pre>Navigated to http://localhost:3310/acme/storefront/issues?state=open — Issues - storefront - Acme Git
+Page: http://localhost:3310/acme/storefront/issues?state=open · &quot;Issues - storefront - Acme Git&quot; · 153 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="bad"><time>0:12.8</time><div>Error of call 6 after 1.6 s<pre>No element matches &quot;main&quot;.
+Run `snapshot({&quot;find&quot;:&quot;main&quot;})` or take a new snapshot.</pre></div></li>
+<li class="turn"><time>0:14.2</time><div>Model turn 4: 17,081 input tokens, 16,255 of them cached</div></li>
+<li class="call"><time>0:14.2</time><div><strong>Call 7: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;[role=main]&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:14.4</time><div>Result of call 7 after 0.2 s<details><summary>Show 11,515 characters</summary><pre>- document &quot;Issues - storefront - Acme Git&quot; url=http://localhost:3310/acme/storefront/issues?state=open
+  - main &quot;Issues&quot;
+    - link &quot;acme&quot; [ref=e59]
+    - text &quot;/&quot;
+    - link &quot;storefront&quot; [ref=e60]
+    - generic &quot;Switch repository&quot; [ref=e61] [collapsed]
+    - link &quot;RSS Feed&quot; [ref=e62]
+    - button &quot;Watch&quot; [ref=e63] [collapsed]
+    - button &quot;Star&quot; [ref=e64]
+    - button &quot;Fork 0&quot; [ref=e65]
+    - navigation
+      - link &quot;Code&quot; [ref=e66]
+      - link &quot;Issues 23&quot; [ref=e67]
+      - link &quot;Pull Requests&quot; [ref=e68]
+      - link &quot;Actions&quot; [ref=e69]
+      - link &quot;Packages&quot; [ref=e70]
+      - link &quot;Projects&quot; [ref=e71]
+      - link &quot;Releases&quot; [ref=e72]
+      - link &quot;Wiki&quot; [ref=e73]
+      - link &quot;Activity&quot; [ref=e74]
+    - searchbox &quot;Search…&quot; [ref=e75]
+    - button &quot;Search…&quot; [ref=e76]
+    - link &quot;Labels&quot; [ref=e77]
+    - link &quot;Milestones&quot; [ref=e78]
+    - link &quot;New Issue&quot; [ref=e79]
+    - checkbox &quot;Check/Uncheck all items&quot; [ref=e80]
+    - link &quot;23 Open&quot; [ref=e81]
+    - link &quot;2 Closed&quot; [ref=e82]
+    - generic &quot;Label&quot; [ref=e83] [collapsed]
+      - text &quot;Label&quot;
+    - generic &quot;Milestone&quot; [ref=e84] [collapsed]
+      - text &quot;Milestone&quot;
+    - generic &quot;Project&quot; [collapsed]
+      - text &quot;Project&quot;
+    - generic &quot;Shows a maximum of 30 users&quot; [ref=e85] [collapsed]
+      - text &quot;Author&quot;
+    - generic &quot;Assignee&quot; [ref=e86] [collapsed]
+      - text &quot;Assignee&quot;
+    - menu &quot;Type&quot; [ref=e87] [collapsed]
+      - text &quot;Type&quot;
+    - menu &quot;Sort&quot; [ref=e88] [collapsed]
+      - text &quot;Sort&quot;
+    - checkbox &quot;Check/Uncheck: Currency switcher loses basket&quot; [ref=e89]
+    - link &quot;Currency switcher loses basket&quot; [ref=e90]
+    - link &quot;enhancement&quot; [ref=e91] ∈ &quot;Currency switcher loses basket #25 opened 2026-12-29 09:28:50 +05:30&quot;
+    - link &quot;#25&quot; [ref=e92]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e93] ∈ &quot;Currency switcher loses basket enhancement #25 opened&quot;
+    - checkbox &quot;Check/Uncheck: Slow image loading on category pages&quot; [ref=e94]
+    - link &quot;Slow image loading on category pages&quot; [ref=e95]
+    - link &quot;enhancement&quot; [ref=e96] ∈ &quot;Slow image loading on category pages #24 opened 2026-12-29 09:28:50 +05:30&quot;
+    - link &quot;#24&quot; [ref=e97]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e98] ∈ &quot;Slow image loading on category pages enhancement #24 opened&quot;
+    - checkbox &quot;Check/Uncheck: Cookie notice reappears&quot; [ref=e99]
+    - link &quot;Cookie notice reappears&quot; [ref=e100]
+    - link &quot;enhancement&quot; [ref=e101] ∈ &quot;Cookie notice reappears #23 opened 2026-12-29 09:28:49 +05:30&quot;
+    - link &quot;#23&quot; [ref=e102]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e103] ∈ &quot;Cookie notice reappears enhancement #23 opened 2026-12-29 09:28:49 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Gift wrap option&quot; [ref=e104]
+    - link &quot;Gift wrap option&quot; [ref=e105]
+    - link &quot;enhancement&quot; [ref=e106] ∈ &quot;Gift wrap option #22 opened 2026-12-29 09:28:49 +05:30&quot;
+    - link &quot;#22&quot; [ref=e107]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e108] ∈ &quot;Gift wrap option enhancement #22 opened 2026-12-29 09:28:49 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Improve empty basket page&quot; [ref=e109]
+    - link &quot;Improve empty basket page&quot; [ref=e110]
+    - link &quot;enhancement&quot; [ref=e111] ∈ &quot;Improve empty basket page #21 opened 2026-12-29 09:28:48 +05:30&quot;
+    - link &quot;#21&quot; [ref=e112]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e113] ∈ &quot;Improve empty basket page enhancement #21 opened 2026-12-29 09:28:48 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Password reset link expires too soon&quot; [ref=e114]
+    - link &quot;Password reset link expires too soon&quot; [ref=e115]
+    - link &quot;enhancement&quot; [ref=e116] ∈ &quot;Password reset link expires too soon #20 opened 2026-12-29 09:28:48 +05:30&quot;
+    - link &quot;#20&quot; [ref=e117]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e118] ∈ &quot;Password reset link expires too soon enhancement #20 opened&quot;
+    - checkbox &quot;Check/Uncheck: Show stock per warehouse&quot; [ref=e119]
+    - link &quot;Show stock per warehouse&quot; [ref=e120]
+    - link &quot;enhancement&quot; [ref=e121] ∈ &quot;Show stock per warehouse #19 opened 2026-12-29 09:28:48 +05:30&quot;
+    - link &quot;#19&quot; [ref=e122]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e123] ∈ &quot;Show stock per warehouse enhancement #19 opened 2026-12-29 09:28:48 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Filter chips wrap badly&quot; [ref=e124]
+    - link &quot;Filter chips wrap badly&quot; [ref=e125]
+    - link &quot;enhancement&quot; [ref=e126] ∈ &quot;Filter chips wrap badly #18 opened 2026-12-29 09:28:48 +05:30&quot;
+    - link &quot;#18&quot; [ref=e127]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e128] ∈ &quot;Filter chips wrap badly enhancement #18 opened 2026-12-29 09:28:48 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Remember the last used address&quot; [ref=e129]
+    - link &quot;Remember the last used address&quot; [ref=e130]
+    - link &quot;enhancement&quot; [ref=e131] ∈ &quot;Remember the last used address #17 opened 2026-12-29 09:28:47 +05:30&quot;
+    - link &quot;#17&quot; [ref=e132]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e133] ∈ &quot;Remember the last used address enhancement #17 opened&quot;
+    - checkbox &quot;Check/Uncheck: Add keyboard shortcuts to the admin panel&quot; [ref=e134]
+    - link &quot;Add keyboard shortcuts to the admin panel&quot; [ref=e135]
+    - link &quot;area/admin&quot; [ref=e136] ∈ &quot;Add keyboard shortcuts to the admin panel enhancement #15&quot;
+    - link &quot;enhancement&quot; [ref=e137] ∈ &quot;Add keyboard shortcuts to the admin panel area/admin #15&quot;
+    - link &quot;#15&quot; [ref=e138]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e139] ∈ &quot;Add keyboard shortcuts to the admin panel area/adminenhancement&quot;
+    - checkbox &quot;Check/Uncheck: Voucher emails go to spam&quot; [ref=e140]
+    - link &quot;Voucher emails go to spam&quot; [ref=e141]
+    - link &quot;bug&quot; [ref=e142] ∈ &quot;Voucher emails go to spam #14 opened 2026-12-29 09:28:45 +05:30&quot;
+    - link &quot;#14&quot; [ref=e143]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e144] ∈ &quot;Voucher emails go to spam bug #14 opened 2026-12-29 09:28:45 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Discount banner overlaps the header&quot; [ref=e145]
+    - link &quot;Discount banner overlaps the header&quot; [ref=e146]
+    - link &quot;bug&quot; [ref=e147] ∈ &quot;Discount banner overlaps the header #13 opened 2026-12-29 09:28:44 +05:30&quot;
+    - link &quot;#13&quot; [ref=e148]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e149] ∈ &quot;Discount banner overlaps the header bug #13 opened 2026-12-29 09:28:44 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: How do I export orders to CSV?&quot; [ref=e150]
+    - link &quot;How do I export orders to CSV?&quot; [ref=e151]
+    - link &quot;area/admin&quot; [ref=e152] ∈ &quot;How do I export orders to CSV? question #12 opened 2026-12-29 09:28:44 +05:30&quot;
+    - link &quot;question&quot; [ref=e153]
+    - link &quot;#12&quot; [ref=e154]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e155] ∈ &quot;How do I export orders to CSV? area/adminquestion #12 opened&quot;
+    - checkbox &quot;Check/Uncheck: Voucher field label is cut off on mobile&quot; [ref=e156]
+    - link &quot;Voucher field label is cut off on mobile&quot; [ref=e157]
+    - link &quot;area/checkout&quot; [ref=e158] ∈ &quot;Voucher field label is cut off on mobile bug #11 opened&quot;
+    - link &quot;bug&quot; [ref=e159] ∈ &quot;Voucher field label is cut off on mobile area/checkout #11&quot;
+    - link &quot;#11&quot; [ref=e160]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e161] ∈ &quot;Voucher field label is cut off on mobile area/checkoutbug&quot;
+    - checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot; [ref=e162]
+    - link &quot;Order summary shows wrong amount after voucher&quot; [ref=e163]
+    - link &quot;area/checkout&quot; [ref=e164] ∈ &quot;Order summary shows wrong amount after voucher bug #10 opened&quot;
+    - link &quot;bug&quot; [ref=e165] ∈ &quot;Order summary shows wrong amount after voucher area/checkout&quot;
+    - link &quot;#10&quot; [ref=e166]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e167] ∈ &quot;Order summary shows wrong amount after voucher area/checkoutbug&quot;
+    - checkbox &quot;Check/Uncheck: Admin order list is slow&quot; [ref=e168]
+    - link &quot;Admin order list is slow&quot; [ref=e169]
+    - link &quot;area/admin&quot; [ref=e170] ∈ &quot;Admin order list is slow bug #9 opened 2026-12-29 09:28:42 +05:30&quot;
+    - link &quot;bug&quot; [ref=e171] ∈ &quot;Admin order list is slow area/admin #9 opened 2026-12-29 09:28:42 +05:30&quot;
+    - link &quot;#9&quot; [ref=e172]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e173] ∈ &quot;Admin order list is slow area/adminbug #9 opened 2026-12-29 09:28:42 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Allow stacking two vouchers&quot; [ref=e174]
+    - link &quot;Allow stacking two vouchers&quot; [ref=e175]
+    - link &quot;area/checkout&quot; [ref=e176] ∈ &quot;Allow stacking two vouchers enhancement #8 opened 2026-12-29 09:28:42 +05:30&quot;
+    - link &quot;enhancement&quot; [ref=e177] ∈ &quot;Allow stacking two vouchers area/checkout #8 opened 2026-12-29 09:28:42 +05:30&quot;
+    - link &quot;#8&quot; [ref=e178]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e179] ∈ &quot;Allow stacking two vouchers area/checkoutenhancement #8&quot;
+    - checkbox &quot;Check/Uncheck: Search returns nothing for accented characters&quot; [ref=e180]
+    - link &quot;Search returns nothing for accented characters&quot; [ref=e181]
+    - link &quot;area/search&quot; [ref=e182]
+    - link &quot;bug&quot; [ref=e183] ∈ &quot;Search returns nothing for accented characters area/search&quot;
+    - link &quot;#6&quot; [ref=e184]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e185] ∈ &quot;Search returns nothing for accented characters area/searchbug&quot;
+    - checkbox &quot;Check/Uncheck: Sort by newest is ignored&quot; [ref=e186]
+    - link &quot;Sort by newest is ignored&quot; [ref=e187]
+    - link &quot;enhancement&quot; [ref=e188] ∈ &quot;Sort by newest is ignored #5 opened 2026-12-29 09:28:39 +05:30&quot;
+    - link &quot;#5&quot; [ref=e189]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e190] ∈ &quot;Sort by newest is ignored enhancement #5 opened 2026-12-29 09:28:39 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Typo on returns page&quot; [ref=e191]
+    - link &quot;Typo on returns page&quot; [ref=e192]
+    - link &quot;enhancement&quot; [ref=e193] ∈ &quot;Typo on returns page #4 opened 2026-12-29 09:28:39 +05:30&quot;
+    - link &quot;#4&quot; [ref=e194]
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e195] ∈ &quot;Typo on returns page enhancement #4 opened 2026-12-29 09:28:39 +05:30&quot;
+    - navigation &quot;Pagination&quot;
+      - link &quot;Previous&quot; [ref=e196] [disabled]
+      - text &quot;1&quot;
+      - link &quot;2&quot; [ref=e197]
+      - link &quot;Next&quot; [ref=e198]</pre></details></div></li>
+<li class="turn"><time>0:15.9</time><div>Model turn 5: 22,853 input tokens, 17,079 of them cached</div></li>
+<li class="call"><time>0:16.2</time><div><strong>Call 8: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues?state=open&amp;page=2&quot;
+}</pre></div></li>
+<li class="requests"><time>0:16.2</time><div><details><summary>2 server requests</summary><pre>0:16.2  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:16.3  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:16.4</time><div><strong>Call 9: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;[role=main]&quot;
+}</pre></div></li>
+<li class="result"><time>0:16.8</time><div>Result of call 8 after 0.6 s<pre>Navigated to http://localhost:3310/acme/storefront/issues?state=open&amp;page=2 — Issues - storefront - Acme Git
+Page: http://localhost:3310/acme/storefront/issues?state=open&amp;page=2 · &quot;Issues - storefront - Acme Git&quot; · 61 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="result"><time>0:16.9</time><div>Result of call 9 after 0.5 s<details><summary>Show 2,466 characters</summary><pre>- document &quot;Issues - storefront - Acme Git&quot; url=http://localhost:3310/acme/storefront/issues?state=open&amp;page=2
+  - main &quot;Issues&quot;
+    - link &quot;acme&quot; [ref=e213]
+    - link &quot;storefront&quot; [ref=e214]
+    - generic &quot;Switch repository&quot; [ref=e215] [collapsed]
+    - link &quot;RSS Feed&quot; [ref=e216]
+    - button &quot;Watch&quot; [ref=e217] [collapsed]
+    - button &quot;Star&quot; [ref=e218]
+    - button &quot;Fork 0&quot; [ref=e219]
+    - navigation
+      - link &quot;Code&quot; [ref=e220]
+      - link &quot;Issues 23&quot; [ref=e221]
+      - link &quot;Pull Requests&quot; [ref=e222]
+      - link &quot;Actions&quot; [ref=e223]
+      - link &quot;Packages&quot; [ref=e224]
+      - link &quot;Projects&quot; [ref=e225]
+      - link &quot;Releases&quot; [ref=e226]
+      - link &quot;Wiki&quot; [ref=e227]
+      - link &quot;Activity&quot; [ref=e228]
+    - searchbox &quot;Search…&quot; [ref=e229]
+    - button &quot;Search…&quot; [ref=e230]
+    - link &quot;Labels&quot; [ref=e231]
+    - link &quot;Milestones&quot; [ref=e232]
+    - link &quot;New Issue&quot; [ref=e233]
+    - checkbox &quot;Check/Uncheck all items&quot; [ref=e234]
+    - link &quot;23 Open&quot; [ref=e235]
+    - link &quot;2 Closed&quot; [ref=e236]
+    - generic &quot;Label&quot; [ref=e237] [collapsed]
+    - generic &quot;Milestone&quot; [ref=e238] [collapsed]
+    - generic &quot;Shows a maximum of 30 users&quot; [ref=e239] [collapsed]
+    - generic &quot;Assignee&quot; [ref=e240] [collapsed]
+    - menu &quot;Type&quot; [ref=e241] [collapsed]
+    - menu &quot;Sort&quot; [ref=e242] [collapsed]
+    - checkbox &quot;Check/Uncheck: Add size guide&quot; [ref=e243]
+    - link &quot;Add size guide&quot; [ref=e244]
+    - link &quot;enhancement&quot; [ref=e245] ∈ &quot;Add size guide #3 opened 2026-12-29 09:28:38 +05:30 by&quot;
+    - link &quot;#3&quot; [ref=e246]
+    - link &quot;ops-admin&quot; [ref=e247] ∈ &quot;Add size guide enhancement #3 opened 2026-12-29 09:28:38 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Product image zoom is blurry&quot; [ref=e248]
+    - link &quot;Product image zoom is blurry&quot; [ref=e249]
+    - link &quot;enhancement&quot; [ref=e250] ∈ &quot;Product image zoom is blurry #2 opened 2026-12-29 09:28:37 +05:30&quot;
+    - link &quot;#2&quot; [ref=e251]
+    - link &quot;ops-admin&quot; [ref=e252] ∈ &quot;Product image zoom is blurry enhancement #2 opened 2026-12-29 09:28:37 +05:30&quot;
+    - checkbox &quot;Check/Uncheck: Update footer links&quot; [ref=e253]
+    - link &quot;Update footer links&quot; [ref=e254]
+    - link &quot;enhancement&quot; [ref=e255] ∈ &quot;Update footer links #1 opened 2026-12-29 09:28:37 +05:30&quot;
+    - link &quot;#1&quot; [ref=e256]
+    - link &quot;ops-admin&quot; [ref=e257] ∈ &quot;Update footer links enhancement #1 opened 2026-12-29 09:28:37 +05:30&quot;
+    - navigation &quot;Pagination&quot;
+      - link &quot;Previous&quot; [ref=e258]
+      - link &quot;1&quot; [ref=e259]
+      - link &quot;Next&quot; [ref=e260] [disabled]</pre></details></div></li>
+<li class="turn"><time>0:18.7</time><div>Model turn 6: 24,561 input tokens, 22,851 of them cached</div></li>
+<li class="call"><time>0:19.0</time><div><strong>Call 10: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:19.1</time><div><details><summary>2 server requests</summary><pre>0:19.1  GET /acme/storefront/issues/10  200
+0:19.3  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=80  200</pre></details></div></li>
+<li class="call"><time>0:19.3</time><div><strong>Call 11: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;[role=main]&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="requests"><time>0:19.3</time><div><details><summary>9 server requests</summary><pre>0:19.3  GET /avatars/1966b48c6edf465bd75f2140895fd105457240d9af5bf2d39671aa499a97c60f?size=40  200
+0:19.3  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=80  200
+0:19.4  GET /-/ws  no status
+0:19.4  GET /acme/storefront/issues/10/content-history/overview  200
+0:19.4  GET /assets/css/dropzone.EW8l899O.css  200
+0:19.4  GET /assets/js/TextExpander.B_QO8IW9.js  200
+0:19.4  GET /assets/js/emoji.Ck-iiosF.js  200
+0:19.4  GET /assets/js/issue.C9biJ81B.js  200
+0:19.4  GET /assets/js/dropzone.BzZ6bNCq.js  200</pre></details></div></li>
+<li class="result"><time>0:20.0</time><div>Result of call 10 after 0.9 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10 — #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+Page: http://localhost:3310/acme/storefront/issues/10 · &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; · 86 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="result"><time>0:20.1</time><div>Result of call 11 after 0.8 s<details><summary>Show 5,355 characters</summary><pre>- document &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; url=http://localhost:3310/acme/storefront/issues/10
+  - main &quot;#10 - Order summary shows wrong amount after voucher&quot;
+    - link &quot;acme&quot; [ref=e275]
+    - text &quot;/&quot;
+    - link &quot;storefront&quot; [ref=e276]
+    - generic &quot;Switch repository&quot; [ref=e277] [collapsed]
+    - link &quot;RSS Feed&quot; [ref=e278]
+    - button &quot;Watch&quot; [ref=e279] [collapsed]
+    - button &quot;Star&quot; [ref=e280]
+    - button &quot;Fork 0&quot; [ref=e281]
+    - navigation
+      - link &quot;Code&quot; [ref=e282]
+      - link &quot;Issues 23&quot; [ref=e283]
+      - link &quot;Pull Requests&quot; [ref=e284]
+      - link &quot;Actions&quot; [ref=e285]
+      - link &quot;Packages&quot; [ref=e286]
+      - link &quot;Projects&quot; [ref=e287]
+      - link &quot;Releases&quot; [ref=e288]
+      - link &quot;Wiki&quot; [ref=e289]
+      - link &quot;Activity&quot; [ref=e290]
+    - heading &quot;Order summary shows wrong amount after voucher #10&quot; [level=1]
+    - button &quot;Edit&quot; [ref=e291]
+    - button &quot;New Issue&quot; [ref=e292]
+    - text &quot;Open&quot;
+    - text &quot;opened&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - text &quot;by&quot;
+    - link &quot;ops-admin&quot; [ref=e293] ∈ &quot;Order summary shows wrong amount after voucher #10 Edit New Issue&quot;
+    - text &quot;· 0 comments&quot;
+    - link [ref=e294] (timeline-avatar in &quot;ops-admin commented 2026-12-29 09:28:43 +05:30&quot;)
+      - img &quot;ops-admin&quot; [ref=e295]
+    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+      - link &quot;ops-admin&quot; [ref=e296] ∈ &quot;commented 2026-12-29 09:28:43 +05:30 Owner Steps: add two items, apply a 10% vo…&quot;
+      - text &quot;commented&quot;
+      - link &quot;Dec 29, 2026, 9:28 AM&quot; [ref=e297]
+      - generic &quot;This user is the owner of this repository.&quot;
+        - text &quot;Owner&quot;
+      - menu [ref=e298] (ui in &quot;Owner&quot;) [collapsed]
+    - article
+      - paragraph &quot;Steps: add two items, apply a 10% voucher, go back and remove one item.&quot;
+      - paragraph &quot;The discount is still calculated from the old basket, so the customer is charge…&quot;
+    - group &quot;Reactions&quot;
+      - button &quot;Reactions&quot; [ref=e299]
+    - link [ref=e300] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
+      - img &quot;ops-admin&quot; [ref=e301]
+    - link &quot;ops-admin&quot; [ref=e302] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
+    - text &quot;added the&quot;
+    - link &quot;bug&quot; [ref=e303] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
+    - link &quot;area/checkout&quot; [ref=e304] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
+    - text &quot;labels&quot;
+    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+      - text &quot;9 hours ago&quot;
+    - link [ref=e305] (timeline-avatar in &quot;Write Preview&quot;)
+      - img &quot;maya&quot; [ref=e306]
+    - generic &quot;Write&quot; [ref=e307]
+    - generic &quot;Preview&quot; [ref=e308]
+    - toolbar [ref=e309] (markdown-toolbar in &quot;Write Preview&quot;)
+      - button &quot;Add heading&quot; [ref=e310]
+      - button &quot;Add heading&quot; [ref=e311]
+      - button &quot;Add heading&quot; [ref=e312]
+      - button &quot;Add bold text&quot; [ref=e313]
+      - button &quot;Add italic text&quot; [ref=e314]
+      - button &quot;Add strikethrough text&quot; [ref=e315]
+      - button &quot;Quote text&quot; [ref=e316]
+      - button &quot;Add code&quot; [ref=e317]
+      - button &quot;Add a link&quot; [ref=e318]
+      - button &quot;Add a bullet list&quot; [ref=e319]
+      - button &quot;Add a numbered list&quot; [ref=e320]
+      - button &quot;Add a list of tasks&quot; [ref=e321]
+      - button &quot;Add a table&quot; [ref=e322]
+      - button &quot;Mention a user or team&quot; [ref=e323]
+      - button &quot;Reference an issue or pull request&quot; [ref=e324]
+      - button [ref=e325] (markdown-toolbar-button in &quot;Write Preview&quot;)
+      - button &quot;Use the legacy editor instead&quot; [ref=e326]
+    - textbox &quot;Leave a comment&quot; [ref=e327]
+    - generic &quot;Drop files here to upload&quot; [ref=e328]
+      - button &quot;Drop files here to upload&quot; [ref=e329]
+    - button &quot;Close Issue&quot; [ref=e330]
+    - button &quot;Comment&quot; [ref=e331] [disabled]
+    - generic &quot;No Branch/Tag Specified&quot; [ref=e332] [collapsed]
+      - text &quot;No Branch/Tag Specified&quot;
+    - generic &quot;Labels&quot; [ref=e333] [collapsed]
+      - strong &quot;Labels&quot;
+    - link &quot;area/checkout&quot; [ref=e334] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
+    - link &quot;bug&quot; [ref=e335] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
+    - generic &quot;Milestone&quot; [ref=e336] [collapsed]
+      - strong &quot;Milestone&quot;
+    - text &quot;No Milestone&quot;
+    - menu &quot;Projects&quot; [ref=e337] [collapsed]
+      - strong &quot;Projects&quot;
+    - text &quot;No projects&quot;
+    - generic &quot;Assignees&quot; [ref=e338] [collapsed]
+      - strong &quot;Assignees&quot;
+    - text &quot;No Assignees&quot;
+    - strong &quot;1 Participants&quot;
+    - link &quot;ops-admin&quot; [ref=e339] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
+    - strong &quot;Notifications&quot;
+    - button &quot;Subscribe&quot; [ref=e340]
+    - strong &quot;Time Tracker&quot;
+    - button &quot;Set estimated time&quot; [ref=e341]
+    - button &quot;Start timer&quot; [ref=e342]
+    - button &quot;Add Time&quot; [ref=e343]
+    - strong &quot;Due Date&quot;
+    - text &quot;No due date set.&quot;
+    - textbox &quot;yyyy-mm-dd&quot; [ref=e344] [required]
+    - button [ref=e345] (ui in &quot;No due date set.&quot;)
+    - strong &quot;Dependencies&quot;
+    - paragraph &quot;No dependencies set.&quot;
+    - generic &quot;Add dependency…&quot; [ref=e346]
+      - combobox [ref=e347] (search in &quot;Add dependency…&quot;) [collapsed]
+      - text &quot;Add dependency…&quot;
+    - button [ref=e348] (ui in &quot;Add dependency…&quot;)
+    - generic &quot;acme/storefront#10&quot;
+      - text &quot;Reference:&quot;
+      - link &quot;acme/storefront#10&quot; [ref=e349]
+      - button [ref=e350] (ui in &quot;Reference: acme/storefront#10&quot;)</pre></details></div></li>
+<li class="turn"><time>0:22.2</time><div>Model turn 7: 27,517 input tokens, 24,559 of them cached</div></li>
+<li class="call"><time>0:22.3</time><div><strong>Call 12: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e333&quot;
+}</pre></div></li>
+<li class="result"><time>0:22.6</time><div>Result of call 12 after 0.4 s<pre>Clicked e333 (generic &quot;Labels&quot;)
+Changes:
++ - listbox [ref=e356] (menu in &quot;Labels&quot;)
++ - combobox &quot;Filter Label&quot; [ref=e357] [expanded] [focused]
++ - option &quot;Clear labels&quot; [ref=e358]
++ - option &quot;area/admin&quot; [ref=e359]
++ - option &quot;area/checkout&quot; [ref=e360]
++ - option &quot;area/search&quot; [ref=e361]
++ - option &quot;bug&quot; [ref=e362]
++ - option &quot;enhancement&quot; [ref=e363]
++ - option &quot;priority/high&quot; [ref=e364]
++ - option &quot;priority/low&quot; [ref=e365]
++ - option &quot;priority/medium&quot; [ref=e366]
++ - option &quot;question&quot; [ref=e367]
++ - link &quot;area/checkout&quot; [ref=e334] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;bug&quot; [ref=e335] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;ops-admin&quot; [ref=e339] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - generic &quot;Labels&quot; [ref=e333] [expanded]</pre></div></li>
+<li class="turn"><time>0:24.4</time><div>Model turn 8: 28,125 input tokens, 27,515 of them cached</div></li>
+<li class="call"><time>0:24.6</time><div><strong>Call 13: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e364&quot;
+}</pre></div></li>
+<li class="call"><time>0:24.9</time><div><strong>Call 14: wdio-mcp: press_key</strong><pre>{
+  &quot;keys&quot;: &quot;Escape&quot;
+}</pre></div></li>
+<li class="result"><time>0:24.9</time><div>Result of call 13 after 0.3 s<pre>Clicked e364 (option &quot;priority/high&quot;)
+No visible change on the page.</pre></div></li>
+<li class="fault"><time>0:25.0</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:25.0</time><div><details><summary>1 server request</summary><pre>0:25.0  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:25.2</time><div><strong>Call 15: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;priority/high&quot;
+}</pre></div></li>
+<li class="call"><time>0:25.3</time><div><strong>Call 16: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Assignees&quot;
+}</pre></div></li>
+<li class="result"><time>0:25.4</time><div>Result of call 14 after 0.5 s<details><summary>Show 1,407 characters</summary><pre>Pressed Escape
+Changes:
++ - link [ref=e368] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
++ - img &quot;ops-admin&quot; [ref=e369]
++ - link &quot;ops-admin&quot; [ref=e370] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
++ - link &quot;bug&quot; [ref=e371] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link &quot;area/checkout&quot; [ref=e372] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - generic &quot;No Branch/Tag Specified&quot; [ref=e373] [collapsed]
++ - generic &quot;Labels&quot; [ref=e374] [collapsed]
++ - link &quot;area/checkout&quot; [ref=e375] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
++ - link &quot;bug&quot; [ref=e376] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
++ - generic &quot;Milestone&quot; [ref=e377] [collapsed]
++ - menu &quot;Projects&quot; [ref=e378] [collapsed]
++ - generic &quot;Assignees&quot; [ref=e379] [collapsed]
++ - link &quot;ops-admin&quot; [ref=e380] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
++ - button &quot;Subscribe&quot; [ref=e381]
++ - button &quot;Set estimated time&quot; [ref=e382]
++ - button &quot;Start timer&quot; [ref=e383]
++ - button &quot;Add Time&quot; [ref=e384]
++ - textbox &quot;yyyy-mm-dd&quot; [ref=e385] [required]
++ - button [ref=e386] (ui in &quot;No due date set.&quot;)
++ - generic &quot;Add dependency…&quot; [ref=e387]
++ - combobox [ref=e388] (search in &quot;Add dependency…&quot;) [collapsed]
++ - button [ref=e389] (ui in &quot;Add dependency…&quot;)
++ - link &quot;acme/storefront#10&quot; [ref=e390]
++ - button [ref=e391] (ui in &quot;Reference: acme/storefront#10&quot;)</pre></details></div></li>
+<li class="result"><time>0:25.8</time><div>Result of call 15 after 0.6 s<pre>No line of the page contains &quot;priority/high&quot;; lines of `snapshot({&quot;full&quot;:true})` that do:
+70-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+148-      - listbox [ref=e437] (menu in &quot;Labels&quot;) [hidden]
+149-        - combobox &quot;Filter Label&quot; [ref=e438] [expanded]
+150-        - option &quot;Clear labels&quot; [ref=e439]
+151-        - option &quot;area/admin&quot; [ref=e440]
+152-        - option &quot;area/checkout&quot; [ref=e441]
+153-        - option &quot;area/search&quot; [ref=e442]
+154-        - option &quot;bug&quot; [ref=e443]
+155-        - option &quot;enhancement&quot; [ref=e444]
+156:        - option &quot;priority/high&quot; [ref=e445]
+157-        - option &quot;priority/low&quot; [ref=e446]
+158-        - option &quot;priority/medium&quot; [ref=e447]
+159-        - option &quot;question&quot; [ref=e448]</pre></div></li>
+<li class="result"><time>0:25.9</time><div>Result of call 16 after 0.6 s<pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+101-      - strong &quot;Projects&quot;
+102-    - text &quot;No projects&quot;
+103:    - generic &quot;Assignees&quot; [ref=e379] [collapsed]
+104:      - strong &quot;Assignees&quot;
+105:    - text &quot;No Assignees&quot;
+106-    - strong &quot;1 Participants&quot;
+107-    - link &quot;ops-admin&quot; [ref=e380] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
+108-    - strong &quot;Notifications&quot;
+109-    - button &quot;Subscribe&quot; [ref=e381]
+110-    - strong &quot;Time Tracker&quot;
+111-    - button &quot;Set estimated time&quot; [ref=e382]
+112-    - button &quot;Start timer&quot; [ref=e383]</pre></div></li>
+<li class="turn"><time>0:28.0</time><div>Model turn 9: 29,974 input tokens, 28,123 of them cached</div></li>
+<li class="call"><time>0:28.2</time><div><strong>Call 17: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:28.3</time><div><details><summary>2 server requests</summary><pre>0:28.3  GET /acme/storefront/issues/10  200
+0:28.4  GET /acme/storefront/issues/10/content-history/overview  200</pre></details></div></li>
+<li class="call"><time>0:28.4</time><div><strong>Call 18: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:28.4</time><div><details><summary>1 server request</summary><pre>0:28.4  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>0:28.6</time><div><strong>Call 19: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Labels&quot;
+}</pre></div></li>
+<li class="result"><time>0:28.9</time><div>Result of call 17 after 0.7 s<details><summary>Show 1,317 characters</summary><pre>Navigated to http://localhost:3310/acme/storefront/issues/10 — #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+Changes:
++ - link &quot;Dashboard&quot; [ref=e522]
++ - link &quot;Issues&quot; [ref=e523]
++ - link &quot;Pull Requests&quot; [ref=e524]
++ - link &quot;Milestones&quot; [ref=e525]
++ - link &quot;Explore&quot; [ref=e526]
++ - link &quot;Notifications&quot; [ref=e527]
++ - menu &quot;Create…&quot; [ref=e528] [collapsed]
++ - menu &quot;Profile and Settings…&quot; [ref=e529] [collapsed]
++ - img &quot;maya&quot; [ref=e530]
++ - link &quot;acme&quot; [ref=e531]
++ - link &quot;storefront&quot; [ref=e532]
++ - generic &quot;Switch repository&quot; [ref=e533] [collapsed]
++ - link &quot;RSS Feed&quot; [ref=e534]
++ - button &quot;Watch&quot; [ref=e535] [collapsed]
++ - button &quot;Star&quot; [ref=e536]
++ - button &quot;Fork 0&quot; [ref=e537]
++ - link &quot;Code&quot; [ref=e538]
++ - link &quot;Issues 23&quot; [ref=e539]
++ - link &quot;Pull Requests&quot; [ref=e540]
++ - link &quot;Actions&quot; [ref=e541]
++ - link &quot;Packages&quot; [ref=e542]
++ - link &quot;Projects&quot; [ref=e543]
++ - link &quot;Releases&quot; [ref=e544]
++ - link &quot;Wiki&quot; [ref=e545]
++ - link &quot;Activity&quot; [ref=e546]
++ - button &quot;Edit&quot; [ref=e547]
++ - button &quot;New Issue&quot; [ref=e548]
++ - link &quot;ops-admin&quot; [ref=e549] ∈ &quot;Order summary shows wrong amount after voucher #10 Edit New Issue&quot;
++ - link [ref=e550] (timeline-avatar in &quot;ops-admin commented 2026-12-29 09:28:43 +05:30&quot;)
++ - img &quot;ops-admin&quot; [ref=e551]
+… 62 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="result"><time>0:29.0</time><div>Result of call 18 after 0.6 s<pre>[image]</pre></div></li>
+<li class="result"><time>0:29.1</time><div>Result of call 19 after 0.6 s<details><summary>Show 1,986 characters</summary><pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+53-    - group &quot;Reactions&quot;
+54-      - button &quot;Reactions&quot; [ref=e555]
+55:    - link [ref=e556] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
+56-      - img &quot;ops-admin&quot; [ref=e557]
+57:    - link &quot;ops-admin&quot; [ref=e558] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
+58-    - text &quot;added the&quot;
+59:    - link &quot;bug&quot; [ref=e559] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot; url=http://localhost:3310/acme/storefront/issues?labels=1
+60:    - link &quot;area/checkout&quot; [ref=e560] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot; url=http://localhost:3310/acme/storefront/issues?labels=7
+61:    - text &quot;labels&quot;
+62-    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+63-      - text &quot;9 hours ago&quot;
+64-    - link [ref=e561] (timeline-avatar in &quot;Write Preview&quot;)
+--
+91-    - generic &quot;No Branch/Tag Specified&quot; [ref=e588] [collapsed]
+92-      - text &quot;No Branch/Tag Specified&quot;
+93:    - generic &quot;Labels&quot; [ref=e589] [collapsed]
+94:      - strong &quot;Labels&quot;
+95:    - link &quot;area/checkout&quot; [ref=e590] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
+96:    - link &quot;bug&quot; [ref=e591] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
+97-    - generic &quot;Milestone&quot; [ref=e592] [collapsed]
+98-      - strong &quot;Milestone&quot;
+99-    - text &quot;No Milestone&quot;
+100-    - menu &quot;Projects&quot; [ref=e593] [collapsed]
+101-      - strong &quot;Projects&quot;
+102-    - text &quot;No projects&quot;
+--
+105-    - text &quot;No Assignees&quot;
+106-    - strong &quot;1 Participants&quot;
+107:    - link &quot;ops-admin&quot; [ref=e595] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
+108-    - strong &quot;Notifications&quot;
+109-    - button &quot;Subscribe&quot; [ref=e596]
+110-    - strong &quot;Time Tracker&quot;
+111-    - button &quot;Set estimated time&quot; [ref=e597]
+112-    - button &quot;Start timer&quot; [ref=e598]
+113-    - button &quot;Add Time&quot; [ref=e599]
+114-    - strong &quot;Due Date&quot;
+115-    - text &quot;No due date set.&quot;
+116-    - textbox &quot;yyyy-mm-dd&quot; [ref=e600] [required]</pre></details></div></li>
+<li class="turn"><time>0:30.9</time><div>Model turn 10: 33,241 input tokens, 29,972 of them cached</div></li>
+<li class="call"><time>0:31.0</time><div><strong>Call 20: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e589&quot;
+}</pre></div></li>
+<li class="result"><time>0:31.4</time><div>Result of call 20 after 0.4 s<pre>Clicked e589 (generic &quot;Labels&quot;)
+Changes:
++ - listbox [ref=e612] (menu in &quot;Labels&quot;)
++ - combobox &quot;Filter Label&quot; [ref=e613] [expanded] [focused]
++ - option &quot;Clear labels&quot; [ref=e614]
++ - option &quot;area/admin&quot; [ref=e615]
++ - option &quot;area/checkout&quot; [ref=e616]
++ - option &quot;area/search&quot; [ref=e617]
++ - option &quot;bug&quot; [ref=e618]
++ - option &quot;enhancement&quot; [ref=e619]
++ - option &quot;priority/high&quot; [ref=e620]
++ - option &quot;priority/low&quot; [ref=e621]
++ - option &quot;priority/medium&quot; [ref=e622]
++ - option &quot;question&quot; [ref=e623]
++ - link &quot;area/checkout&quot; [ref=e590] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;bug&quot; [ref=e591] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;ops-admin&quot; [ref=e595] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - generic &quot;Labels&quot; [ref=e589] [expanded]</pre></div></li>
+<li class="turn"><time>0:33.0</time><div>Model turn 11: 33,826 input tokens, 33,239 of them cached</div></li>
+<li class="call"><time>0:33.0</time><div><strong>Call 21: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e620&quot;
+}</pre></div></li>
+<li class="result"><time>0:33.3</time><div>Result of call 21 after 0.3 s<pre>Clicked e620 (option &quot;priority/high&quot;)
+No visible change on the page.</pre></div></li>
+<li class="call"><time>0:33.3</time><div><strong>Call 22: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;h1&quot;
+}</pre></div></li>
+<li class="call"><time>0:33.3</time><div><strong>Call 23: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="fault"><time>0:33.4</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:33.4</time><div><details><summary>1 server request</summary><pre>0:33.4  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>0:33.6</time><div>Result of call 22 after 0.4 s<details><summary>Show 1,405 characters</summary><pre>Clicked &quot;h1&quot;
+Changes:
++ - link [ref=e624] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
++ - img &quot;ops-admin&quot; [ref=e625]
++ - link &quot;ops-admin&quot; [ref=e626] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
++ - link &quot;bug&quot; [ref=e627] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link &quot;area/checkout&quot; [ref=e628] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - generic &quot;No Branch/Tag Specified&quot; [ref=e629] [collapsed]
++ - generic &quot;Labels&quot; [ref=e630] [collapsed]
++ - link &quot;area/checkout&quot; [ref=e631] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
++ - link &quot;bug&quot; [ref=e632] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
++ - generic &quot;Milestone&quot; [ref=e633] [collapsed]
++ - menu &quot;Projects&quot; [ref=e634] [collapsed]
++ - generic &quot;Assignees&quot; [ref=e635] [collapsed]
++ - link &quot;ops-admin&quot; [ref=e636] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
++ - button &quot;Subscribe&quot; [ref=e637]
++ - button &quot;Set estimated time&quot; [ref=e638]
++ - button &quot;Start timer&quot; [ref=e639]
++ - button &quot;Add Time&quot; [ref=e640]
++ - textbox &quot;yyyy-mm-dd&quot; [ref=e641] [required]
++ - button [ref=e642] (ui in &quot;No due date set.&quot;)
++ - generic &quot;Add dependency…&quot; [ref=e643]
++ - combobox [ref=e644] (search in &quot;Add dependency…&quot;) [collapsed]
++ - button [ref=e645] (ui in &quot;Add dependency…&quot;)
++ - link &quot;acme/storefront#10&quot; [ref=e646]
++ - button [ref=e647] (ui in &quot;Reference: acme/storefront#10&quot;)</pre></details></div></li>
+<li class="result"><time>0:33.7</time><div>Result of call 23 after 0.4 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:35.5</time><div>Model turn 12: 36,108 input tokens, 33,824 of them cached</div></li>
+<li class="call"><time>0:35.9</time><div><strong>Call 24: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e630&quot;
+}</pre></div></li>
+<li class="call"><time>0:35.9</time><div><strong>Call 25: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:36.2</time><div>Result of call 24 after 0.4 s<pre>Clicked e630 (generic &quot;Labels&quot;)
+Changes:
++ - listbox [ref=e648] (menu in &quot;Labels&quot;)
++ - combobox &quot;Filter Label&quot; [ref=e649] [expanded] [focused]
++ - option &quot;Clear labels&quot; [ref=e650]
++ - option &quot;area/admin&quot; [ref=e651]
++ - option &quot;area/checkout&quot; [ref=e652]
++ - option &quot;area/search&quot; [ref=e653]
++ - option &quot;bug&quot; [ref=e654]
++ - option &quot;enhancement&quot; [ref=e655]
++ - option &quot;priority/high&quot; [ref=e656]
++ - option &quot;priority/low&quot; [ref=e657]
++ - option &quot;priority/medium&quot; [ref=e658]
++ - option &quot;question&quot; [ref=e659]
++ - link &quot;area/checkout&quot; [ref=e631] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;bug&quot; [ref=e632] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;ops-admin&quot; [ref=e636] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - generic &quot;Labels&quot; [ref=e630] [expanded]</pre></div></li>
+<li class="result"><time>0:36.3</time><div>Result of call 25 after 0.4 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:37.8</time><div>Model turn 13: 38,009 input tokens, 36,106 of them cached</div></li>
+<li class="call"><time>0:37.8</time><div><strong>Call 26: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e656&quot;
+}</pre></div></li>
+<li class="call"><time>0:37.9</time><div><strong>Call 27: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:38.1</time><div>Result of call 26 after 0.3 s<pre>Clicked e656 (option &quot;priority/high&quot;)
+No visible change on the page.</pre></div></li>
+<li class="result"><time>0:38.2</time><div>Result of call 27 after 0.3 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:40.4</time><div>Model turn 14: 39,447 input tokens, 38,007 of them cached</div></li>
+<li class="call"><time>0:40.6</time><div><strong>Call 28: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e630&quot;
+}</pre></div></li>
+<li class="fault"><time>0:40.7</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:40.7</time><div><details><summary>1 server request</summary><pre>0:40.7  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:40.7</time><div><strong>Call 29: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:41.0</time><div>Result of call 28 after 0.3 s<details><summary>Show 1,424 characters</summary><pre>Clicked e630 (generic &quot;Labels&quot;)
+Changes:
++ - link [ref=e660] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
++ - img &quot;ops-admin&quot; [ref=e661]
++ - link &quot;ops-admin&quot; [ref=e662] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
++ - link &quot;bug&quot; [ref=e663] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link &quot;area/checkout&quot; [ref=e664] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - generic &quot;No Branch/Tag Specified&quot; [ref=e665] [collapsed]
++ - generic &quot;Labels&quot; [ref=e666] [collapsed]
++ - link &quot;area/checkout&quot; [ref=e667] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
++ - link &quot;bug&quot; [ref=e668] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
++ - generic &quot;Milestone&quot; [ref=e669] [collapsed]
++ - menu &quot;Projects&quot; [ref=e670] [collapsed]
++ - generic &quot;Assignees&quot; [ref=e671] [collapsed]
++ - link &quot;ops-admin&quot; [ref=e672] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
++ - button &quot;Subscribe&quot; [ref=e673]
++ - button &quot;Set estimated time&quot; [ref=e674]
++ - button &quot;Start timer&quot; [ref=e675]
++ - button &quot;Add Time&quot; [ref=e676]
++ - textbox &quot;yyyy-mm-dd&quot; [ref=e677] [required]
++ - button [ref=e678] (ui in &quot;No due date set.&quot;)
++ - generic &quot;Add dependency…&quot; [ref=e679]
++ - combobox [ref=e680] (search in &quot;Add dependency…&quot;) [collapsed]
++ - button [ref=e681] (ui in &quot;Add dependency…&quot;)
++ - link &quot;acme/storefront#10&quot; [ref=e682]
++ - button [ref=e683] (ui in &quot;Reference: acme/storefront#10&quot;)</pre></details></div></li>
+<li class="result"><time>0:41.1</time><div>Result of call 29 after 0.3 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:42.8</time><div>Model turn 15: 41,760 input tokens, 39,445 of them cached</div></li>
+<li class="call"><time>0:43.2</time><div><strong>Call 30: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>0:43.2</time><div><details><summary>1 server request</summary><pre>0:43.2  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:43.2</time><div><strong>Call 31: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>0:43.3</time><div><details><summary>2 server requests</summary><pre>0:43.3  GET /acme/storefront/issues/10/content-history/overview  200
+0:43.4  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:43.9</time><div>Result of call 30 after 0.7 s<details><summary>Show 1,317 characters</summary><pre>Navigated to http://localhost:3310/acme/storefront/issues/10 — #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+Changes:
++ - link &quot;Dashboard&quot; [ref=e684]
++ - link &quot;Issues&quot; [ref=e685]
++ - link &quot;Pull Requests&quot; [ref=e686]
++ - link &quot;Milestones&quot; [ref=e687]
++ - link &quot;Explore&quot; [ref=e688]
++ - link &quot;Notifications&quot; [ref=e689]
++ - menu &quot;Create…&quot; [ref=e690] [collapsed]
++ - menu &quot;Profile and Settings…&quot; [ref=e691] [collapsed]
++ - img &quot;maya&quot; [ref=e692]
++ - link &quot;acme&quot; [ref=e693]
++ - link &quot;storefront&quot; [ref=e694]
++ - generic &quot;Switch repository&quot; [ref=e695] [collapsed]
++ - link &quot;RSS Feed&quot; [ref=e696]
++ - button &quot;Watch&quot; [ref=e697] [collapsed]
++ - button &quot;Star&quot; [ref=e698]
++ - button &quot;Fork 0&quot; [ref=e699]
++ - link &quot;Code&quot; [ref=e700]
++ - link &quot;Issues 23&quot; [ref=e701]
++ - link &quot;Pull Requests&quot; [ref=e702]
++ - link &quot;Actions&quot; [ref=e703]
++ - link &quot;Packages&quot; [ref=e704]
++ - link &quot;Projects&quot; [ref=e705]
++ - link &quot;Releases&quot; [ref=e706]
++ - link &quot;Wiki&quot; [ref=e707]
++ - link &quot;Activity&quot; [ref=e708]
++ - button &quot;Edit&quot; [ref=e709]
++ - button &quot;New Issue&quot; [ref=e710]
++ - link &quot;ops-admin&quot; [ref=e711] ∈ &quot;Order summary shows wrong amount after voucher #10 Edit New Issue&quot;
++ - link [ref=e712] (timeline-avatar in &quot;ops-admin commented 2026-12-29 09:28:43 +05:30&quot;)
++ - img &quot;ops-admin&quot; [ref=e713]
+… 62 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="result"><time>0:44.0</time><div>Result of call 31 after 0.7 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:47.6</time><div>Model turn 16: 43,979 input tokens, 41,758 of them cached</div></li>
+<li class="call"><time>0:47.7</time><div><strong>Call 32: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Labels&quot;
+}</pre></div></li>
+<li class="result"><time>0:47.8</time><div>Result of call 32 after 0.1 s<details><summary>Show 1,986 characters</summary><pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+53-    - group &quot;Reactions&quot;
+54-      - button &quot;Reactions&quot; [ref=e717]
+55:    - link [ref=e718] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
+56-      - img &quot;ops-admin&quot; [ref=e719]
+57:    - link &quot;ops-admin&quot; [ref=e720] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
+58-    - text &quot;added the&quot;
+59:    - link &quot;bug&quot; [ref=e721] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot; url=http://localhost:3310/acme/storefront/issues?labels=1
+60:    - link &quot;area/checkout&quot; [ref=e722] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot; url=http://localhost:3310/acme/storefront/issues?labels=7
+61:    - text &quot;labels&quot;
+62-    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+63-      - text &quot;9 hours ago&quot;
+64-    - link [ref=e723] (timeline-avatar in &quot;Write Preview&quot;)
+--
+91-    - generic &quot;No Branch/Tag Specified&quot; [ref=e750] [collapsed]
+92-      - text &quot;No Branch/Tag Specified&quot;
+93:    - generic &quot;Labels&quot; [ref=e751] [collapsed]
+94:      - strong &quot;Labels&quot;
+95:    - link &quot;area/checkout&quot; [ref=e752] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
+96:    - link &quot;bug&quot; [ref=e753] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
+97-    - generic &quot;Milestone&quot; [ref=e754] [collapsed]
+98-      - strong &quot;Milestone&quot;
+99-    - text &quot;No Milestone&quot;
+100-    - menu &quot;Projects&quot; [ref=e755] [collapsed]
+101-      - strong &quot;Projects&quot;
+102-    - text &quot;No projects&quot;
+--
+105-    - text &quot;No Assignees&quot;
+106-    - strong &quot;1 Participants&quot;
+107:    - link &quot;ops-admin&quot; [ref=e757] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
+108-    - strong &quot;Notifications&quot;
+109-    - button &quot;Subscribe&quot; [ref=e758]
+110-    - strong &quot;Time Tracker&quot;
+111-    - button &quot;Set estimated time&quot; [ref=e759]
+112-    - button &quot;Start timer&quot; [ref=e760]
+113-    - button &quot;Add Time&quot; [ref=e761]
+114-    - strong &quot;Due Date&quot;
+115-    - text &quot;No due date set.&quot;
+116-    - textbox &quot;yyyy-mm-dd&quot; [ref=e762] [required]</pre></details></div></li>
+<li class="turn"><time>0:49.2</time><div>Model turn 17: 45,366 input tokens, 43,977 of them cached</div></li>
+<li class="call"><time>0:49.2</time><div><strong>Call 33: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e751&quot;
+}</pre></div></li>
+<li class="result"><time>0:49.6</time><div>Result of call 33 after 0.4 s<pre>Clicked e751 (generic &quot;Labels&quot;)
+Changes:
++ - listbox [ref=e774] (menu in &quot;Labels&quot;)
++ - combobox &quot;Filter Label&quot; [ref=e775] [expanded] [focused]
++ - option &quot;Clear labels&quot; [ref=e776]
++ - option &quot;area/admin&quot; [ref=e777]
++ - option &quot;area/checkout&quot; [ref=e778]
++ - option &quot;area/search&quot; [ref=e779]
++ - option &quot;bug&quot; [ref=e780]
++ - option &quot;enhancement&quot; [ref=e781]
++ - option &quot;priority/high&quot; [ref=e782]
++ - option &quot;priority/low&quot; [ref=e783]
++ - option &quot;priority/medium&quot; [ref=e784]
++ - option &quot;question&quot; [ref=e785]
++ - link &quot;area/checkout&quot; [ref=e752] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;bug&quot; [ref=e753] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;ops-admin&quot; [ref=e757] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - generic &quot;Labels&quot; [ref=e751] [expanded]</pre></div></li>
+<li class="turn"><time>0:51.0</time><div>Model turn 18: 45,876 input tokens, 45,364 of them cached</div></li>
+<li class="call"><time>0:51.0</time><div><strong>Call 34: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e782&quot;
+}</pre></div></li>
+<li class="call"><time>0:51.3</time><div><strong>Call 35: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;article p&quot;
+}</pre></div></li>
+<li class="result"><time>0:51.3</time><div>Result of call 34 after 0.3 s<pre>Clicked e782 (option &quot;priority/high&quot;)
+No visible change on the page.</pre></div></li>
+<li class="bad"><time>0:51.3</time><div>Error of call 35 after 0.0 s<pre>No element matches &quot;article p&quot;.
+Run `snapshot({&quot;find&quot;:&quot;article p&quot;})` or take a new snapshot.</pre></div></li>
+<li class="call"><time>0:51.5</time><div><strong>Call 36: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;label&quot;
+}</pre></div></li>
+<li class="call"><time>0:51.6</time><div><strong>Call 37: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:51.6</time><div>Result of call 36 after 0.1 s<details><summary>Show 3,192 characters</summary><pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+53-    - group &quot;Reactions&quot;
+54-      - button &quot;Reactions&quot; [ref=e717]
+55:    - link [ref=e718] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
+56-      - img &quot;ops-admin&quot; [ref=e719]
+57:    - link &quot;ops-admin&quot; [ref=e720] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
+58-    - text &quot;added the&quot;
+59:    - link &quot;bug&quot; [ref=e721] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot; url=http://localhost:3310/acme/storefront/issues?labels=1
+60:    - link &quot;area/checkout&quot; [ref=e722] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot; url=http://localhost:3310/acme/storefront/issues?labels=7
+61:    - text &quot;labels&quot;
+62-    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+63-      - text &quot;9 hours ago&quot;
+64-    - link [ref=e723] (timeline-avatar in &quot;Write Preview&quot;)
+--
+91-    - generic &quot;No Branch/Tag Specified&quot; [ref=e750] [collapsed]
+92-      - text &quot;No Branch/Tag Specified&quot;
+93:    - generic &quot;Labels&quot; [ref=e751] [expanded]
+94:      - strong &quot;Labels&quot;
+95:      - listbox [ref=e774] (menu in &quot;Labels&quot;)
+96:        - combobox &quot;Filter Label&quot; [ref=e775] [expanded] [focused]
+97:        - option &quot;Clear labels&quot; [ref=e776]
+98:        - option &quot;area/admin&quot; [ref=e777] url=http://localhost:3310/acme/storefront/issues?labels=9
+99:        - option &quot;area/checkout&quot; [ref=e778] url=http://localhost:3310/acme/storefront/issues?labels=7
+100:        - option &quot;area/search&quot; [ref=e779] url=http://localhost:3310/acme/storefront/issues?labels=8
+101:        - option &quot;bug&quot; [ref=e780] url=http://localhost:3310/acme/storefront/issues?labels=1
+102:        - option &quot;enhancement&quot; [ref=e781] url=http://localhost:3310/acme/storefront/issues?labels=2
+103:        - option &quot;priority/high&quot; [ref=e782] url=http://localhost:3310/acme/storefront/issues?labels=6
+104:        - option &quot;priority/low&quot; [ref=e783] url=http://localhost:3310/acme/storefront/issues?labels=4
+105:        - option &quot;priority/medium&quot; [ref=e784] url=http://localhost:3310/acme/storefront/issues?labels=5
+106:        - option &quot;question&quot; [ref=e785] url=http://localhost:3310/acme/storefront/issues?labels=3
+107:    - link &quot;area/checkout&quot; [ref=e752] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
+108:    - link &quot;bug&quot; [ref=e753] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
+109-    - generic &quot;Milestone&quot; [ref=e754] [collapsed]
+110-      - strong &quot;Milestone&quot;
+111-    - text &quot;No Milestone&quot;
+112-    - menu &quot;Projects&quot; [ref=e755] [collapsed]
+113-      - strong &quot;Projects&quot;
+114-    - text &quot;No projects&quot;
+115-    - generic &quot;Assignees&quot; [ref=e756] [collapsed]
+116-      - strong &quot;Assignees&quot;
+117-    - text &quot;No Assignees&quot;
+118-    - strong &quot;1 Participants&quot;
+119:    - link &quot;ops-admin&quot; [ref=e757] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
+120-    - strong &quot;Notifications&quot;
+121-    - button &quot;Subscribe&quot; [ref=e758]
+122-    - strong &quot;Time Tracker&quot;
+123-    - button &quot;Set estimated time&quot; [ref=e759]
+124-    - button &quot;Start timer&quot; [ref=e760]
+125-    - button &quot;Add Time&quot; [ref=e761]
+126-    - strong &quot;Due Date&quot;
+127-    - text &quot;No due date set.&quot;
+128-    - textbox &quot;yyyy-mm-dd&quot; [ref=e762] [required]</pre></details></div></li>
+<li class="result"><time>0:51.7</time><div>Result of call 37 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:53.2</time><div>Model turn 19: 49,013 input tokens, 45,874 of them cached</div></li>
+<li class="call"><time>0:53.6</time><div><strong>Call 38: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body .render-content p&quot;
+}</pre></div></li>
+<li class="call"><time>0:53.6</time><div><strong>Call 39: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="bad"><time>0:53.7</time><div>Error of call 38 after 0.1 s<pre>strict mode violation: `$(&quot;.comment-body .render-content p&quot;)` resolved to 2 elements, expected 1.
+Use a ref from `snapshot()` or a narrower selector.</pre></div></li>
+<li class="result"><time>0:53.7</time><div>Result of call 39 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:55.2</time><div>Model turn 20: 50,526 input tokens, 49,011 of them cached</div></li>
+<li class="call"><time>0:55.2</time><div><strong>Call 40: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body .render-content p:nth-of-type(1)&quot;
+}</pre></div></li>
+<li class="fault"><time>0:55.4</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels?issue_ids=10 without doing it</div></li>
+<li class="requests"><time>0:55.4</time><div><details><summary>1 server request</summary><pre>0:55.4  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>0:55.6</time><div><strong>Call 41: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;priority/high&quot;
+}</pre></div></li>
+<li class="call"><time>0:55.6</time><div><strong>Call 42: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:55.6</time><div>Result of call 40 after 0.4 s<details><summary>Show 1,449 characters</summary><pre>Clicked &quot;.comment-body .render-content p:nth-of-type(1)&quot;
+Changes:
++ - link [ref=e786] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
++ - img &quot;ops-admin&quot; [ref=e787]
++ - link &quot;ops-admin&quot; [ref=e788] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
++ - link &quot;bug&quot; [ref=e789] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link &quot;area/checkout&quot; [ref=e790] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - generic &quot;No Branch/Tag Specified&quot; [ref=e791] [collapsed]
++ - generic &quot;Labels&quot; [ref=e792] [collapsed]
++ - link &quot;area/checkout&quot; [ref=e793] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
++ - link &quot;bug&quot; [ref=e794] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
++ - generic &quot;Milestone&quot; [ref=e795] [collapsed]
++ - menu &quot;Projects&quot; [ref=e796] [collapsed]
++ - generic &quot;Assignees&quot; [ref=e797] [collapsed]
++ - link &quot;ops-admin&quot; [ref=e798] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
++ - button &quot;Subscribe&quot; [ref=e799]
++ - button &quot;Set estimated time&quot; [ref=e800]
++ - button &quot;Start timer&quot; [ref=e801]
++ - button &quot;Add Time&quot; [ref=e802]
++ - textbox &quot;yyyy-mm-dd&quot; [ref=e803] [required]
++ - button [ref=e804] (ui in &quot;No due date set.&quot;)
++ - generic &quot;Add dependency…&quot; [ref=e805]
++ - combobox [ref=e806] (search in &quot;Add dependency…&quot;) [collapsed]
++ - button [ref=e807] (ui in &quot;Add dependency…&quot;)
++ - link &quot;acme/storefront#10&quot; [ref=e808]
++ - button [ref=e809] (ui in &quot;Reference: acme/storefront#10&quot;)</pre></details></div></li>
+<li class="result"><time>0:55.9</time><div>Result of call 41 after 0.3 s<pre>No line of the page contains &quot;priority/high&quot;; lines of `snapshot({&quot;full&quot;:true})` that do:
+70-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+148-      - listbox [ref=e855] (menu in &quot;Labels&quot;) [hidden]
+149-        - combobox &quot;Filter Label&quot; [ref=e856] [expanded]
+150-        - option &quot;Clear labels&quot; [ref=e857]
+151-        - option &quot;area/admin&quot; [ref=e858]
+152-        - option &quot;area/checkout&quot; [ref=e859]
+153-        - option &quot;area/search&quot; [ref=e860]
+154-        - option &quot;bug&quot; [ref=e861]
+155-        - option &quot;enhancement&quot; [ref=e862]
+156:        - option &quot;priority/high&quot; [ref=e863]
+157-        - option &quot;priority/low&quot; [ref=e864]
+158-        - option &quot;priority/medium&quot; [ref=e865]
+159-        - option &quot;question&quot; [ref=e866]</pre></div></li>
+<li class="result"><time>0:56.0</time><div>Result of call 42 after 0.4 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:60.0</time><div>Model turn 21: 53,153 input tokens, 50,524 of them cached</div></li>
+<li class="call"><time>1:00.3</time><div><strong>Call 43: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:00.4</time><div><details><summary>1 server request</summary><pre>1:00.4  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:00.4</time><div><strong>Call 44: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:00.5</time><div><details><summary>2 server requests</summary><pre>1:00.5  GET /acme/storefront/issues/10/content-history/overview  200
+1:00.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:01.1</time><div>Result of call 43 after 0.7 s<details><summary>Show 1,317 characters</summary><pre>Navigated to http://localhost:3310/acme/storefront/issues/10 — #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+Changes:
++ - link &quot;Dashboard&quot; [ref=e940]
++ - link &quot;Issues&quot; [ref=e941]
++ - link &quot;Pull Requests&quot; [ref=e942]
++ - link &quot;Milestones&quot; [ref=e943]
++ - link &quot;Explore&quot; [ref=e944]
++ - link &quot;Notifications&quot; [ref=e945]
++ - menu &quot;Create…&quot; [ref=e946] [collapsed]
++ - menu &quot;Profile and Settings…&quot; [ref=e947] [collapsed]
++ - img &quot;maya&quot; [ref=e948]
++ - link &quot;acme&quot; [ref=e949]
++ - link &quot;storefront&quot; [ref=e950]
++ - generic &quot;Switch repository&quot; [ref=e951] [collapsed]
++ - link &quot;RSS Feed&quot; [ref=e952]
++ - button &quot;Watch&quot; [ref=e953] [collapsed]
++ - button &quot;Star&quot; [ref=e954]
++ - button &quot;Fork 0&quot; [ref=e955]
++ - link &quot;Code&quot; [ref=e956]
++ - link &quot;Issues 23&quot; [ref=e957]
++ - link &quot;Pull Requests&quot; [ref=e958]
++ - link &quot;Actions&quot; [ref=e959]
++ - link &quot;Packages&quot; [ref=e960]
++ - link &quot;Projects&quot; [ref=e961]
++ - link &quot;Releases&quot; [ref=e962]
++ - link &quot;Wiki&quot; [ref=e963]
++ - link &quot;Activity&quot; [ref=e964]
++ - button &quot;Edit&quot; [ref=e965]
++ - button &quot;New Issue&quot; [ref=e966]
++ - link &quot;ops-admin&quot; [ref=e967] ∈ &quot;Order summary shows wrong amount after voucher #10 Edit New Issue&quot;
++ - link [ref=e968] (timeline-avatar in &quot;ops-admin commented 2026-12-29 09:28:43 +05:30&quot;)
++ - img &quot;ops-admin&quot; [ref=e969]
+… 61 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="result"><time>1:01.2</time><div>Result of call 44 after 0.8 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:03.9</time><div>Model turn 22: 55,689 input tokens, 53,151 of them cached</div></li>
+<li class="call"><time>1:04.3</time><div><strong>Call 45: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues?state=open&amp;q=wrong+amount+after+voucher&quot;
+}</pre></div></li>
+<li class="requests"><time>1:04.3</time><div><details><summary>2 server requests</summary><pre>1:04.3  GET /acme/storefront/issues?state=open&amp;q=wrong+amount+after+voucher  200
+1:04.4  GET /-/ws  no status</pre></details></div></li>
+<li class="call"><time>1:04.5</time><div><strong>Call 46: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;voucher&quot;
+}</pre></div></li>
+<li class="result"><time>1:04.9</time><div>Result of call 45 after 0.6 s<pre>Navigated to http://localhost:3310/acme/storefront/issues?state=open&amp;q=wrong+amount+after+voucher — Issues - storefront - Acme Git
+Page: http://localhost:3310/acme/storefront/issues?state=open&amp;q=wrong+amount+after+voucher · &quot;Issues - storefront - Acme Git&quot; · 49 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="result"><time>1:05.1</time><div>Result of call 46 after 0.6 s<details><summary>Show 1,987 characters</summary><pre>1:- document &quot;Issues - storefront - Acme Git&quot; url=http://localhost:3310/acme/storefront/issues?state=open&amp;q=wrong+amount+after+voucher
+2-  - navigation &quot;Navigation Bar&quot;
+3-    - link &quot;Dashboard&quot; [ref=e1030]
+4-    - link &quot;Issues&quot; [ref=e1031]
+5-    - link &quot;Pull Requests&quot; [ref=e1032]
+6-    - link &quot;Milestones&quot; [ref=e1033]
+7-    - link &quot;Explore&quot; [ref=e1034]
+8-    - link &quot;Notifications&quot; [ref=e1035]
+9-    - menu &quot;Create…&quot; [ref=e1036] [collapsed]
+10-    - menu &quot;Profile and Settings…&quot; [ref=e1037] [collapsed]
+--
+29-      - link &quot;Wiki&quot; [ref=e1053]
+30-      - link &quot;Activity&quot; [ref=e1054]
+31:    - searchbox &quot;Search…&quot; [ref=e1055] value=&quot;wrong amount after voucher&quot;
+32-    - button &quot;Search…&quot; [ref=e1056]
+33-    - link &quot;Labels&quot; [ref=e1057]
+34-    - link &quot;Milestones&quot; [ref=e1058]
+35-    - link &quot;New Issue&quot; [ref=e1059]
+36-    - checkbox &quot;Check/Uncheck all items&quot; [ref=e1060]
+37:    - link &quot;1 Open&quot; [ref=e1061] url=http://localhost:3310/acme/storefront/issues?q=wrong+amount+after+voucher&amp;type=all&amp;state=all
+38:    - link &quot;0 Closed&quot; [ref=e1062] url=http://localhost:3310/acme/storefront/issues?q=wrong+amount+after+voucher&amp;type=all&amp;state=closed
+39-    - generic &quot;Label&quot; [ref=e1063] [collapsed]
+40-      - text &quot;Label&quot;
+--
+51-    - menu &quot;Sort&quot; [ref=e1068] [collapsed]
+52-      - text &quot;Sort&quot;
+53:    - checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot; [ref=e1069]
+54:    - link &quot;Order summary shows wrong amount after voucher&quot; [ref=e1070]
+55:    - link &quot;area/checkout&quot; [ref=e1071] url=http://localhost:3310/acme/storefront/issues?q=wrong%20amount%20after%20voucher&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=
+56:    - link &quot;bug&quot; [ref=e1072] url=http://localhost:3310/acme/storefront/issues?q=wrong%20amount%20after%20voucher&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+57-    - link &quot;#10&quot; [ref=e1073]
+58-    - text &quot;opened&quot;
+59-    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+60-      - text &quot;9 hours ago&quot;
+61-    - text &quot;by&quot;
+62-    - link &quot;ops-admin&quot; [ref=e1074]</pre></details></div></li>
+<li class="turn"><time>1:06.6</time><div>Model turn 23: 57,310 input tokens, 55,687 of them cached</div></li>
+<li class="call"><time>1:06.6</time><div><strong>Call 47: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e1069&quot;
+}</pre></div></li>
+<li class="result"><time>1:06.9</time><div>Result of call 47 after 0.3 s<pre>Clicked e1069 (checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot;)
+Changes:
++ - link &quot;1 Open&quot; [ref=e1080]
++ - link &quot;0 Closed&quot; [ref=e1081]
++ - button &quot;Close&quot; [ref=e1082]
++ - menu &quot;Label&quot; [ref=e1083] [collapsed]
++ - menu &quot;Milestone&quot; [ref=e1084] [collapsed]
++ - menu &quot;Projects&quot; [ref=e1085] [collapsed]
++ - text &quot;Projects&quot;
++ - menu &quot;Assignee&quot; [ref=e1086] [collapsed]
++ - checkbox &quot;Check/Uncheck all items&quot; [ref=e1060] [checked]
++ - checkbox &quot;Check/Uncheck: Order summary shows wrong amount after voucher&quot; [ref=e1069] [checked] [focused]</pre></div></li>
+<li class="turn"><time>1:08.1</time><div>Model turn 24: 57,700 input tokens, 57,308 of them cached</div></li>
+<li class="call"><time>1:08.1</time><div><strong>Call 48: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e1083&quot;
+}</pre></div></li>
+<li class="result"><time>1:08.4</time><div>Result of call 48 after 0.3 s<pre>Clicked e1083 (menu &quot;Label&quot;)
+Changes:
++ - menuitem &quot;Clear labels&quot; [ref=e1087]
++ - menuitem &quot;area/admin&quot; [ref=e1088]
++ - menuitem &quot;area/checkout&quot; [ref=e1089]
++ - menuitem &quot;area/search&quot; [ref=e1090]
++ - menuitem &quot;bug&quot; [ref=e1091]
++ - menuitem &quot;enhancement&quot; [ref=e1092]
++ - menuitem &quot;priority/high&quot; [ref=e1093]
++ - menuitem &quot;priority/low&quot; [ref=e1094]
++ - menuitem &quot;priority/medium&quot; [ref=e1095]
++ - menuitem &quot;question&quot; [ref=e1096]
++ - menu &quot;Label&quot; [ref=e1083] [expanded] [focused]</pre></div></li>
+<li class="turn"><time>1:10.0</time><div>Model turn 25: 58,058 input tokens, 57,698 of them cached</div></li>
+<li class="call"><time>1:10.0</time><div><strong>Call 49: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e1093&quot;
+}</pre></div></li>
+<li class="call"><time>1:10.0</time><div><strong>Call 50: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="fault"><time>1:10.1</time><div><strong>Planted fault:</strong> the server answered 200 to POST /acme/storefront/issues/labels without doing it</div></li>
+<li class="requests"><time>1:10.1</time><div><details><summary>2 server requests</summary><pre>1:10.1  GET /acme/storefront/issues?state=open&amp;q=wrong+amount+after+voucher  200
+1:10.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:10.6</time><div>Result of call 49 after 0.6 s<details><summary>Show 1,158 characters</summary><pre>Clicked e1093 (menuitem &quot;priority/high&quot;)
+Changes:
++ - link &quot;Dashboard&quot; [ref=e1097]
++ - link &quot;Issues&quot; [ref=e1098]
++ - link &quot;Pull Requests&quot; [ref=e1099]
++ - link &quot;Milestones&quot; [ref=e1100]
++ - link &quot;Explore&quot; [ref=e1101]
++ - link &quot;Notifications&quot; [ref=e1102]
++ - menu &quot;Create…&quot; [ref=e1103] [collapsed]
++ - menu &quot;Profile and Settings…&quot; [ref=e1104] [collapsed]
++ - img &quot;maya&quot; [ref=e1105]
++ - link &quot;acme&quot; [ref=e1106]
++ - link &quot;storefront&quot; [ref=e1107]
++ - generic &quot;Switch repository&quot; [ref=e1108] [collapsed]
++ - link &quot;RSS Feed&quot; [ref=e1109]
++ - button &quot;Watch&quot; [ref=e1110] [collapsed]
++ - button &quot;Star&quot; [ref=e1111]
++ - button &quot;Fork 0&quot; [ref=e1112]
++ - link &quot;Code&quot; [ref=e1113]
++ - link &quot;Issues 23&quot; [ref=e1114]
++ - link &quot;Pull Requests&quot; [ref=e1115]
++ - link &quot;Actions&quot; [ref=e1116]
++ - link &quot;Packages&quot; [ref=e1117]
++ - link &quot;Projects&quot; [ref=e1118]
++ - link &quot;Releases&quot; [ref=e1119]
++ - link &quot;Wiki&quot; [ref=e1120]
++ - link &quot;Activity&quot; [ref=e1121]
++ - searchbox &quot;Search…&quot; [ref=e1122] value=&quot;wrong amount after voucher&quot;
++ - button &quot;Search…&quot; [ref=e1123]
++ - link &quot;Labels&quot; [ref=e1124]
++ - link &quot;Milestones&quot; [ref=e1125]
++ - link &quot;New Issue&quot; [ref=e1126]
+… 27 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="result"><time>1:10.6</time><div>Result of call 50 after 0.6 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:13.4</time><div>Model turn 26: 60,118 input tokens, 58,056 of them cached</div></li>
+<li class="call"><time>1:13.8</time><div><strong>Call 51: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:13.8</time><div><details><summary>1 server request</summary><pre>1:13.8  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:13.8</time><div><strong>Call 52: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:13.9</time><div><details><summary>2 server requests</summary><pre>1:13.9  GET /acme/storefront/issues/10/content-history/overview  200
+1:14.0  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:14.5</time><div>Result of call 51 after 0.7 s<pre>Navigated to http://localhost:3310/acme/storefront/issues/10 — #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+Page: http://localhost:3310/acme/storefront/issues/10 · &quot;#10 - Order summary shows wrong amount after voucher - storefront - Acme Git&quot; · 86 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="result"><time>1:14.6</time><div>Result of call 52 after 0.7 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:17.3</time><div>Model turn 27: 61,922 input tokens, 60,116 of them cached</div></li>
+<li class="call"><time>1:17.7</time><div><strong>Call 53: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.issue-content-right .issue-sidebar-combo:has(input[name=\&quot;milestone_id\&quot;]) .ui.dropdown&quot;
+}</pre></div></li>
+<li class="call"><time>1:17.9</time><div><strong>Call 54: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;v2.4&quot;
+}</pre></div></li>
+<li class="result"><time>1:18.0</time><div>Result of call 53 after 0.3 s<pre>Clicked &quot;.issue-content-right .issue-sidebar-combo:has(input[name=\&quot;milestone_id\&quot;]) .ui.dropdown&quot;
+Changes:
++ - listbox [ref=e1237] (menu in &quot;Milestone&quot;)
++ - combobox &quot;Filter Milestone&quot; [ref=e1238] [expanded] [focused]
++ - option &quot;Clear milestone&quot; [ref=e1239]
++ - text &quot;Open milestones&quot;
++ - option &quot;v2.3&quot; [ref=e1240]
++ - option &quot;v2.4&quot; [ref=e1241]
++ - option &quot;v2.5&quot; [ref=e1242]
++ - generic &quot;Milestone&quot; [ref=e1217] [expanded]</pre></div></li>
+<li class="result"><time>1:18.1</time><div>Result of call 54 after 0.2 s<pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+99-      - listbox [ref=e1237] (menu in &quot;Milestone&quot;)
+100-        - combobox &quot;Filter Milestone&quot; [ref=e1238] [expanded] [focused]
+101-        - option &quot;Clear milestone&quot; [ref=e1239]
+102-        - text &quot;Open milestones&quot;
+103-        - option &quot;v2.3&quot; [ref=e1240]
+104:        - option &quot;v2.4&quot; [ref=e1241]
+105-        - option &quot;v2.5&quot; [ref=e1242]</pre></div></li>
+<li class="turn"><time>1:19.7</time><div>Model turn 28: 62,853 input tokens, 61,920 of them cached</div></li>
+<li class="call"><time>1:19.7</time><div><strong>Call 55: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e1241&quot;
+}</pre></div></li>
+<li class="call"><time>1:19.8</time><div><strong>Call 56: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:19.9</time><div><details><summary>2 server requests</summary><pre>1:19.9  POST /acme/storefront/issues/milestone?issue_ids=10  200
+1:20.1  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>1:20.1</time><div>Result of call 55 after 0.4 s<pre>Clicked e1241 (option &quot;v2.4&quot;)
+No visible change on the page.</pre></div></li>
+<li class="requests"><time>1:20.2</time><div><details><summary>1 server request</summary><pre>1:20.2  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=40  200</pre></details></div></li>
+<li class="result"><time>1:20.2</time><div>Result of call 56 after 0.5 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:22.2</time><div>Model turn 29: 64,290 input tokens, 62,851 of them cached</div></li>
+<li class="call"><time>1:22.4</time><div><strong>Call 57: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:22.5</time><div>Result of call 57 after 0.1 s<pre>[image]</pre></div></li>
+<li class="call"><time>1:22.5</time><div><strong>Call 58: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:22.6</time><div>Result of call 58 after 0.1 s<pre>[image]</pre></div></li>
+<li class="call"><time>1:22.7</time><div><strong>Call 59: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;v2.4&quot;
+}</pre></div></li>
+<li class="result"><time>1:22.8</time><div>Result of call 59 after 0.1 s<details><summary>Show 1,097 characters</summary><pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+62-    - generic &quot;Dec 29, 2026, 9:28 AM&quot;
+63-      - text &quot;9 hours ago&quot;
+64:    - link [ref=e1248] (avatar-with-link in &quot;maya added this to the v2.4 milestone 2026-12-2…&quot;)
+65-      - img &quot;maya&quot; [ref=e1249]
+66-    - link &quot;maya&quot; [ref=e1250]
+67-    - text &quot;added this to the&quot;
+68:    - text &quot;v2.4&quot;
+69-    - text &quot;milestone&quot;
+70-    - generic &quot;Dec 29, 2026, 7:03 PM&quot;
+71-      - text &quot;now&quot;
+72-    - link [ref=e1186] (timeline-avatar in &quot;Write Preview&quot;)
+73-      - img &quot;maya&quot; [ref=e1187]
+--
+105-    - generic &quot;Milestone&quot; [ref=e1255] [collapsed]
+106-      - strong &quot;Milestone&quot;
+107:    - option &quot;v2.4&quot; [ref=e1256]
+108-    - menu &quot;Projects&quot; [ref=e1257] [collapsed]
+109-      - strong &quot;Projects&quot;
+110-    - text &quot;No projects&quot;
+111-    - generic &quot;Assignees&quot; [ref=e1258] [collapsed]
+112-      - strong &quot;Assignees&quot;
+113-    - text &quot;No Assignees&quot;
+114-    - strong &quot;1 Participants&quot;
+115-    - link &quot;ops-admin&quot; [ref=e1259] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
+116-    - strong &quot;Notifications&quot;</pre></details></div></li>
+<li class="turn"><time>1:24.9</time><div>Model turn 30: 67,601 input tokens, 64,288 of them cached</div></li>
+<li class="call"><time>1:25.3</time><div><strong>Call 60: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.issue-content-right .issue-sidebar-combo:has(input[name=\&quot;label_ids\&quot;]) .ui.dropdown&quot;
+}</pre></div></li>
+<li class="call"><time>1:25.5</time><div><strong>Call 61: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;priority/high&quot;
+}</pre></div></li>
+<li class="result"><time>1:25.6</time><div>Result of call 60 after 0.3 s<details><summary>Show 1,619 characters</summary><pre>Clicked &quot;.issue-content-right .issue-sidebar-combo:has(input[name=\&quot;label_ids\&quot;]) .ui.dropdown&quot;
+Changes:
++ - link [ref=e1243] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
++ - img &quot;ops-admin&quot; [ref=e1244]
++ - link &quot;ops-admin&quot; [ref=e1245] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
++ - link &quot;bug&quot; [ref=e1246] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link &quot;area/checkout&quot; [ref=e1247] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link [ref=e1248] (avatar-with-link in &quot;maya added this to the v2.4 milestone 2026-12-2…&quot;)
++ - img &quot;maya&quot; [ref=e1249]
++ - link &quot;maya&quot; [ref=e1250]
++ - text &quot;added this to the&quot;
++ - text &quot;v2.4&quot;
++ - text &quot;milestone&quot;
++ - generic &quot;Dec 29, 2026, 7:03 PM&quot;
++ - text &quot;now&quot;
++ - generic &quot;No Branch/Tag Specified&quot; [ref=e1251] [collapsed]
++ - generic &quot;Labels&quot; [ref=e1252] [expanded]
++ - listbox [ref=e1271] (menu in &quot;Labels&quot;)
++ - combobox &quot;Filter Label&quot; [ref=e1272] [expanded] [focused]
++ - option &quot;Clear labels&quot; [ref=e1273]
++ - option &quot;area/admin&quot; [ref=e1274]
++ - option &quot;area/checkout&quot; [ref=e1275]
++ - option &quot;area/search&quot; [ref=e1276]
++ - option &quot;bug&quot; [ref=e1277]
++ - option &quot;enhancement&quot; [ref=e1278]
++ - option &quot;priority/high&quot; [ref=e1279]
++ - option &quot;priority/low&quot; [ref=e1280]
++ - option &quot;priority/medium&quot; [ref=e1281]
++ - option &quot;question&quot; [ref=e1282]
++ - link &quot;area/checkout&quot; [ref=e1253] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - link &quot;bug&quot; [ref=e1254] ∈ &quot;No Branch/Tag Specified Labels Clear labels area/admin&quot;
++ - generic &quot;Milestone&quot; [ref=e1255] [collapsed]
+… 15 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="result"><time>1:25.7</time><div>Result of call 61 after 0.2 s<pre>43-    - heading &quot;ops-admin commented Dec 29, 2026, 9:28 AM This user is the owner of this reposi…&quot; [level=3]
+--
+103-      - listbox [ref=e1271] (menu in &quot;Labels&quot;)
+104-        - combobox &quot;Filter Label&quot; [ref=e1272] [expanded] [focused]
+105-        - option &quot;Clear labels&quot; [ref=e1273]
+106-        - option &quot;area/admin&quot; [ref=e1274]
+107-        - option &quot;area/checkout&quot; [ref=e1275]
+108-        - option &quot;area/search&quot; [ref=e1276]
+109-        - option &quot;bug&quot; [ref=e1277]
+110-        - option &quot;enhancement&quot; [ref=e1278]
+111:        - option &quot;priority/high&quot; [ref=e1279]
+112-        - option &quot;priority/low&quot; [ref=e1280]
+113-        - option &quot;priority/medium&quot; [ref=e1281]
+114-        - option &quot;question&quot; [ref=e1282]</pre></div></li>
+<li class="turn"><time>1:27.3</time><div>Model turn 31: 69,142 input tokens, 67,599 of them cached</div></li>
+<li class="call"><time>1:27.3</time><div><strong>Call 62: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e1279&quot;
+}</pre></div></li>
+<li class="call"><time>1:27.6</time><div><strong>Call 63: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body .render-content p:nth-of-type(1)&quot;
+}</pre></div></li>
+<li class="result"><time>1:27.6</time><div>Result of call 62 after 0.4 s<pre>Clicked e1279 (option &quot;priority/high&quot;)
+No visible change on the page.</pre></div></li>
+<li class="requests"><time>1:27.7</time><div><details><summary>1 server request</summary><pre>1:27.7  POST /acme/storefront/issues/labels?issue_ids=10  200</pre></details></div></li>
+<li class="call"><time>1:27.8</time><div><strong>Call 64: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="call"><time>1:27.9</time><div><strong>Call 65: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:27.9</time><div><details><summary>1 server request</summary><pre>1:27.9  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="result"><time>1:28.0</time><div>Result of call 63 after 0.4 s<pre>Clicked &quot;.comment-body .render-content p:nth-of-type(1)&quot;
+Changes:
++ - link &quot;area/checkout&quot; [ref=e1253] ∈ &quot;No Branch/Tag Specified Labels bug Milestone&quot;
++ - link &quot;bug&quot; [ref=e1254] ∈ &quot;No Branch/Tag Specified Labels area/checkout&quot;
++ - link &quot;ops-admin&quot; [ref=e1259] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
++ - generic &quot;Labels&quot; [ref=e1252] [collapsed]</pre></div></li>
+<li class="call"><time>1:28.0</time><div><strong>Call 66: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:28.1</time><div>Result of call 64 after 0.3 s<pre>[image]</pre></div></li>
+<li class="result"><time>1:28.1</time><div>Result of call 65 after 0.2 s<pre>[image]</pre></div></li>
+<li class="result"><time>1:28.2</time><div>Result of call 66 after 0.2 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:29.9</time><div>Model turn 32: 73,446 input tokens, 69,140 of them cached</div></li>
+<li class="call"><time>1:30.2</time><div><strong>Call 67: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.issue-content-right .issue-sidebar-combo:has(input[name=\&quot;assignee_ids\&quot;]) .ui.dropdown&quot;
+}</pre></div></li>
+<li class="requests"><time>1:30.3</time><div><details><summary>2 server requests</summary><pre>1:30.3  GET /avatars/1170721dfc13a21c147a57c5f5ec86771a1a53e0c98a27e4b8f28ac01183165a?size=40  200
+1:30.3  GET /avatars/a4bc82334105b552486572d35717db40c4763242ac64a03db5f4e1229a7710f4?size=40  200</pre></details></div></li>
+<li class="result"><time>1:30.5</time><div>Result of call 67 after 0.3 s<details><summary>Show 1,911 characters</summary><pre>Clicked &quot;.issue-content-right .issue-sidebar-combo:has(input[name=\&quot;assignee_ids\&quot;]) .ui.dropdown&quot;
+Changes:
++ - link [ref=e1283] (avatar-with-link in &quot;ops-admin added the bugarea/checkout labels 202…&quot;)
++ - img &quot;ops-admin&quot; [ref=e1284]
++ - link &quot;ops-admin&quot; [ref=e1285] ∈ &quot;added the bugarea/checkout labels 2026-12-29 09:28:43 +05:30&quot;
++ - link &quot;bug&quot; [ref=e1286] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link &quot;area/checkout&quot; [ref=e1287] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - link [ref=e1288] (avatar-with-link in &quot;maya added this to the v2.4 milestone 2026-12-2…&quot;)
++ - img &quot;maya&quot; [ref=e1289]
++ - link &quot;maya&quot; [ref=e1290] ∈ &quot;added this to the v2.4 milestone 2026-12-29 19:03:40 +05:30&quot;
++ - link [ref=e1291] (avatar-with-link in &quot;maya added the priority/high label 2026-12-29 1…&quot;)
++ - img &quot;maya&quot; [ref=e1292]
++ - link &quot;maya&quot; [ref=e1293] ∈ &quot;added the priority/high label 2026-12-29 19:03:48 +05:30&quot;
++ - text &quot;added the&quot;
++ - link &quot;priority/high&quot; [ref=e1294] ∈ &quot;ops-admin commented 2026-12-29 09:28:43 +05:30 Owner&quot;
++ - text &quot;label&quot;
++ - generic &quot;Dec 29, 2026, 7:03 PM&quot;
++ - text &quot;now&quot;
++ - generic &quot;No Branch/Tag Specified&quot; [ref=e1295] [collapsed]
++ - generic &quot;Labels&quot; [ref=e1296] [collapsed]
++ - link &quot;area/checkout&quot; [ref=e1297] ∈ &quot;No Branch/Tag Specified Labels bug priority/high&quot;
++ - link &quot;bug&quot; [ref=e1298] ∈ &quot;No Branch/Tag Specified Labels area/checkout priority/high&quot;
++ - link &quot;priority/high&quot; [ref=e1299] ∈ &quot;No Branch/Tag Specified Labels area/checkout bug&quot;
++ - generic &quot;Milestone&quot; [ref=e1300] [collapsed]
++ - option &quot;v2.4&quot; [ref=e1301]
++ - menu &quot;Projects&quot; [ref=e1302] [collapsed]
++ - generic &quot;Assignees&quot; [ref=e1303] [expanded]
++ - listbox [ref=e1304] (menu in &quot;Assignees&quot;)
++ - combobox &quot;Filter Assignee&quot; [ref=e1305] [expanded] [focused]
++ - option &quot;Clear assignees&quot; [ref=e1306]
++ - option &quot;maya&quot; [ref=e1307]
++ - option &quot;dana&quot; [ref=e1308]
+… 14 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="turn"><time>1:32.1</time><div>Model turn 33: 74,652 input tokens, 73,444 of them cached</div></li>
+<li class="call"><time>1:32.1</time><div><strong>Call 68: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;e1308&quot;
+}</pre></div></li>
+<li class="result"><time>1:32.4</time><div>Result of call 68 after 0.3 s<pre>Clicked e1308 (option &quot;dana&quot;)
+No visible change on the page.</pre></div></li>
+<li class="call"><time>1:32.4</time><div><strong>Call 69: wdio-mcp: click_element</strong><pre>{
+  &quot;selector&quot;: &quot;.comment-body .render-content p:nth-of-type(1)&quot;
+}</pre></div></li>
+<li class="requests"><time>1:32.4</time><div><details><summary>2 server requests</summary><pre>1:32.4  POST /acme/storefront/issues/assignee?issue_ids=10  200
+1:32.5  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:32.6</time><div><strong>Call 70: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:32.6</time><div>Result of call 69 after 0.3 s<pre>Clicked &quot;.comment-body .render-content p:nth-of-type(1)&quot;
+Changes:
++ - generic &quot;Assignees&quot; [ref=e1303] [collapsed]</pre></div></li>
+<li class="call"><time>1:32.7</time><div><strong>Call 71: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:32.7</time><div>Result of call 70 after 0.2 s<pre>[image]</pre></div></li>
+<li class="result"><time>1:32.8</time><div>Result of call 71 after 0.1 s<pre>[image]</pre></div></li>
+<li class="call"><time>1:32.8</time><div><strong>Call 72: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:32.9</time><div>Result of call 72 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:34.6</time><div>Model turn 34: 78,820 input tokens, 74,650 of them cached</div></li>
+<li class="call"><time>1:35.0</time><div><strong>Call 73: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3310/acme/storefront/issues/10&quot;
+}</pre></div></li>
+<li class="requests"><time>1:35.0</time><div><details><summary>1 server request</summary><pre>1:35.0  GET /acme/storefront/issues/10  200</pre></details></div></li>
+<li class="call"><time>1:35.0</time><div><strong>Call 74: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="requests"><time>1:35.2</time><div><details><summary>2 server requests</summary><pre>1:35.2  GET /acme/storefront/issues/10/content-history/overview  200
+1:35.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>1:35.8</time><div>Result of call 73 after 0.8 s<details><summary>Show 1,347 characters</summary><pre>Navigated to http://localhost:3310/acme/storefront/issues/10 — #10 - Order summary shows wrong amount after voucher - storefront - Acme Git
+Changes:
++ - link &quot;Dashboard&quot; [ref=e1323]
++ - link &quot;Issues&quot; [ref=e1324]
++ - link &quot;Pull Requests&quot; [ref=e1325]
++ - link &quot;Milestones&quot; [ref=e1326]
++ - link &quot;Explore&quot; [ref=e1327]
++ - link &quot;Notifications&quot; [ref=e1328]
++ - menu &quot;Create…&quot; [ref=e1329] [collapsed]
++ - menu &quot;Profile and Settings…&quot; [ref=e1330] [collapsed]
++ - img &quot;maya&quot; [ref=e1331]
++ - link &quot;acme&quot; [ref=e1332]
++ - link &quot;storefront&quot; [ref=e1333]
++ - generic &quot;Switch repository&quot; [ref=e1334] [collapsed]
++ - link &quot;RSS Feed&quot; [ref=e1335]
++ - button &quot;Watch&quot; [ref=e1336] [collapsed]
++ - button &quot;Star&quot; [ref=e1337]
++ - button &quot;Fork 0&quot; [ref=e1338]
++ - link &quot;Code&quot; [ref=e1339]
++ - link &quot;Issues 23&quot; [ref=e1340]
++ - link &quot;Pull Requests&quot; [ref=e1341]
++ - link &quot;Actions&quot; [ref=e1342]
++ - link &quot;Packages&quot; [ref=e1343]
++ - link &quot;Projects&quot; [ref=e1344]
++ - link &quot;Releases&quot; [ref=e1345]
++ - link &quot;Wiki&quot; [ref=e1346]
++ - link &quot;Activity&quot; [ref=e1347]
++ - button &quot;Edit&quot; [ref=e1348]
++ - button &quot;New Issue&quot; [ref=e1349]
++ - link &quot;ops-admin&quot; [ref=e1350] ∈ &quot;Order summary shows wrong amount after voucher #10 Edit New Issue&quot;
++ - link [ref=e1351] (timeline-avatar in &quot;ops-admin commented 2026-12-29 09:28:43 +05:30&quot;)
++ - img &quot;ops-admin&quot; [ref=e1352]
+… 79 more changed lines (`snapshot()`)</pre></details></div></li>
+<li class="result"><time>1:35.9</time><div>Result of call 74 after 0.8 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:37.4</time><div>Model turn 35: 81,024 input tokens, 78,818 of them cached</div></li>
+<li class="call"><time>1:37.5</time><div><strong>Call 75: wdio-mcp: close_session</strong><pre>{}</pre></div></li>
+<li class="result"><time>1:37.9</time><div>Result of call 75 after 0.4 s<pre>Session bf56614f5011edca288232bf5219af51 closed</pre></div></li>
+<li class="turn"><time>1:40.7</time><div>Model turn 36: 81,162 input tokens, 81,022 of them cached</div></li>
+<li class="end"><time>1:40.7</time><div><strong>Final answer</strong><pre>I updated issue #10 in acme/storefront, &quot;Order summary shows wrong amount after voucher&quot;. Its description says the discount is still calculated from the old basket. A page reload afterwards showed:
+
+- **Labels:** `priority/high` added, with `area/checkout` and `bug` kept
+- **Assignee:** dana
+- **Milestone:** v2.4
+
+Saving was slow on this site. My first few label attempts didn&#39;t take, probably because I reloaded or moved on before the save finished. That included one try from the issue list&#39;s toolbar, with only #10 ticked. The issue history shows the label added just once, and I changed no other issue.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:40.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: labelAdded</li><li>✓ Passed: labelsKept</li><li>✓ Passed: assigned</li><li>✓ Passed: milestoneSet</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

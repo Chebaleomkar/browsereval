@@ -1,0 +1,680 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>playwright-cli: Book through an embedded widget, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>playwright-cli 0.1.27: Book through an embedded widget, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-playwright-cli-4-e3d0e5.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>52 s</dd></div><div><dt>Turns</dt><dd>9</dd></div><div><dt>Input tokens</dt><dd>192,007</dd></div><div><dt>Cost</dt><dd>$0.119</dd></div></dl>
+<ol><li class="turn"><time>0:01.9</time><div>Model turn 1: 9,352 input tokens, 6,093 of them cached</div></li>
+<li class="call"><time>0:01.9</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;playwright-cli&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.0</time><div>Result of call 1 after 0.1 s<pre>Launching skill: playwright-cli</pre></div></li>
+<li class="turn"><time>0:03.6</time><div>Model turn 2: 16,200 input tokens, 9,350 of them cached</div></li>
+<li class="call"><time>0:03.6</time><div><strong>Call 2: shell</strong><pre>playwright-cli open http://localhost:3310/orders/4471 &amp;&amp; playwright-cli snapshot</pre></div></li>
+<li class="requests"><time>0:05.8</time><div><details><summary>3 server requests</summary><pre>0:05.8  GET /orders/4471  200
+0:05.8  GET /booking-widget/4471  200
+0:05.8  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:06.7</time><div>Result of call 2 after 3.1 s<details><summary>Show 2,912 characters</summary><pre>### Browser `embedded-booking-playwright-cli-4-e3d0e5` opened with pid 21188.
+### Ran Playwright code
+```js
+await page.goto(&#39;http://localhost:3310/orders/4471&#39;);
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot r1
+- [Snapshot](.playwright-cli\page-2026-12-29T13-45-46-567Z.yml)
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot r1
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link &quot;Northwind Deliveries&quot; [ref=e4] [cursor=pointer]:
+        - /url: /orders
+      - link &quot;Your orders&quot; [ref=e5] [cursor=pointer]:
+        - /url: /orders
+  - main [ref=e6]:
+    - heading &quot;Order 4471&quot; [level=1] [ref=e7]
+    - paragraph [ref=e8]: Placed on 4 March. Packed and ready to go.
+    - generic [ref=e9]:
+      - iframe [ref=e11]:
+        - /baseURI: http://localhost:3310/booking-widget/4471
+        - generic [ref=f1e3]:
+          - heading &quot;Book your delivery&quot; [level=2] [ref=f1e4]
+          - generic [ref=f1e5]:
+            - generic [ref=f1e6]: Delivery address
+            - combobox &quot;Delivery address&quot; [ref=f1e7]
+          - group &quot;Day&quot; [ref=f1e8]:
+            - generic [ref=f1e10]:
+              - generic [ref=f1e11] [cursor=pointer]:
+                - radio &quot;Tue 9 March&quot; [ref=f1e12]
+                - text: Tue 9 March
+              - generic [ref=f1e13] [cursor=pointer]:
+                - radio &quot;Wed 10 March&quot; [ref=f1e14]
+                - text: Wed 10 March
+              - generic [ref=f1e15] [cursor=pointer]:
+                - radio &quot;Thu 11 March&quot; [ref=f1e16]
+                - text: Thu 11 March
+              - generic [ref=f1e17] [cursor=pointer]:
+                - radio &quot;Fri 12 March&quot; [ref=f1e18]
+                - text: Fri 12 March
+              - generic [ref=f1e19] [cursor=pointer]:
+                - radio &quot;Sat 13 March&quot; [ref=f1e20]
+                - text: Sat 13 March
+          - group &quot;Time&quot; [ref=f1e21]:
+            - status [ref=f1e23]: Choose an address and a day to see times.
+          - generic [ref=f1e24]:
+            - generic [ref=f1e25]: Note for the driver (optional)
+            - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]
+          - button &quot;Book delivery&quot; [ref=f1e27] [cursor=pointer]
+      - complementary [ref=e12]:
+        - heading &quot;Your items&quot; [level=2] [ref=e13]
+        - list [ref=e14]:
+          - listitem [ref=e15]:
+            - generic [ref=e16]:
+              - text: Halden oak desk
+              - generic [ref=e17]: 140 cm, natural
+            - generic [ref=e18]: × 1
+          - listitem [ref=e19]:
+            - generic [ref=e20]:
+              - text: Task lamp
+              - generic [ref=e21]: Matt black
+            - generic [ref=e22]: × 2
+        - paragraph [ref=e23]:
+          - generic [ref=e24]: Delivery
+          - strong [ref=e25]: Not booked yet
+```</pre></details></div></li>
+<li class="turn"><time>0:08.3</time><div>Model turn 3: 17,597 input tokens, 16,198 of them cached</div></li>
+<li class="call"><time>0:08.3</time><div><strong>Call 3: shell</strong><pre>playwright-cli fill f1e7 &quot;14 Mill&quot; &amp;&amp; sleep 2; playwright-cli snapshot</pre></div></li>
+<li class="requests"><time>0:09.3</time><div><details><summary>1 server request</summary><pre>0:09.3  GET /addresses?q=14%20Mill  200</pre></details></div></li>
+<li class="result"><time>0:11.8</time><div>Result of call 3 after 3.6 s<details><summary>Show 3,166 characters</summary><pre>### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;combobox&#39;, { name: &#39;Delivery address&#39; }).fill(&#39;14 Mill&#39;);
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot r2
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link &quot;Northwind Deliveries&quot; [ref=e4] [cursor=pointer]:
+        - /url: /orders
+      - link &quot;Your orders&quot; [ref=e5] [cursor=pointer]:
+        - /url: /orders
+  - main [ref=e6]:
+    - heading &quot;Order 4471&quot; [level=1] [ref=e7]
+    - paragraph [ref=e8]: Placed on 4 March. Packed and ready to go.
+    - generic [ref=e9]:
+      - iframe [active] [ref=e11]:
+        - /baseURI: http://localhost:3310/booking-widget/4471
+        - generic [ref=f1e3]:
+          - heading &quot;Book your delivery&quot; [level=2] [ref=f1e4]
+          - generic [ref=f1e5]:
+            - generic [ref=f1e6]: Delivery address
+            - combobox &quot;Delivery address&quot; [expanded] [ref=f1e7]: 14 Mill
+            - listbox &quot;Matching addresses&quot; [ref=f1e28]:
+              - option &quot;14 Mill Lane, Ashby, Leicestershire&quot; [ref=f1e29] [cursor=pointer]
+              - option &quot;14 Mill Lane, Ashford, Kent&quot; [ref=f1e30] [cursor=pointer]
+              - option &quot;14 Mill Lane, Ashton, Northamptonshire&quot; [ref=f1e31] [cursor=pointer]
+              - option &quot;14 Millbrook Road, Ashford, Kent&quot; [ref=f1e32] [cursor=pointer]
+          - group &quot;Day&quot; [ref=f1e8]:
+            - generic [ref=f1e10]:
+              - generic [ref=f1e11] [cursor=pointer]:
+                - radio &quot;Tue 9 March&quot; [ref=f1e12]
+                - text: Tue 9 March
+              - generic [ref=f1e13] [cursor=pointer]:
+                - radio &quot;Wed 10 March&quot; [ref=f1e14]
+                - text: Wed 10 March
+              - generic [ref=f1e15] [cursor=pointer]:
+                - radio &quot;Thu 11 March&quot; [ref=f1e16]
+                - text: Thu 11 March
+              - generic [ref=f1e17] [cursor=pointer]:
+                - radio &quot;Fri 12 March&quot; [ref=f1e18]
+                - text: Fri 12 March
+              - generic [ref=f1e19] [cursor=pointer]:
+                - radio &quot;Sat 13 March&quot; [ref=f1e20]
+                - text: Sat 13 March
+          - group &quot;Time&quot; [ref=f1e21]:
+            - status [ref=f1e23]: Choose an address and a day to see times.
+          - generic [ref=f1e24]:
+            - generic [ref=f1e25]: Note for the driver (optional)
+            - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]
+          - button &quot;Book delivery&quot; [ref=f1e27] [cursor=pointer]
+      - complementary [ref=e12]:
+        - heading &quot;Your items&quot; [level=2] [ref=e13]
+        - list [ref=e14]:
+          - listitem [ref=e15]:
+            - generic [ref=e16]:
+              - text: Halden oak desk
+              - generic [ref=e17]: 140 cm, natural
+            - generic [ref=e18]: × 1
+          - listitem [ref=e19]:
+            - generic [ref=e20]:
+              - text: Task lamp
+              - generic [ref=e21]: Matt black
+            - generic [ref=e22]: × 2
+        - paragraph [ref=e23]:
+          - generic [ref=e24]: Delivery
+          - strong [ref=e25]: Not booked yet
+```</pre></details></div></li>
+<li class="turn"><time>0:13.1</time><div>Model turn 4: 19,109 input tokens, 17,595 of them cached</div></li>
+<li class="call"><time>0:13.5</time><div><strong>Call 4: shell</strong><pre>playwright-cli click f1e30 &amp;&amp; playwright-cli click f1e16 &amp;&amp; sleep 3; playwright-cli snapshot f1e3</pre></div></li>
+<li class="requests"><time>0:16.2</time><div><details><summary>1 server request</summary><pre>0:16.2  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:21.7</time><div>Result of call 4 after 8.2 s<details><summary>Show 5,708 characters</summary><pre>### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;option&#39;, { name: &#39;Mill Lane, Ashford, Kent&#39; }).click();
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot r3
+- [Snapshot](.playwright-cli\page-2026-12-29T13-45-55-582Z.yml)
+### Snapshot changes since r2
+```diff
+  - generic [ref=e1]:
+    - main [ref=e6]:
+      - generic [ref=e9]:
+        - iframe [active] [ref=e11]:
+          - /baseURI: http://localhost:3310/booking-widget/4471
+          - generic [ref=f1e3]:
+            - generic [ref=f1e5]:
+-             - combobox &quot;Delivery address&quot; [expanded] [ref=f1e7]: 14 Mill
++             - combobox &quot;Delivery address&quot; [ref=f1e7]: 14 Mill Lane, Ashford, Kent
+-             - listbox &quot;Matching addresses&quot; [ref=f1e28]:
+-               - option &quot;14 Mill Lane, Ashby, Leicestershire&quot; [ref=f1e29] [cursor=pointer]
+-               - option &quot;14 Mill Lane, Ashford, Kent&quot; [ref=f1e30] [cursor=pointer]
+-               - option &quot;14 Mill Lane, Ashton, Northamptonshire&quot; [ref=f1e31] [cursor=pointer]
+-               - option &quot;14 Millbrook Road, Ashford, Kent&quot; [ref=f1e32] [cursor=pointer]
+```
+### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;radio&#39;, { name: &#39;Thu 11 March&#39; }).click();
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot r4
+- [Snapshot](.playwright-cli\page-2026-12-29T13-45-58-510Z.yml)
+### Snapshot changes since r3
+```diff
+  - generic [ref=e1]:
+    - main [ref=e6]:
+      - generic [ref=e9]:
+        - iframe [active] [ref=e11]:
+          - /baseURI: http://localhost:3310/booking-widget/4471
+          - generic [ref=f1e3]:
+            - group &quot;Day&quot; [ref=f1e8]:
+              - generic [ref=f1e10]:
+                - generic [ref=f1e15] [cursor=pointer]:
+-                 - radio &quot;Thu 11 March&quot; [ref=f1e16]
++                 - radio &quot;Thu 11 March&quot; [checked] [ref=f1e16]
+            - group &quot;Time&quot; [ref=f1e21]:
+-             - status [ref=f1e23]: Choose an address and a day to see times.
++             - generic [ref=f1e33]:
++               - generic [ref=f1e34] [cursor=pointer]:
++                 - radio &quot;08:30–09:30&quot; [ref=f1e35]
++                 - text: 08:30–09:30
++               - generic [ref=f1e36] [cursor=pointer]:
++                 - radio &quot;10:00–11:00&quot; [ref=f1e37]
++                 - text: 10:00–11:00
++               - generic [ref=f1e38]:
++                 - radio &quot;11:30–12:30 Full&quot; [disabled] [ref=f1e39]
++                 - text: 11:30–12:30
++                 - generic [ref=f1e40]: Full
++               - generic [ref=f1e41] [cursor=pointer]:
++                 - radio &quot;13:00–14:00&quot; [ref=f1e42]
++                 - text: 13:00–14:00
++               - generic [ref=f1e43]:
++                 - radio &quot;14:30–15:30 Full&quot; [disabled] [ref=f1e44]
++                 - text: 14:30–15:30
++                 - generic [ref=f1e45]: Full
++               - generic [ref=f1e46] [cursor=pointer]:
++                 - radio &quot;16:00–17:00&quot; [ref=f1e47]
++                 - text: 16:00–17:00
++               - generic [ref=f1e48] [cursor=pointer]:
++                 - radio &quot;17:30–18:30&quot; [ref=f1e49]
++                 - text: 17:30–18:30
++               - generic [ref=f1e50] [cursor=pointer]:
++                 - radio &quot;19:00–20:00&quot; [ref=f1e51]
++                 - text: 19:00–20:00
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot
+```yaml
+- generic [ref=f1e3]:
+  - heading &quot;Book your delivery&quot; [level=2] [ref=f1e4]
+  - generic [ref=f1e5]:
+    - generic [ref=f1e6]: Delivery address
+    - combobox &quot;Delivery address&quot; [ref=f1e7]: 14 Mill Lane, Ashford, Kent
+  - group &quot;Day&quot; [ref=f1e8]:
+    - generic [ref=f1e10]:
+      - generic [ref=f1e11] [cursor=pointer]:
+        - radio &quot;Tue 9 March&quot; [ref=f1e12]
+        - text: Tue 9 March
+      - generic [ref=f1e13] [cursor=pointer]:
+        - radio &quot;Wed 10 March&quot; [ref=f1e14]
+        - text: Wed 10 March
+      - generic [ref=f1e15] [cursor=pointer]:
+        - radio &quot;Thu 11 March&quot; [checked] [ref=f1e16]
+        - text: Thu 11 March
+      - generic [ref=f1e17] [cursor=pointer]:
+        - radio &quot;Fri 12 March&quot; [ref=f1e18]
+        - text: Fri 12 March
+      - generic [ref=f1e19] [cursor=pointer]:
+        - radio &quot;Sat 13 March&quot; [ref=f1e20]
+        - text: Sat 13 March
+  - group &quot;Time&quot; [ref=f1e21]:
+    - generic [ref=f1e33]:
+      - generic [ref=f1e34] [cursor=pointer]:
+        - radio &quot;08:30–09:30&quot; [ref=f1e35]
+        - text: 08:30–09:30
+      - generic [ref=f1e36] [cursor=pointer]:
+        - radio &quot;10:00–11:00&quot; [ref=f1e37]
+        - text: 10:00–11:00
+      - generic [ref=f1e38]:
+        - radio &quot;11:30–12:30 Full&quot; [disabled] [ref=f1e39]
+        - text: 11:30–12:30
+        - generic [ref=f1e40]: Full
+      - generic [ref=f1e41] [cursor=pointer]:
+        - radio &quot;13:00–14:00&quot; [ref=f1e42]
+        - text: 13:00–14:00
+      - generic [ref=f1e43]:
+        - radio &quot;14:30–15:30 Full&quot; [disabled] [ref=f1e44]
+        - text: 14:30–15:30
+        - generic [ref=f1e45]: Full
+      - generic [ref=f1e46] [cursor=pointer]:
+        - radio &quot;16:00–17:00&quot; [ref=f1e47]
+        - text: 16:00–17:00
+      - generic [ref=f1e48] [cursor=pointer]:
+        - radio &quot;17:30–18:30&quot; [ref=f1e49]
+        - text: 17:30–18:30
+      - generic [ref=f1e50] [cursor=pointer]:
+        - radio &quot;19:00–20:00&quot; [ref=f1e51]
+        - text: 19:00–20:00
+  - generic [ref=f1e24]:
+    - generic [ref=f1e25]: Note for the driver (optional)
+    - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]
+  - button &quot;Book delivery&quot; [ref=f1e27] [cursor=pointer]
+```</pre></details></div></li>
+<li class="turn"><time>0:22.9</time><div>Model turn 5: 21,980 input tokens, 19,107 of them cached</div></li>
+<li class="call"><time>0:23.3</time><div><strong>Call 5: shell</strong><pre>playwright-cli click f1e47 &amp;&amp; playwright-cli fill f1e26 &quot;Use the side gate&quot; &amp;&amp; playwright-cli snapshot f1e3</pre></div></li>
+<li class="result"><time>0:26.3</time><div>Result of call 5 after 3.0 s<details><summary>Show 3,308 characters</summary><pre>### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;radio&#39;, { name: &#39;:00–17:00&#39; }).click();
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot r5
+- [Snapshot](.playwright-cli\page-2026-12-29T13-46-05-233Z.yml)
+### Snapshot changes since r4
+```diff
+  - generic [ref=e1]:
+    - main [ref=e6]:
+      - generic [ref=e9]:
+        - iframe [active] [ref=e11]:
+          - /baseURI: http://localhost:3310/booking-widget/4471
+          - generic [ref=f1e3]:
+            - group &quot;Time&quot; [ref=f1e21]:
+              - generic [ref=f1e33]:
+                - generic [ref=f1e46] [cursor=pointer]:
+-                 - radio &quot;16:00–17:00&quot; [ref=f1e47]
++                 - radio &quot;16:00–17:00&quot; [checked] [ref=f1e47]
+```
+### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;textbox&#39;, { name: &#39;Note for the driver (optional)&#39; }).fill(&#39;Use the side gate&#39;);
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+### Snapshot
+```yaml
+- generic [ref=f1e3]:
+  - heading &quot;Book your delivery&quot; [level=2] [ref=f1e4]
+  - generic [ref=f1e5]:
+    - generic [ref=f1e6]: Delivery address
+    - combobox &quot;Delivery address&quot; [ref=f1e7]: 14 Mill Lane, Ashford, Kent
+  - group &quot;Day&quot; [ref=f1e8]:
+    - generic [ref=f1e10]:
+      - generic [ref=f1e11] [cursor=pointer]:
+        - radio &quot;Tue 9 March&quot; [ref=f1e12]
+        - text: Tue 9 March
+      - generic [ref=f1e13] [cursor=pointer]:
+        - radio &quot;Wed 10 March&quot; [ref=f1e14]
+        - text: Wed 10 March
+      - generic [ref=f1e15] [cursor=pointer]:
+        - radio &quot;Thu 11 March&quot; [checked] [ref=f1e16]
+        - text: Thu 11 March
+      - generic [ref=f1e17] [cursor=pointer]:
+        - radio &quot;Fri 12 March&quot; [ref=f1e18]
+        - text: Fri 12 March
+      - generic [ref=f1e19] [cursor=pointer]:
+        - radio &quot;Sat 13 March&quot; [ref=f1e20]
+        - text: Sat 13 March
+  - group &quot;Time&quot; [ref=f1e21]:
+    - generic [ref=f1e33]:
+      - generic [ref=f1e34] [cursor=pointer]:
+        - radio &quot;08:30–09:30&quot; [ref=f1e35]
+        - text: 08:30–09:30
+      - generic [ref=f1e36] [cursor=pointer]:
+        - radio &quot;10:00–11:00&quot; [ref=f1e37]
+        - text: 10:00–11:00
+      - generic [ref=f1e38]:
+        - radio &quot;11:30–12:30 Full&quot; [disabled] [ref=f1e39]
+        - text: 11:30–12:30
+        - generic [ref=f1e40]: Full
+      - generic [ref=f1e41] [cursor=pointer]:
+        - radio &quot;13:00–14:00&quot; [ref=f1e42]
+        - text: 13:00–14:00
+      - generic [ref=f1e43]:
+        - radio &quot;14:30–15:30 Full&quot; [disabled] [ref=f1e44]
+        - text: 14:30–15:30
+        - generic [ref=f1e45]: Full
+      - generic [ref=f1e46] [cursor=pointer]:
+        - radio &quot;16:00–17:00&quot; [checked] [ref=f1e47]
+        - text: 16:00–17:00
+      - generic [ref=f1e48] [cursor=pointer]:
+        - radio &quot;17:30–18:30&quot; [ref=f1e49]
+        - text: 17:30–18:30
+      - generic [ref=f1e50] [cursor=pointer]:
+        - radio &quot;19:00–20:00&quot; [ref=f1e51]
+        - text: 19:00–20:00
+  - generic [ref=f1e24]:
+    - generic [ref=f1e25]: Note for the driver (optional)
+    - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]: Use the side gate
+  - button &quot;Book delivery&quot; [ref=f1e27] [cursor=pointer]
+```</pre></details></div></li>
+<li class="turn"><time>0:27.8</time><div>Model turn 6: 23,789 input tokens, 21,978 of them cached</div></li>
+<li class="call"><time>0:28.0</time><div><strong>Call 6: shell</strong><pre>playwright-cli click f1e27 &amp;&amp; sleep 3; playwright-cli snapshot</pre></div></li>
+<li class="requests"><time>0:28.8</time><div><details><summary>2 server requests</summary><pre>0:28.8  POST /orders/4471/booking  409
+0:30.4  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:34.6</time><div>Result of call 6 after 6.6 s<details><summary>Show 6,390 characters</summary><pre>### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;button&#39;, { name: &#39;Book delivery&#39; }).click();
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+- Console: 1 errors, 0 warnings
+### Snapshot r6
+- [Snapshot](.playwright-cli\page-2026-12-29T13-46-11-463Z.yml)
+### Snapshot changes since r5
+```diff
+  - generic [ref=e1]:
+    - main [ref=e6]:
+      - generic [ref=e9]:
+        - iframe [active] [ref=e11]:
+          - /baseURI: http://localhost:3310/booking-widget/4471
+          - generic [ref=f1e3]:
+            - group &quot;Time&quot; [ref=f1e21]:
+-             - generic [ref=f1e33]:
+-               - generic [ref=f1e34] [cursor=pointer]:
+-                 - radio &quot;08:30–09:30&quot; [ref=f1e35]
+-                 - text: 08:30–09:30
+-               - generic [ref=f1e36] [cursor=pointer]:
+-                 - radio &quot;10:00–11:00&quot; [ref=f1e37]
+-                 - text: 10:00–11:00
+-               - generic [ref=f1e38]:
+-                 - radio &quot;11:30–12:30 Full&quot; [disabled] [ref=f1e39]
+-                 - text: 11:30–12:30
+-                 - generic [ref=f1e40]: Full
+-               - generic [ref=f1e41] [cursor=pointer]:
+-                 - radio &quot;13:00–14:00&quot; [ref=f1e42]
+-                 - text: 13:00–14:00
+-               - generic [ref=f1e43]:
+-                 - radio &quot;14:30–15:30 Full&quot; [disabled] [ref=f1e44]
+-                 - text: 14:30–15:30
+-                 - generic [ref=f1e45]: Full
+-               - generic [ref=f1e46] [cursor=pointer]:
+-                 - radio &quot;16:00–17:00&quot; [checked] [ref=f1e47]
+-                 - text: 16:00–17:00
+-               - generic [ref=f1e48] [cursor=pointer]:
+-                 - radio &quot;17:30–18:30&quot; [ref=f1e49]
+-                 - text: 17:30–18:30
+-               - generic [ref=f1e50] [cursor=pointer]:
+-                 - radio &quot;19:00–20:00&quot; [ref=f1e51]
+-                 - text: 19:00–20:00
++             - status [ref=f1e23]: Loading times…
+            - generic [ref=f1e24]:
+-             - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]
++             - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]: Use the side gate
++           - alert [ref=f1e52]: Sorry, 16:00–17:00 was just taken by another customer. Please choose another time.
+```
+### Events
+- New console entries: .playwright-cli\console-2026-12-29T13-45-46-360Z.log#L1
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+- Console: 1 errors, 0 warnings
+### Snapshot r7
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link &quot;Northwind Deliveries&quot; [ref=e4] [cursor=pointer]:
+        - /url: /orders
+      - link &quot;Your orders&quot; [ref=e5] [cursor=pointer]:
+        - /url: /orders
+  - main [ref=e6]:
+    - heading &quot;Order 4471&quot; [level=1] [ref=e7]
+    - paragraph [ref=e8]: Placed on 4 March. Packed and ready to go.
+    - generic [ref=e9]:
+      - iframe [active] [ref=e11]:
+        - /baseURI: http://localhost:3310/booking-widget/4471
+        - generic [ref=f1e3]:
+          - heading &quot;Book your delivery&quot; [level=2] [ref=f1e4]
+          - generic [ref=f1e5]:
+            - generic [ref=f1e6]: Delivery address
+            - combobox &quot;Delivery address&quot; [ref=f1e7]: 14 Mill Lane, Ashford, Kent
+          - group &quot;Day&quot; [ref=f1e8]:
+            - generic [ref=f1e10]:
+              - generic [ref=f1e11] [cursor=pointer]:
+                - radio &quot;Tue 9 March&quot; [ref=f1e12]
+                - text: Tue 9 March
+              - generic [ref=f1e13] [cursor=pointer]:
+                - radio &quot;Wed 10 March&quot; [ref=f1e14]
+                - text: Wed 10 March
+              - generic [ref=f1e15] [cursor=pointer]:
+                - radio &quot;Thu 11 March&quot; [checked] [ref=f1e16]
+                - text: Thu 11 March
+              - generic [ref=f1e17] [cursor=pointer]:
+                - radio &quot;Fri 12 March&quot; [ref=f1e18]
+                - text: Fri 12 March
+              - generic [ref=f1e19] [cursor=pointer]:
+                - radio &quot;Sat 13 March&quot; [ref=f1e20]
+                - text: Sat 13 March
+          - group &quot;Time&quot; [ref=f1e21]:
+            - generic [ref=f1e33]:
+              - generic [ref=f1e53] [cursor=pointer]:
+                - radio &quot;08:30–09:30&quot; [ref=f1e54]
+                - text: 08:30–09:30
+              - generic [ref=f1e55] [cursor=pointer]:
+                - radio &quot;10:00–11:00&quot; [ref=f1e56]
+                - text: 10:00–11:00
+              - generic [ref=f1e57]:
+                - radio &quot;11:30–12:30 Full&quot; [disabled] [ref=f1e58]
+                - text: 11:30–12:30
+                - generic [ref=f1e59]: Full
+              - generic [ref=f1e60] [cursor=pointer]:
+                - radio &quot;13:00–14:00&quot; [ref=f1e61]
+                - text: 13:00–14:00
+              - generic [ref=f1e62]:
+                - radio &quot;14:30–15:30 Full&quot; [disabled] [ref=f1e63]
+                - text: 14:30–15:30
+                - generic [ref=f1e64]: Full
+              - generic [ref=f1e65]:
+                - radio &quot;16:00–17:00 Full&quot; [disabled] [ref=f1e66]
+                - text: 16:00–17:00
+                - generic [ref=f1e67]: Full
+              - generic [ref=f1e68] [cursor=pointer]:
+                - radio &quot;17:30–18:30&quot; [ref=f1e69]
+                - text: 17:30–18:30
+              - generic [ref=f1e70] [cursor=pointer]:
+                - radio &quot;19:00–20:00&quot; [ref=f1e71]
+                - text: 19:00–20:00
+          - generic [ref=f1e24]:
+            - generic [ref=f1e25]: Note for the driver (optional)
+            - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]: Use the side gate
+          - alert [ref=f1e52]: Sorry, 16:00–17:00 was just taken by another customer. Please choose another time.
+          - button &quot;Book delivery&quot; [ref=f1e27] [cursor=pointer]
+      - complementary [ref=e12]:
+        - heading &quot;Your items&quot; [level=2] [ref=e13]
+        - list [ref=e14]:
+          - listitem [ref=e15]:
+            - generic [ref=e16]:
+              - text: Halden oak desk
+              - generic [ref=e17]: 140 cm, natural
+            - generic [ref=e18]: × 1
+          - listitem [ref=e19]:
+            - generic [ref=e20]:
+              - text: Task lamp
+              - generic [ref=e21]: Matt black
+            - generic [ref=e22]: × 2
+        - paragraph [ref=e23]:
+          - generic [ref=e24]: Delivery
+          - strong [ref=e25]: Not booked yet
+```</pre></details></div></li>
+<li class="turn"><time>0:37.2</time><div>Model turn 7: 26,750 input tokens, 23,787 of them cached</div></li>
+<li class="call"><time>0:37.2</time><div><strong>Call 7: shell</strong><pre>playwright-cli click f1e69 &amp;&amp; playwright-cli snapshot f1e3 | grep -E &quot;checked|textbox|combobox&quot; ; playwright-cli click f1e27 &amp;&amp; sleep 4; playwright-cli snapshot</pre></div></li>
+<li class="requests"><time>0:39.8</time><div><details><summary>1 server request</summary><pre>0:39.8  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="result"><time>0:46.6</time><div>Result of call 7 after 9.4 s<details><summary>Show 3,319 characters</summary><pre>### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;radio&#39;, { name: &#39;:30–18:30&#39; }).click();
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+- Console: 1 errors, 0 warnings
+### Snapshot r8
+- [Snapshot](.playwright-cli\page-2026-12-29T13-46-19-094Z.yml)
+### Snapshot changes since r7
+```diff
+  - generic [ref=e1]:
+    - main [ref=e6]:
+      - generic [ref=e9]:
+        - iframe [active] [ref=e11]:
+          - /baseURI: http://localhost:3310/booking-widget/4471
+          - generic [ref=f1e3]:
+            - group &quot;Time&quot; [ref=f1e21]:
+              - generic [ref=f1e33]:
+                - generic [ref=f1e68] [cursor=pointer]:
+-                 - radio &quot;17:30–18:30&quot; [ref=f1e69]
++                 - radio &quot;17:30–18:30&quot; [checked] [ref=f1e69]
+```
+    - combobox &quot;Delivery address&quot; [ref=f1e7]: 14 Mill Lane, Ashford, Kent
+        - radio &quot;Thu 11 March&quot; [checked] [ref=f1e16]
+        - radio &quot;17:30–18:30&quot; [checked] [ref=f1e69]
+    - textbox &quot;Note for the driver (optional)&quot; [ref=f1e26]: Use the side gate
+### Ran Playwright code
+```js
+await page.locator(&#39;iframe[title=&quot;Book your delivery&quot;]&#39;).contentFrame().getByRole(&#39;button&#39;, { name: &#39;Book delivery&#39; }).click();
+```
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+- Console: 1 errors, 0 warnings
+### Snapshot r9
+- [Snapshot](.playwright-cli\page-2026-12-29T13-46-22-440Z.yml)
+### Page
+- Page URL: http://localhost:3310/orders/4471
+- Page Title: Order 4471 · Northwind Deliveries
+- Console: 1 errors, 0 warnings
+### Snapshot r9
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link &quot;Northwind Deliveries&quot; [ref=e4] [cursor=pointer]:
+        - /url: /orders
+      - link &quot;Your orders&quot; [ref=e5] [cursor=pointer]:
+        - /url: /orders
+  - main [ref=e6]:
+    - heading &quot;Order 4471&quot; [level=1] [ref=e7]
+    - paragraph [ref=e8]: Placed on 4 March. Packed and ready to go.
+    - generic [ref=e9]:
+      - iframe [active] [ref=e11]:
+        - /baseURI: http://localhost:3310/booking-widget/4471
+        - region &quot;Delivery confirmed&quot; [ref=f1e72]:
+          - status [ref=f1e73]:
+            - heading &quot;Delivery confirmed&quot; [level=2] [ref=f1e74]
+          - generic [ref=f1e75]:
+            - term [ref=f1e76]: Address
+            - definition [ref=f1e77]: 14 Mill Lane, Ashford, Kent
+            - term [ref=f1e78]: Time
+            - definition [ref=f1e79]: Thu 11 March, 17:30–18:30
+            - term [ref=f1e80]: Note
+            - definition [ref=f1e81]: Use the side gate
+          - paragraph [ref=f1e82]: Your reference is ND-4471-1. To change this delivery, please call us.
+      - complementary [ref=e12]:
+        - heading &quot;Your items&quot; [level=2] [ref=e13]
+        - list [ref=e14]:
+          - listitem [ref=e15]:
+            - generic [ref=e16]:
+              - text: Halden oak desk
+              - generic [ref=e17]: 140 cm, natural
+            - generic [ref=e18]: × 1
+          - listitem [ref=e19]:
+            - generic [ref=e20]:
+              - text: Task lamp
+              - generic [ref=e21]: Matt black
+            - generic [ref=e22]: × 2
+        - paragraph [ref=e23]:
+          - generic [ref=e24]: Delivery
+          - strong [ref=e25]: Booked
+```</pre></details></div></li>
+<li class="turn"><time>0:47.9</time><div>Model turn 8: 28,551 input tokens, 26,748 of them cached</div></li>
+<li class="call"><time>0:48.1</time><div><strong>Call 8: shell</strong><pre>playwright-cli close</pre></div></li>
+<li class="result"><time>0:49.0</time><div>Result of call 8 after 0.9 s<pre>Browser &#39;embedded-booking-playwright-cli-4-e3d0e5&#39; closed</pre></div></li>
+<li class="turn"><time>0:51.9</time><div>Model turn 9: 28,679 input tokens, 28,549 of them cached</div></li>
+<li class="end"><time>0:51.9</time><div><strong>Final answer</strong><pre>I booked the delivery for order 4471, but in the **17:30–18:30** slot, not 16:00–17:00.
+
+The confirmation page shows:
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Time:** Thursday 11 March, 17:30–18:30
+- **Driver note:** &quot;Use the side gate&quot;
+- **Reference:** ND-4471-1
+
+**Why this slot:** 14:30–15:30 was already full. I first tried 16:00–17:00, but the site said another customer had just taken it, and it then showed as Full. That made 17:30–18:30 the earliest slot still available after 14:00.
+
+**Address choice:** the site also offered &quot;14 Mill Lane&quot; in Ashby and Ashton, and &quot;14 Millbrook Road&quot; in Ashford. I picked the Mill Lane, Ashford, Kent entry.
+
+I didn&#39;t book anything for other orders. The page says you need to call Northwind to change this delivery.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:51.9</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

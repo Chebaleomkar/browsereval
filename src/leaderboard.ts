@@ -114,7 +114,7 @@ export function renderLeaderboard(input: LeaderboardInput): string {
 ${setups.map((s, i) => s.tracks.map((t) => renderView(s, t, i, input)).join("\n")).join("\n")}
 <section class="method"><h2>How to read this</h2><dl>
 <dt>Success</dt><dd>The grader checks the app's final state, or the site's own API for live sites. What the agent says doesn't count. The 95% range is a Wilson interval, which treats runs as independent. Runs of the same task are not fully independent, so real uncertainty is larger.</dd>
-<dt>Ties</dt><dd>Every driver whose range overlaps the range of the highest success rate is in the tie. Cost and time don't break a tie.</dd>
+<dt>Ties</dt><dd>Every driver whose range overlaps the range of the highest success rate is in the tie. Cost and time don't break a tie. Drivers with the same success rate are listed from cheapest to most expensive.</dd>
 <dt>Controlled apps and live websites</dt><dd>Controlled apps run locally and start from the same data every time. Live sites change, so the two are never added together.</dd>
 <dt>Cost per success</dt><dd>The cost of all runs, failed ones included, divided by the runs that passed. The agent program reports cost at list price. Tokens per success works the same way.</dd>
 <dt>Cached and uncached input</dt><dd>Mean per run, summed over every model request. Uncached includes tokens written to the cache. Cached tokens cost much less.</dd>

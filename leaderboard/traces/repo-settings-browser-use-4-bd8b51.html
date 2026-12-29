@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>browser-use: Change three settings on a long form, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>browser-use 1.0.12: Change three settings on a long form, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="repo-settings-browser-use-4-bd8b51.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>26 s</dd></div><div><dt>Turns</dt><dd>5</dd></div><div><dt>Input tokens</dt><dd>76,024</dd></div><div><dt>Cost</dt><dd>$0.073</dd></div></dl>
+<ol><li class="turn"><time>0:02.4</time><div>Model turn 1: 9,421 input tokens, 6,099 of them cached</div></li>
+<li class="call"><time>0:02.4</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser-use&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.4</time><div>Result of call 1 after 0.0 s<pre>Launching skill: browser-use</pre></div></li>
+<li class="turn"><time>0:05.4</time><div>Model turn 2: 14,071 input tokens, 9,419 of them cached</div></li>
+<li class="call"><time>0:05.4</time><div><strong>Call 2: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+new_tab(&quot;http://localhost:3320/user/login&quot;); wait_for_load()
+fill_input(&#39;#user_name&#39;,&quot;maya&quot;); fill_input(&#39;#password&#39;,&quot;maya-Pw-4821&quot;)
+press_key(&quot;Enter&quot;); wait_for_load()
+goto_url(&quot;http://localhost:3320/acme/warehouse/settings&quot;); wait_for_load()
+print(page_info())
+print(js(&quot;&quot;&quot;[...document.querySelectorAll(&#39;form&#39;)].map(f=&gt;f.action+&#39; | &#39;+(f.querySelector(&#39;[name=action]&#39;)?.value)+&#39; | &#39;+[...f.elements].filter(e=&gt;e.name&amp;&amp;e.type!=&#39;hidden&#39;).map(e=&gt;e.name+&#39;:&#39;+e.type+&#39;=&#39;+e.value+(e.checked?&#39; [x]&#39;:&#39;&#39;)+(e.disabled?&#39; [dis]&#39;:&#39;&#39;)).join(&#39;; &#39;)).join(&#39;\\n&#39;)&quot;&quot;&quot;))
+PY</pre></div></li>
+<li class="requests"><time>0:07.0</time><div><details><summary>23 server requests</summary><pre>0:07.0  GET /user/login  200
+0:07.0  GET /assets/css/index.BKfBFVjg.css  200
+0:07.0  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:07.0  GET /assets/js/iife.1IvaWjpF.js  200
+0:07.1  GET /assets/img/logo.svg  200
+0:07.1  GET /assets/js/index.DJLIwXVu.js  200
+0:07.1  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:07.1  GET /assets/js/colord.84Q3-V57.js  200
+0:07.1  GET /assets/js/errors.BeaYkwGQ.js  200
+0:07.1  GET /assets/js/dom.CaXPWsJj.js  200
+0:07.1  GET /assets/js/preload-helper.R788qrqa.js  200
+0:07.2  GET /assets/img/favicon.png  200
+0:07.2  GET /assets/img/favicon.svg  200
+0:08.2  POST /user/login  303
+0:08.4  GET /  200
+0:08.5  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:08.5  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:08.5  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:08.5  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:08.6  GET /-/ws  no status
+0:08.8  GET /acme/warehouse/settings  200
+0:08.9  GET /assets/js/dist.Ch1yxXI7.js  200
+0:09.0  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:09.3</time><div>Result of call 2 after 4.0 s<details><summary>Show 2,844 characters</summary><pre>new_tab: BFCF70B17E045152C4190582B9C31ACB http://localhost:3320/user/login
+{&#39;url&#39;: &#39;http://localhost:3320/acme/warehouse/settings&#39;, &#39;title&#39;: &#39;🐴 Repository - warehouse - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1265, &#39;ph&#39;: 4072}
+http://localhost:3320/acme/warehouse/settings | undefined | issues:checkbox=on; pull_requests:checkbox=on; releases:checkbox=on
+[object HTMLInputElement] | update | _autofill_dummy_username:text=; _autofill_dummy_password:password=; repo_name:text=warehouse; template:checkbox=on; description:textarea=Stock service; website:url=
+http://localhost:3320/acme/warehouse/settings/avatar | undefined | avatar:file=
+[object HTMLInputElement] | push-mirror-add | _autofill_dummy_username:text=; _autofill_dummy_password:password=; push_mirror_address:text=; push_mirror_username:text=; push_mirror_password:password=; push_mirror_sync_on_commit:checkbox=on; push_mirror_interval:text=8h0m0s
+[object HTMLInputElement] | advanced | enable_code:checkbox=on [x]; enable_wiki:checkbox=on [x]; enable_external_wiki:radio=false [x]; default_wiki_branch:text=main; wiki_file_title_format:select-one=v2; enable_external_wiki:radio=true; external_wiki_url:url=; enable_internal_tracker:checkbox=on [x]; issues_creation_restriction:select-one=reader; enable_timetracker:checkbox=on [x]; allow_only_contributors_to_track_time:checkbox=on [x]; enable_issue_dependencies:checkbox=on [x]; enable_close_issues_via_commit_in_any_branch:checkbox=on; enable_external_tracker:checkbox=on; external_tracker_url:url=; tracker_url_format:url=; tracker_issue_style:radio=numeric; tracker_issue_style:radio=alphanumeric; tracker_issue_style:radio=regexp; external_tracker_regexp_pattern:text=; enable_projects:checkbox=on [x]; projects_mode:select-one=all; enable_releases:checkbox=on [x]; enable_immutable_releases:checkbox=on; enable_packages:checkbox=on [x]; enable_pulls:checkbox=on [x]; pulls_creation_restriction:select-one=reader; pulls_allow_merge:checkbox=on [x]; pulls_allow_rebase:checkbox=on [x]; pulls_allow_rebase_merge:checkbox=on [x]; pulls_allow_squash:checkbox=on [x]; pulls_allow_fast_forward_only:checkbox=on [x]; pulls_allow_manual_merge:checkbox=on; pulls_default_merge_style:select-one=merge; pulls_default_squash_merge_message:select-one=PR_BODY; default_allow_maintainer_edit:checkbox=on [x]; pulls_allow_merge_update:checkbox=on [x]; pulls_allow_rebase_update:checkbox=on [x]; pulls_default_update_style:select-one=merge; default_delete_branch_after_merge:checkbox=on [x]; enable_autodetect_manual_merge:checkbox=on; pulls_ignore_whitespace:checkbox=on
+[object HTMLInputElement] | signing | trust_model:radio=default [x]; trust_model:radio=collaborator; trust_model:radio=committer; trust_model:radio=collaboratorcommitter
+[object HTMLInputElement] | push-mirror-update | push_mirror_interval:text=</pre></details></div></li>
+<li class="turn"><time>0:11.4</time><div>Model turn 3: 15,756 input tokens, 14,069 of them cached</div></li>
+<li class="call"><time>0:13.4</time><div><strong>Call 3: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+def click(expr):
+    x,y=js(f&quot;(()=&gt;{{const e={expr};e.scrollIntoView({{block:&#39;center&#39;}});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}})()&quot;)
+    click_at_xy(x,y); wait(0.7)
+click(&quot;document.querySelector(&#39;[name=enable_wiki]&#39;)&quot;)
+click(&quot;document.querySelector(&#39;[name=pulls_allow_rebase_merge]&#39;)&quot;)
+click(&quot;document.querySelector(&#39;[name=pulls_default_merge_style]&#39;).closest(&#39;.dropdown&#39;)&quot;)
+click(&quot;[...document.querySelector(&#39;[name=pulls_default_merge_style]&#39;).closest(&#39;.dropdown&#39;).querySelectorAll(&#39;.item&#39;)].find(i=&gt;i.textContent.trim()==&#39;Create squash commit&#39;)&quot;)
+print(js(&quot;[...document.querySelector(&#39;[name=enable_wiki]&#39;).form.elements].filter(e=&gt;/enable_wiki|pulls_allow|merge_style/.test(e.name)).map(e=&gt;[e.name,e.checked,e.value])&quot;))
+capture_screenshot(&quot;before.png&quot;)
+PY</pre></div></li>
+<li class="call"><time>0:13.7</time><div><strong>Call 4: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-yRUhxD\\workspace\\before.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:17.2</time><div>Result of call 3 after 3.8 s<pre>[[&#39;enable_wiki&#39;, False, &#39;on&#39;], [&#39;pulls_allow_merge&#39;, True, &#39;on&#39;], [&#39;pulls_allow_rebase&#39;, True, &#39;on&#39;], [&#39;pulls_allow_rebase_merge&#39;, False, &#39;on&#39;], [&#39;pulls_allow_squash&#39;, True, &#39;on&#39;], [&#39;pulls_allow_fast_forward_only&#39;, True, &#39;on&#39;], [&#39;pulls_allow_manual_merge&#39;, False, &#39;on&#39;], [&#39;pulls_default_merge_style&#39;, None, &#39;squash&#39;], [&#39;pulls_allow_merge_update&#39;, True, &#39;on&#39;], [&#39;pulls_allow_rebase_update&#39;, True, &#39;on&#39;]]</pre></div></li>
+<li class="result"><time>0:17.3</time><div>Result of call 4 after 3.6 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:19.1</time><div>Model turn 4: 17,865 input tokens, 15,754 of them cached</div></li>
+<li class="call"><time>0:20.3</time><div><strong>Call 5: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+click_at_xy(364,696); wait(1); wait_for_load()
+print(js(&quot;document.querySelector(&#39;.flash-message&#39;)?.innerText&quot;))
+goto_url(&quot;http://localhost:3320/acme/warehouse/settings&quot;); wait_for_load()
+print(js(&quot;[...document.querySelector(&#39;[name=enable_wiki]&#39;).form.elements].filter(e=&gt;e.name&amp;&amp;e.type!=&#39;hidden&#39;).map(e=&gt;[e.name,e.type==&#39;checkbox&#39;||e.type==&#39;radio&#39;?e.checked:e.value])&quot;))
+js(&quot;document.querySelector(&#39;[name=pulls_allow_rebase_merge]&#39;).scrollIntoView({block:&#39;center&#39;})&quot;); wait(0.5)
+capture_screenshot(&quot;after.png&quot;)
+release_tabs()
+PY</pre></div></li>
+<li class="requests"><time>0:21.1</time><div><details><summary>5 server requests</summary><pre>0:21.1  POST /acme/warehouse/settings  200
+0:21.2  GET /acme/warehouse/settings  200
+0:21.3  GET /-/ws  no status
+0:22.1  GET /acme/warehouse/settings  200
+0:22.2  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:23.3</time><div>Result of call 5 after 2.9 s<details><summary>Show 1,519 characters</summary><pre>The repository settings have been updated.
+[[&#39;enable_code&#39;, True], [&#39;enable_wiki&#39;, False], [&#39;enable_external_wiki&#39;, False], [&#39;default_wiki_branch&#39;, &#39;main&#39;], [&#39;wiki_file_title_format&#39;, &#39;v2&#39;], [&#39;enable_external_wiki&#39;, False], [&#39;external_wiki_url&#39;, &#39;&#39;], [&#39;enable_internal_tracker&#39;, True], [&#39;issues_creation_restriction&#39;, &#39;reader&#39;], [&#39;enable_timetracker&#39;, True], [&#39;allow_only_contributors_to_track_time&#39;, True], [&#39;enable_issue_dependencies&#39;, True], [&#39;enable_close_issues_via_commit_in_any_branch&#39;, False], [&#39;enable_external_tracker&#39;, False], [&#39;external_tracker_url&#39;, &#39;&#39;], [&#39;tracker_url_format&#39;, &#39;&#39;], [&#39;tracker_issue_style&#39;, False], [&#39;tracker_issue_style&#39;, False], [&#39;tracker_issue_style&#39;, False], [&#39;external_tracker_regexp_pattern&#39;, &#39;&#39;], [&#39;enable_projects&#39;, True], [&#39;projects_mode&#39;, &#39;all&#39;], [&#39;enable_releases&#39;, True], [&#39;enable_immutable_releases&#39;, False], [&#39;enable_packages&#39;, True], [&#39;enable_pulls&#39;, True], [&#39;pulls_creation_restriction&#39;, &#39;reader&#39;], [&#39;pulls_allow_merge&#39;, True], [&#39;pulls_allow_rebase&#39;, True], [&#39;pulls_allow_rebase_merge&#39;, False], [&#39;pulls_allow_squash&#39;, True], [&#39;pulls_allow_fast_forward_only&#39;, True], [&#39;pulls_allow_manual_merge&#39;, False], [&#39;pulls_default_merge_style&#39;, &#39;squash&#39;], [&#39;pulls_default_squash_merge_message&#39;, &#39;PR_BODY&#39;], [&#39;default_allow_maintainer_edit&#39;, True], [&#39;pulls_allow_merge_update&#39;, True], [&#39;pulls_allow_rebase_update&#39;, True], [&#39;pulls_default_update_style&#39;, &#39;merge&#39;], [&#39;default_delete_branch_after_merge&#39;, True], [&#39;enable_autodetect_manual_merge&#39;, False], [&#39;pulls_ignore_whitespace&#39;, False]]</pre></details></div></li>
+<li class="turn"><time>0:25.7</time><div>Model turn 5: 18,911 input tokens, 17,863 of them cached</div></li>
+<li class="end"><time>0:25.7</time><div><strong>Final answer</strong><pre>I made all three changes in the `acme/warehouse` settings. The site confirmed &quot;The repository settings have been updated&quot;, and I reloaded the page to check they saved:
+
+- **Wiki:** now disabled.
+- **&quot;Rebase, then create merge commit&quot;:** no longer allowed.
+- **Default merge style:** now &quot;Create squash commit&quot;.
+
+I didn&#39;t edit any other setting. The other merge styles are still allowed as before. A screenshot of the saved merge settings is at `D:\browsereval-runs\agent-yRUhxD\workspace\after.png`.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:25.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: wikiDisabled</li><li>✓ Passed: rebaseMergeDisallowed</li><li>✓ Passed: squashIsDefault</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

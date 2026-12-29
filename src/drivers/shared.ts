@@ -12,10 +12,29 @@ export const packageVersion = (name: string): string =>
 export const inPackage = (...parts: string[]) => path.join(NODE_MODULES, ...parts);
 
 /** Subcommands of `binary` in a shell command, including chained, piped and looped ones. */
+/**
+ * Agents shorten a command with a shell variable or function, such as ab(){ agent-browser --session t1 "$@"; }.
+ * This writes the full command back wherever the short form is used, with its first argument in place.
+ */
+export function expandHelpers(script: string): string {
+  let text = script;
+  for (const [definition, name, double, single] of script.matchAll(/(?<=^|[;&\s])(\w+)=(?:"(\w[^"]* [^"]*)"|'(\w[^']* [^']*)')/g)) {
+    text = text.replace(definition, "").replace(new RegExp(`\\$(?:${name}|\\{${name}\\})(?=\\s)`, "g"), () => (double ?? single)!);
+  }
+  const helper = /(?<=^|[;&\s])(\w+)\s*\(\)\s*\{([\s\S]*?)(?:;|\n)\s*\}/;
+  for (let found = helper.exec(text); found; found = helper.exec(text)) {
+    const [definition, name, body] = found;
+    const call = new RegExp(`(^|[;&|(\\n]\\s*|\\b(?:do|then|else)\\s+)${name}(?:[ \\t]+('[^']*'|"(?:\\\\.|[^"\\\\])*"|[^\\s;&|)]+))?(?=[\\s;&|)]|$)`, "g");
+    text = text.replace(definition, "").replace(call, (_, before: string, first = "") =>
+      before + body!.trim().replace(/(?:(?<!\\)")?\$(?:1|@|\*)"?|\$\{1\}/g, () => first.replace(/^(['"])([\s\S]*)\1$/, "$2")));
+  }
+  return text;
+}
+
 export function cliActions(use: ToolUse, binary: string): string[] {
   if (use.kind !== "shell") return [];
   const pattern = new RegExp(`(?:^|[;&|(\\n]\\s*|\\b(?:do|then|else)\\s+)${binary}(?:\\.exe)?\\s+((?:-\\S+\\s+)*)([a-z][\\w-]*)`, "g");
-  return [...use.command.matchAll(pattern)].map((m) => m[2]!);
+  return [...expandHelpers(use.command).matchAll(pattern)].map((m) => m[2]!);
 }
 export const mcpActions = (use: ToolUse, server: string): string[] => (use.kind === "mcp" && use.server === server ? [use.tool] : []);
 

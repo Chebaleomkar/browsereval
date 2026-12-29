@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>playwright-mcp: Read a Wikipedia page history, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>playwright-mcp 0.0.88: Read a Wikipedia page history, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="wikipedia-history-playwright-mcp-3-f0e910.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>9 s</dd></div><div><dt>Turns</dt><dd>3</dd></div><div><dt>Input tokens</dt><dd>29,454</dd></div><div><dt>Cost</dt><dd>$0.034</dd></div></dl>
+<ol><li class="turn"><time>0:02.5</time><div>Model turn 1: 8,336 input tokens, 4,640 of them cached</div></li>
+<li class="call"><time>0:02.5</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__playwright__browser_navigate,mcp__playwright__browser_snapshot,mcp__playwright__browser_find,mcp__playwright__browser_click&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.5</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:04.3</time><div>Model turn 2: 9,704 input tokens, 8,334 of them cached</div></li>
+<li class="call"><time>0:04.3</time><div><strong>Call 2: playwright: browser_navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history&quot;
+}</pre></div></li>
+<li class="call"><time>0:04.5</time><div><strong>Call 3: playwright: browser_find</strong><pre>{
+  &quot;regex&quot;: &quot;/bytes/&quot;,
+  &quot;maxResults&quot;: 4
+}</pre></div></li>
+<li class="result"><time>0:06.3</time><div>Result of call 2 after 2.0 s<pre>### Ran Playwright code
+```js
+await page.goto(&#39;https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history&#39;);
+```
+### Page
+- Page URL: https://en.wikipedia.org/w/index.php?title=Web_browser&amp;action=history
+- Page Title: Web browser: Revision history - Wikipedia
+- Console: 0 errors, 1 warnings
+### Snapshot r1
+- [Snapshot](.playwright-mcp\page-2026-12-29T13-43-25-236Z.yml)
+### Events
+- New console entries: .playwright-mcp\console-2026-12-29T13-43-23-690Z.log#L1-L2</pre></div></li>
+<li class="result"><time>0:06.5</time><div>Result of call 3 after 1.9 s<details><summary>Show 3,334 characters</summary><pre>### Result
+Found 50 matches for /bytes/ (showing first 4):
+
+- generic [active] [ref=e1]:
+  - generic [ref=e38]:
+    - main [ref=e42]:
+      - &#39;generic &quot;Web browser: Revision history&quot; [ref=e153]&#39;:
+        - generic [ref=e160]:
+          - generic [ref=e204]:
+            - generic [ref=e207]:
+              - list [ref=e209]:
+                - listitem [ref=e210]:
+                  - generic [ref=e219]:
+                    ...
+                    - generic [ref=e221]:
+                      ...
+                      - text: )
+                  - text: m
+                  - generic [ref=e226]: . .
+                  - text: (34,702 bytes) (−24)
+                  - generic [ref=e227]: . .
+                  - generic [ref=e228]:
+                    - text: (Fix erroneously italicized comma and
+
+----
+
+- generic [active] [ref=e1]:
+  - generic [ref=e38]:
+    - main [ref=e42]:
+      - &#39;generic &quot;Web browser: Revision history&quot; [ref=e153]&#39;:
+        - generic [ref=e160]:
+          - generic [ref=e204]:
+            - generic [ref=e207]:
+              - list [ref=e235]:
+                - listitem [ref=e236]:
+                  - generic [ref=e246]:
+                    ...
+                    - generic [ref=e248]:
+                      ...
+                      - text: )
+                  - text: m
+                  - generic [ref=e253]: . .
+                  - text: (34,726 bytes) (−2)
+                  - generic [ref=e254]: . .
+                  - generic [ref=e255]:
+                    - text: (Fix
+
+----
+
+- generic [active] [ref=e1]:
+  - generic [ref=e38]:
+    - main [ref=e42]:
+      - &#39;generic &quot;Web browser: Revision history&quot; [ref=e153]&#39;:
+        - generic [ref=e160]:
+          - generic [ref=e204]:
+            - generic [ref=e207]:
+              - list [ref=e263]:
+                - listitem [ref=e264]:
+                  - generic [ref=e274]:
+                    ...
+                    - generic [ref=e276]:
+                      ...
+                      - generic [ref=e279]:
+                        ...
+                        - link &quot;contribs&quot; [ref=e280] [cursor=pointer]:
+                          - /url: /wiki/Special:Contributions/Nicknme
+                      - text: )
+                  - generic [ref=e281]: . .
+                  - text: (34,728 bytes) (+4)
+                  - generic [ref=e282]: . .
+                  - text: (Use as of template)
+              - heading &quot;17 August 2026&quot; [level=4] [ref=e283]
+
+----
+
+- generic [active] [ref=e1]:
+  - generic [ref=e38]:
+    - main [ref=e42]:
+      - &#39;generic &quot;Web browser: Revision history&quot; [ref=e153]&#39;:
+        - generic [ref=e160]:
+          - generic [ref=e204]:
+            - generic [ref=e207]:
+              - list [ref=e284]:
+                - listitem [ref=e285]:
+                  - generic [ref=e295]:
+                    ...
+                    - generic [ref=e297]:
+                      ...
+                      - generic [ref=e300]:
+                        ...
+                        - link &quot;contribs&quot; [ref=e301] [cursor=pointer]:
+                          - /url: /wiki/Special:Contributions/BiblioGator
+                      - text: )
+                  - generic [ref=e302]: . .
+                  - text: (34,724 bytes) (−13)
+                  - generic [ref=e303]: . .
+                  - generic [ref=e304]:
+                    - text: (</pre></details></div></li>
+<li class="turn"><time>0:08.8</time><div>Model turn 3: 11,414 input tokens, 9,702 of them cached</div></li>
+<li class="end"><time>0:08.8</time><div><strong>Final answer</strong><pre>The most recent edit in the history of &quot;Web browser&quot; left the article at 34,702 bytes. This is the top entry on the page history, which lists the newest revisions first. The edit changed the size by −24 bytes.
+
+ANSWER: 34702
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:08.8</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected 34702</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

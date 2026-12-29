@@ -122,6 +122,8 @@ export type Outcome = "pass" | "fail" | "false_success" | "blocked" | "timeout" 
 export type Metrics = {
   wallMs: number; toolMs: number; modelMs: number; turns: number;
   usage: Usage; costUsd: number | null;
+  /** The harness was stopped before it gave a cost, so it was worked out from the tokens. */
+  costFromTokens?: true;
   firstRequestTokens: number; tokensBeforeFirstAction: number | null; peakContextTokens: number;
   browserActions: number; failedActions: number;
   /** Approximate: the same kind of action tried again after a failure. Element refs change, so the target may differ. */

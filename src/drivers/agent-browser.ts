@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import type { Driver } from "../types.ts";
-import { chromePath, cliActions, inPackage, packageVersion, VIEWPORT } from "./shared.ts";
+import { chromePath, cliActions, expandHelpers, inPackage, packageVersion, VIEWPORT } from "./shared.ts";
 
 /** Chrome's window frame on Windows, which counts toward --window-size. `set viewport` would only cover one session. */
 const FRAME = process.platform === "win32" ? { width: 18, height: 96 } : { width: 0, height: 0 };
@@ -44,7 +44,7 @@ export const agentBrowser: Driver = {
   actions(use) {
     if (use.kind !== "shell") return [];
     // `--session <name>` would otherwise be read as the subcommand.
-    const command = use.command.replace(/\s--(?:session|namespace|engine)(?:=|\s+)(?:"[^"]*"|'[^']*'|\S+)/g, "");
+    const command = expandHelpers(use.command).replace(/\s--(?:session|namespace|engine)(?:=|\s+)(?:"[^"]*"|'[^']*'|\S+)/g, "");
     return cliActions({ kind: "shell", command }, "agent-browser").filter((a) => !NOT_BROWSER.has(a));
   },
   // `errors` lists the page's own errors as "✗ Error: ...". Those are findings, not failed commands.

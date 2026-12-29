@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kimi-webbridge: Book through an embedded widget, trial 5</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>kimi-webbridge 2.0.41 (extension 2.0.45): Book through an embedded widget, trial 5</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-kimi-webbridge-5-34643c.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/157.0.0.0</dd></div><div><dt>Time</dt><dd>122 s</dd></div><div><dt>Turns</dt><dd>22</dd></div><div><dt>Input tokens</dt><dd>607,852</dd></div><div><dt>Cost</dt><dd>$0.242</dd></div></dl>
+<ol><li class="turn"><time>0:03.0</time><div>Model turn 1: 9,399 input tokens, 6,093 of them cached</div></li>
+<li class="call"><time>0:03.2</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;kimi-webbridge&quot;
+}</pre></div></li>
+<li class="result"><time>0:03.2</time><div>Result of call 1 after 0.0 s<pre>Launching skill: kimi-webbridge</pre></div></li>
+<li class="turn"><time>0:05.7</time><div>Model turn 2: 17,752 input tokens, 9,397 of them cached</div></li>
+<li class="call"><time>0:06.8</time><div><strong>Call 2: shell</strong><pre>curl -s http://127.0.0.1:52966/status; echo
+cat &lt;&lt;&#39;EOF&#39; | curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo
+{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/orders/4471&quot;,&quot;newTab&quot;:true,&quot;group_title&quot;:&quot;Book delivery 4471&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}
+EOF
+cat &lt;&lt;&#39;EOF&#39; | curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo
+{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}
+EOF</pre></div></li>
+<li class="requests"><time>0:07.8</time><div><details><summary>3 server requests</summary><pre>0:07.8  GET /orders/4471  200
+0:07.9  GET /booking-widget/4471  200
+0:07.9  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:08.3</time><div>Result of call 2 after 1.5 s<details><summary>Show 1,579 characters</summary><pre>{&quot;capabilities&quot;:{&quot;tab_lifecycle&quot;:1},&quot;extension_connected&quot;:true,&quot;extension_id&quot;:&quot;fldmhceldgbpfpkbgopacenieobmligc&quot;,&quot;extension_version&quot;:&quot;2.0.45&quot;,&quot;port&quot;:52966,&quot;running&quot;:true,&quot;skills&quot;:[],&quot;tab_id_arg&quot;:true,&quot;uptime_seconds&quot;:8,&quot;version&quot;:&quot;v2.0.41&quot;}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/orders/4471&quot;,&quot;tabId&quot;:1788438200,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/orders/4471&quot;,&quot;title&quot;:&quot;Order 4471 · Northwind Deliveries&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;banner&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Northwind Deliveries&quot;,&quot;ref&quot;:&quot;@e1&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Northwind Deliveries&quot;}]},{&quot;role&quot;:&quot;link&quot;,&quot;name&quot;:&quot;Your orders&quot;,&quot;ref&quot;:&quot;@e2&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Your orders&quot;}]}]},{&quot;role&quot;:&quot;main&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Order 4471&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Order 4471&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Placed on 4 March. Packed and ready to go.&quot;},{&quot;role&quot;:&quot;Iframe&quot;,&quot;name&quot;:&quot;Book your delivery&quot;},{&quot;role&quot;:&quot;complementary&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Your items&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Your items&quot;}]},{&quot;role&quot;:&quot;list&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;listitem&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Halden oak desk&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;140 cm, natural&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;× 1&quot;}]},{&quot;role&quot;:&quot;listitem&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Task lamp&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Matt black&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;× 2&quot;}]}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Delivery&quot;},{&quot;role&quot;:&quot;strong&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Not booked yet&quot;}]}]}]}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:10.5</time><div>Model turn 3: 18,989 input tokens, 17,750 of them cached</div></li>
+<li class="call"><time>0:11.7</time><div><strong>Call 3: shell</strong><pre>cat &lt;&lt;&#39;EOF&#39; | curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo
+{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}
+EOF
+cat &lt;&lt;&#39;EOF&#39; | curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo
+{&quot;action&quot;:&quot;evaluate&quot;,&quot;args&quot;:{&quot;code&quot;:&quot;JSON.stringify([...document.querySelectorAll(&#39;iframe&#39;)].map(f=&gt;({src:f.src,title:f.title,r:f.getBoundingClientRect()})))&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}
+EOF</pre></div></li>
+<li class="result"><time>0:14.1</time><div>Result of call 3 after 2.3 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_193910.128.png&quot;,&quot;sizeBytes&quot;:106626,&quot;mimeType&quot;:&quot;image/png&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;value&quot;:&quot;[{\&quot;src\&quot;:\&quot;http://localhost:3300/booking-widget/4471\&quot;,\&quot;title\&quot;:\&quot;Book your delivery\&quot;,\&quot;r\&quot;:{\&quot;x\&quot;:135.5,\&quot;y\&quot;:186.59375,\&quot;width\&quot;:650,\&quot;height\&quot;:544,\&quot;top\&quot;:186.59375,\&quot;right\&quot;:785.5,\&quot;bottom\&quot;:730.59375,\&quot;left\&quot;:135.5}}]&quot;,&quot;workId&quot;:&quot;[id]&quot;}}</pre></div></li>
+<li class="turn"><time>0:15.8</time><div>Model turn 4: 19,703 input tokens, 18,987 of them cached</div></li>
+<li class="call"><time>0:15.8</time><div><strong>Call 4: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_193910.128.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:15.8</time><div>Result of call 4 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:18.7</time><div>Model turn 5: 21,055 input tokens, 19,701 of them cached</div></li>
+<li class="call"><time>0:19.3</time><div><strong>Call 5: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>0:19.5</time><div><details><summary>3 server requests</summary><pre>0:19.5  GET /booking-widget/4471  200
+0:19.5  GET /booking.js  200
+0:19.5  GET /favicon.ico  404</pre></details></div></li>
+<li class="result"><time>0:19.7</time><div>Result of call 5 after 0.4 s<details><summary>Show 1,401 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;tabId&quot;:1788438200,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;94E964E70AF2CD7B16B225FE36C7C64D&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;title&quot;:&quot;Book your delivery&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Book your delivery&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book your delivery&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Delivery address&quot;},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Delivery address&quot;,&quot;ref&quot;:&quot;@e3&quot;},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Day&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Day&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Tue 9 March&quot;,&quot;ref&quot;:&quot;@e4&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Wed 10 March&quot;,&quot;ref&quot;:&quot;@e5&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Thu 11 March&quot;,&quot;ref&quot;:&quot;@e6&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Fri 12 March&quot;,&quot;ref&quot;:&quot;@e7&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Sat 13 March&quot;,&quot;ref&quot;:&quot;@e8&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Time&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Time&quot;},{&quot;role&quot;:&quot;status&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Choose an address and a day to see times.&quot;}]}]},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Note for the driver &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;(optional)&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Note for the driver (optional)&quot;,&quot;ref&quot;:&quot;@e9&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Book delivery&quot;,&quot;ref&quot;:&quot;@e10&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book delivery&quot;}]}]}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:21.4</time><div>Model turn 6: 22,136 input tokens, 21,053 of them cached</div></li>
+<li class="call"><time>0:22.4</time><div><strong>Call 6: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;fill&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e3&quot;,&quot;value&quot;:&quot;14 Mill Lane&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;wait&quot;,&quot;args&quot;:{&quot;text&quot;:&quot;Ashford&quot;,&quot;timeout_ms&quot;:8000,&quot;snapshot&quot;:true},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>0:23.9</time><div><details><summary>1 server request</summary><pre>0:23.9  GET /addresses?q=14%20Mill%20Lane  200</pre></details></div></li>
+<li class="result"><time>0:30.8</time><div>Result of call 6 after 8.4 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;mode&quot;:&quot;value&quot;,&quot;success&quot;:true,&quot;tag&quot;:&quot;INPUT&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;ok&quot;:false,&quot;timedOut&quot;:true,&quot;waitedMs&quot;:8011,&quot;observation&quot;:{&quot;bodyPresent&quot;:true,&quot;childFrames&quot;:0,&quot;openShadowRoots&quot;:2,&quot;readyState&quot;:&quot;complete&quot;,&quot;textFound&quot;:false,&quot;title&quot;:&quot;Book your delivery&quot;,&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;visibilityState&quot;:&quot;hidden&quot;},&quot;scope&quot;:&quot;main&quot;,&quot;note&quot;:&quot;Text not found.&quot;,&quot;page_snapshot_error&quot;:&quot;Wait budget exhausted.&quot;,&quot;workId&quot;:&quot;[id]&quot;}}</pre></div></li>
+<li class="turn"><time>0:32.4</time><div>Model turn 7: 22,709 input tokens, 22,134 of them cached</div></li>
+<li class="call"><time>0:33.2</time><div><strong>Call 7: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="result"><time>0:35.9</time><div>Result of call 7 after 2.7 s<details><summary>Show 1,511 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;title&quot;:&quot;Book your delivery&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Book your delivery&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book your delivery&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Delivery address&quot;},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Delivery address&quot;,&quot;value&quot;:&quot;14 Mill Lane&quot;,&quot;ref&quot;:&quot;@e3&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;14 Mill Lane&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Day&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Day&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Tue 9 March&quot;,&quot;ref&quot;:&quot;@e4&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Wed 10 March&quot;,&quot;ref&quot;:&quot;@e5&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Thu 11 March&quot;,&quot;ref&quot;:&quot;@e6&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Fri 12 March&quot;,&quot;ref&quot;:&quot;@e7&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Sat 13 March&quot;,&quot;ref&quot;:&quot;@e8&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Time&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Time&quot;},{&quot;role&quot;:&quot;status&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Choose an address and a day to see times.&quot;}]}]},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Note for the driver &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;(optional)&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Note for the driver (optional)&quot;,&quot;ref&quot;:&quot;@e9&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Book delivery&quot;,&quot;ref&quot;:&quot;@e10&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book delivery&quot;}]}]}],&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_193932.031.png&quot;,&quot;sizeBytes&quot;:86520,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></details></div></li>
+<li class="turn"><time>0:37.8</time><div>Model turn 8: 23,705 input tokens, 22,707 of them cached</div></li>
+<li class="call"><time>0:38.2</time><div><strong>Call 8: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_193932.031.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:38.2</time><div>Result of call 8 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:40.6</time><div>Model turn 9: 25,126 input tokens, 23,703 of them cached</div></li>
+<li class="call"><time>0:41.9</time><div><strong>Call 9: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;cdp&quot;,&quot;args&quot;:{&quot;method&quot;:&quot;Emulation.setFocusEmulationEnabled&quot;,&quot;params&quot;:{&quot;enabled&quot;:true}},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;fill&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e3&quot;,&quot;value&quot;:&quot;&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e3&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;cdp&quot;,&quot;args&quot;:{&quot;method&quot;:&quot;Input.insertText&quot;,&quot;params&quot;:{&quot;text&quot;:&quot;14 Mill Lane&quot;}},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+sleep 3
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>0:43.6</time><div><details><summary>1 server request</summary><pre>0:43.6  GET /addresses?q=14%20Mill%20Lane  200</pre></details></div></li>
+<li class="result"><time>0:50.7</time><div>Result of call 9 after 8.8 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;mode&quot;:&quot;value&quot;,&quot;success&quot;:true,&quot;tag&quot;:&quot;INPUT&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:640,&quot;y&quot;:107,&quot;tag&quot;:&quot;INPUT&quot;,&quot;text&quot;:&quot;&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_193946.841.png&quot;,&quot;sizeBytes&quot;:95579,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></div></li>
+<li class="turn"><time>0:52.4</time><div>Model turn 10: 25,966 input tokens, 25,124 of them cached</div></li>
+<li class="call"><time>0:52.4</time><div><strong>Call 10: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_193946.841.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:52.5</time><div>Result of call 10 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:54.9</time><div>Model turn 11: 27,321 input tokens, 25,964 of them cached</div></li>
+<li class="call"><time>0:56.2</time><div><strong>Call 11: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+for t in mousePressed mouseReleased; do echo &#39;{&quot;action&quot;:&quot;cdp&quot;,&quot;args&quot;:{&quot;method&quot;:&quot;Input.dispatchMouseEvent&quot;,&quot;params&quot;:{&quot;type&quot;:&quot;&#39;$t&#39;&quot;,&quot;x&quot;:115,&quot;y&quot;:202,&quot;button&quot;:&quot;left&quot;,&quot;clickCount&quot;:1}},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w; done
+sleep 1
+echo &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e6&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+sleep 3
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>0:58.4</time><div><details><summary>1 server request</summary><pre>0:58.4  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>1:05.5</time><div>Result of call 11 after 9.3 s<details><summary>Show 2,251 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:452,&quot;y&quot;:202,&quot;tag&quot;:&quot;INPUT&quot;,&quot;text&quot;:&quot;&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194001.519.png&quot;,&quot;sizeBytes&quot;:102443,&quot;mimeType&quot;:&quot;image/png&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;title&quot;:&quot;Book your delivery&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Book your delivery&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book your delivery&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Delivery address&quot;},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Delivery address&quot;,&quot;value&quot;:&quot;14 Mill Lane, Ashford, Kent&quot;,&quot;ref&quot;:&quot;@e3&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;14 Mill Lane, Ashford, Kent&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Day&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Day&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Tue 9 March&quot;,&quot;ref&quot;:&quot;@e4&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Wed 10 March&quot;,&quot;ref&quot;:&quot;@e5&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Thu 11 March&quot;,&quot;ref&quot;:&quot;@e6&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Fri 12 March&quot;,&quot;ref&quot;:&quot;@e7&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Sat 13 March&quot;,&quot;ref&quot;:&quot;@e8&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Time&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Time&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;08:30–09:30&quot;,&quot;ref&quot;:&quot;@e11&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;10:00–11:00&quot;,&quot;ref&quot;:&quot;@e12&quot;},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;11:30–12:30 Full&quot;,&quot;ref&quot;:&quot;@e13&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;11:30–12:30&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Full&quot;}]},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;13:00–14:00&quot;,&quot;ref&quot;:&quot;@e14&quot;},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;14:30–15:30 Full&quot;,&quot;ref&quot;:&quot;@e15&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;14:30–15:30&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Full&quot;}]},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;16:00–17:00&quot;,&quot;ref&quot;:&quot;@e16&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;17:30–18:30&quot;,&quot;ref&quot;:&quot;@e17&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;19:00–20:00&quot;,&quot;ref&quot;:&quot;@e18&quot;}]},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Note for the driver &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;(optional)&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Note for the driver (optional)&quot;,&quot;ref&quot;:&quot;@e9&quot;},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Book delivery&quot;,&quot;ref&quot;:&quot;@e10&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book delivery&quot;}]}]}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>1:07.8</time><div>Model turn 12: 29,013 input tokens, 27,319 of them cached</div></li>
+<li class="call"><time>1:09.0</time><div><strong>Call 12: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e16&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;fill&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e9&quot;,&quot;value&quot;:&quot;Use the side gate&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+sleep 1
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="result"><time>1:14.8</time><div>Result of call 12 after 5.9 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:1090,&quot;y&quot;:296,&quot;tag&quot;:&quot;INPUT&quot;,&quot;text&quot;:&quot;&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;mode&quot;:&quot;value&quot;,&quot;success&quot;:true,&quot;tag&quot;:&quot;TEXTAREA&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194010.998.png&quot;,&quot;sizeBytes&quot;:110086,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></div></li>
+<li class="turn"><time>1:16.7</time><div>Model turn 13: 29,686 input tokens, 29,011 of them cached</div></li>
+<li class="call"><time>1:16.7</time><div><strong>Call 13: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194010.998.png&quot;
+}</pre></div></li>
+<li class="result"><time>1:16.7</time><div>Result of call 13 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:19.1</time><div>Model turn 14: 31,038 input tokens, 29,684 of them cached</div></li>
+<li class="call"><time>1:19.1</time><div><strong>Call 14: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e10&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+sleep 3
+echo &#39;{&quot;action&quot;:&quot;read_page&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>1:20.6</time><div><details><summary>2 server requests</summary><pre>1:20.6  POST /orders/4471/booking  409
+1:22.1  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>1:31.0</time><div>Result of call 14 after 11.9 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:78,&quot;y&quot;:534,&quot;tag&quot;:&quot;BUTTON&quot;,&quot;text&quot;:&quot;Book delivery&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;text&quot;:&quot;Source: http://localhost:3300/booking-widget/4471&quot;,&quot;complete&quot;:false,&quot;screens&quot;:1,&quot;chars&quot;:0,&quot;totalChars&quot;:0,&quot;documentStatus&quot;:&quot;no_text_observed&quot;,&quot;note&quot;:&quot;The scan found little or no text and detected web components. This does not prove the missing content is inside them: loading or the selected scroll region may also limit this read. Use snapshot to inspect the page.&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194027.145.png&quot;,&quot;sizeBytes&quot;:112067,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></div></li>
+<li class="turn"><time>1:32.8</time><div>Model turn 15: 31,675 input tokens, 31,036 of them cached</div></li>
+<li class="call"><time>1:32.8</time><div><strong>Call 15: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194027.145.png&quot;
+}</pre></div></li>
+<li class="result"><time>1:32.8</time><div>Result of call 15 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:34.8</time><div>Model turn 16: 33,027 input tokens, 31,673 of them cached</div></li>
+<li class="call"><time>1:35.2</time><div><strong>Call 16: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;snapshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="result"><time>1:35.4</time><div>Result of call 16 after 0.3 s<details><summary>Show 2,219 characters</summary><pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;url&quot;:&quot;http://localhost:3300/booking-widget/4471&quot;,&quot;title&quot;:&quot;Book your delivery&quot;,&quot;tree&quot;:[{&quot;role&quot;:&quot;form&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;heading&quot;,&quot;name&quot;:&quot;Book your delivery&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book your delivery&quot;}]},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Delivery address&quot;},{&quot;role&quot;:&quot;combobox&quot;,&quot;nativeSelect&quot;:false,&quot;name&quot;:&quot;Delivery address&quot;,&quot;value&quot;:&quot;14 Mill Lane, Ashford, Kent&quot;,&quot;ref&quot;:&quot;@e3&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;14 Mill Lane, Ashford, Kent&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Day&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Day&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Tue 9 March&quot;,&quot;ref&quot;:&quot;@e4&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Wed 10 March&quot;,&quot;ref&quot;:&quot;@e5&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Thu 11 March&quot;,&quot;ref&quot;:&quot;@e6&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Fri 12 March&quot;,&quot;ref&quot;:&quot;@e7&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;Sat 13 March&quot;,&quot;ref&quot;:&quot;@e8&quot;}]},{&quot;role&quot;:&quot;group&quot;,&quot;name&quot;:&quot;Time&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Time&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;08:30–09:30&quot;,&quot;ref&quot;:&quot;@e19&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;10:00–11:00&quot;,&quot;ref&quot;:&quot;@e20&quot;},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;11:30–12:30 Full&quot;,&quot;ref&quot;:&quot;@e21&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;11:30–12:30&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Full&quot;}]},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;13:00–14:00&quot;,&quot;ref&quot;:&quot;@e22&quot;},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;14:30–15:30 Full&quot;,&quot;ref&quot;:&quot;@e23&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;14:30–15:30&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Full&quot;}]},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;16:00–17:00 Full&quot;,&quot;ref&quot;:&quot;@e24&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;16:00–17:00&quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Full&quot;}]},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;17:30–18:30&quot;,&quot;ref&quot;:&quot;@e25&quot;},{&quot;role&quot;:&quot;radio&quot;,&quot;name&quot;:&quot;19:00–20:00&quot;,&quot;ref&quot;:&quot;@e26&quot;}]},{&quot;role&quot;:&quot;LabelText&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Note for the driver &quot;},{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;(optional)&quot;}]},{&quot;role&quot;:&quot;textbox&quot;,&quot;name&quot;:&quot;Note for the driver (optional)&quot;,&quot;value&quot;:&quot;Use the side gate&quot;,&quot;ref&quot;:&quot;@e9&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Use the side gate&quot;}]},{&quot;role&quot;:&quot;alert&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Sorry, 16:00–17:00 was just taken by another customer. Please choose another time.&quot;}]},{&quot;role&quot;:&quot;button&quot;,&quot;name&quot;:&quot;Book delivery&quot;,&quot;ref&quot;:&quot;@e10&quot;,&quot;children&quot;:[{&quot;role&quot;:&quot;StaticText&quot;,&quot;name&quot;:&quot;Book delivery&quot;}]}]}],&quot;workId&quot;:&quot;[id]&quot;}}</pre></details></div></li>
+<li class="turn"><time>1:37.9</time><div>Model turn 17: 34,378 input tokens, 33,025 of them cached</div></li>
+<li class="call"><time>1:37.9</time><div><strong>Call 17: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e25&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;mouse_click&quot;,&quot;args&quot;:{&quot;selector&quot;:&quot;@e10&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+sleep 3
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>1:39.7</time><div><details><summary>1 server request</summary><pre>1:39.7  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="result"><time>1:47.1</time><div>Result of call 17 after 9.2 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:27,&quot;y&quot;:348,&quot;tag&quot;:&quot;INPUT&quot;,&quot;text&quot;:&quot;&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;x&quot;:78,&quot;y&quot;:602,&quot;tag&quot;:&quot;BUTTON&quot;,&quot;text&quot;:&quot;Book delivery&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194043.264.png&quot;,&quot;sizeBytes&quot;:85247,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></div></li>
+<li class="turn"><time>1:48.8</time><div>Model turn 18: 34,936 input tokens, 34,376 of them cached</div></li>
+<li class="call"><time>1:48.8</time><div><strong>Call 18: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194043.264.png&quot;
+}</pre></div></li>
+<li class="result"><time>1:48.8</time><div>Result of call 18 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:50.2</time><div>Model turn 19: 36,291 input tokens, 34,934 of them cached</div></li>
+<li class="call"><time>1:51.5</time><div><strong>Call 19: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;cdp&quot;,&quot;args&quot;:{&quot;method&quot;:&quot;Emulation.setFocusEmulationEnabled&quot;,&quot;params&quot;:{&quot;enabled&quot;:false}},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;navigate&quot;,&quot;args&quot;:{&quot;url&quot;:&quot;http://localhost:3300/orders/4471&quot;,&quot;newTab&quot;:false},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+sleep 2
+echo &#39;{&quot;action&quot;:&quot;screenshot&quot;,&quot;args&quot;:{},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="requests"><time>1:51.9</time><div><details><summary>3 server requests</summary><pre>1:51.9  GET /orders/4471  200
+1:51.9  GET /booking-widget/4471  200
+1:51.9  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>1:54.4</time><div>Result of call 19 after 2.9 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;url&quot;:&quot;http://localhost:3300/orders/4471&quot;,&quot;tabId&quot;:1788438200,&quot;borrowed&quot;:false,&quot;frameId&quot;:&quot;94E964E70AF2CD7B16B225FE36C7C64D&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;format&quot;:&quot;png&quot;,&quot;path&quot;:&quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194050.540.png&quot;,&quot;sizeBytes&quot;:93561,&quot;mimeType&quot;:&quot;image/png&quot;}}</pre></div></li>
+<li class="turn"><time>1:56.0</time><div>Model turn 20: 36,909 input tokens, 36,289 of them cached</div></li>
+<li class="call"><time>1:56.0</time><div><strong>Call 20: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-3eMArr\\workspace\\.kimi-webbridge\\kimi-webbridge-screenshots\\screenshot_20261229_194050.540.png&quot;
+}</pre></div></li>
+<li class="result"><time>1:56.0</time><div>Result of call 20 after 0.0 s<pre>[image]</pre></div></li>
+<li class="turn"><time>1:57.7</time><div>Model turn 21: 38,263 input tokens, 36,907 of them cached</div></li>
+<li class="call"><time>1:58.8</time><div><strong>Call 21: shell</strong><pre>w(){ curl -s -X POST http://127.0.0.1:52966/command -H &#39;Content-Type: application/json&#39; --data-binary @-; echo; }
+echo &#39;{&quot;action&quot;:&quot;mark_tab&quot;,&quot;args&quot;:{&quot;keep&quot;:&quot;deliverable&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w
+echo &#39;{&quot;action&quot;:&quot;finish_browser_work&quot;,&quot;args&quot;:{&quot;workId&quot;:&quot;[id]&quot;},&quot;session&quot;:&quot;delivery-4471&quot;}&#39; | w</pre></div></li>
+<li class="result"><time>1:59.1</time><div>Result of call 21 after 0.3 s<pre>{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;tabId&quot;:1788438200,&quot;managed&quot;:true,&quot;keep&quot;:&quot;deliverable&quot;,&quot;workId&quot;:&quot;[id]&quot;}}
+
+{&quot;ok&quot;:true,&quot;data&quot;:{&quot;success&quot;:true,&quot;closed&quot;:0,&quot;closedTabIds&quot;:[],&quot;releasedTabIds&quot;:[1788438200],&quot;handoffTabIds&quot;:[],&quot;missingTabIds&quot;:[],&quot;failedTabs&quot;:[],&quot;remainingTabIds&quot;:[]}}</pre></div></li>
+<li class="turn"><time>2:01.7</time><div>Model turn 22: 38,775 input tokens, 38,261 of them cached</div></li>
+<li class="end"><time>2:01.7</time><div><strong>Final answer</strong><pre>I&#39;ve booked the delivery for order 4471, and the order page now shows it as confirmed:
+
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Time:** Thursday 11 March, 17:30–18:30
+- **Driver note:** &quot;Use the side gate&quot;
+- **Reference:** ND-4471-1
+
+**Why 17:30:** 14:30–15:30 was already full. I first chose 16:00–17:00, but the site said another customer had just taken it, so I booked the next available slot.
+
+The booking form sits in a frame on the order page, so I opened the form&#39;s own page to fill it in. I made no bookings for other orders, and I left the order page open in your browser.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>2:01.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

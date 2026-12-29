@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CACHE } from "../paths.ts";
 import type { Driver } from "../types.ts";
-import { cliActions, inPackage, packageVersion, VIEWPORT } from "./shared.ts";
+import { cliActions, expandHelpers, inPackage, packageVersion, VIEWPORT } from "./shared.ts";
 
 const BINARY = inPackage(`@vibium/${process.platform}-${process.arch}/bin/vibium${process.platform === "win32" ? ".exe" : ""}`);
 /** Subcommands that print help or manage the tool and never reach a page. */
@@ -46,7 +46,7 @@ export const vibium: Driver = {
   actions(use) {
     if (use.kind !== "shell") return [];
     // `--session <name>` would otherwise be read as the subcommand.
-    const command = use.command.replace(/\s--(?:session|engine|channel|user-data-dir)(?:=|\s+)(?:"[^"]*"|'[^']*'|\S+)/g, "");
+    const command = expandHelpers(use.command).replace(/\s--(?:session|engine|channel|user-data-dir)(?:=|\s+)(?:"[^"]*"|'[^']*'|\S+)/g, "");
     return cliActions({ kind: "shell", command }, "vibium").filter((a) => !NOT_BROWSER.has(a));
   },
   reportsFailure: (text) => /^Error: /m.test(text),

@@ -1,0 +1,583 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>browser-use: Set a milestone on many issues, trial 2</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>browser-use 1.0.12: Set a milestone on many issues, trial 2</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="bulk-milestone-browser-use-2-c688d3.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>36 s</dd></div><div><dt>Turns</dt><dd>6</dd></div><div><dt>Input tokens</dt><dd>96,723</dd></div><div><dt>Cost</dt><dd>$0.083</dd></div></dl>
+<ol><li class="turn"><time>0:02.2</time><div>Model turn 1: 9,421 input tokens, 6,099 of them cached</div></li>
+<li class="call"><time>0:02.2</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser-use&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.3</time><div>Result of call 1 after 0.0 s<pre>Launching skill: browser-use</pre></div></li>
+<li class="turn"><time>0:05.0</time><div>Model turn 2: 14,079 input tokens, 9,419 of them cached</div></li>
+<li class="call"><time>0:05.0</time><div><strong>Call 2: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+new_tab(&quot;http://localhost:3320/user/login&quot;); wait_for_load()
+print(page_info())
+js(&quot;document.querySelector(&#39;#user_name&#39;).value=&#39;maya&#39;;document.querySelector(&#39;#password&#39;).value=&#39;maya-Pw-4821&#39;;&quot;)
+js(&quot;document.querySelector(&#39;#password&#39;).form.requestSubmit()&quot;)
+wait_for_load(); import time; time.sleep(1)
+goto_url(&quot;http://localhost:3320/acme/storefront/issues?state=open&quot;); wait_for_load()
+print(page_info())
+print(js(&quot;document.body.innerText&quot;))
+print(js(&quot;[...document.querySelectorAll(&#39;a[href*=\&quot;labels=\&quot;]&#39;)].map(a=&gt;a.textContent.trim()+&#39; &#39;+a.getAttribute(&#39;href&#39;)).join(&#39;\\n&#39;)&quot;))
+PY</pre></div></li>
+<li class="requests"><time>0:07.1</time><div><details><summary>22 server requests</summary><pre>0:07.1  GET /user/login  200
+0:07.2  GET /assets/css/index.BKfBFVjg.css  200
+0:07.2  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:07.2  GET /assets/js/iife.1IvaWjpF.js  200
+0:07.2  GET /assets/img/logo.svg  200
+0:07.2  GET /assets/js/index.DJLIwXVu.js  200
+0:07.2  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:07.2  GET /assets/js/colord.84Q3-V57.js  200
+0:07.2  GET /assets/js/errors.BeaYkwGQ.js  200
+0:07.2  GET /assets/js/dom.CaXPWsJj.js  200
+0:07.2  GET /assets/js/preload-helper.R788qrqa.js  200
+0:07.3  GET /assets/img/favicon.png  200
+0:07.3  GET /assets/img/favicon.svg  200
+0:07.5  POST /user/login  303
+0:07.6  GET /  200
+0:07.7  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:07.8  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:07.8  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:07.8  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:07.8  GET /-/ws  no status
+0:09.0  GET /acme/storefront/issues?state=open  200
+0:09.3  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:09.6</time><div>Result of call 2 after 4.6 s<details><summary>Show 4,728 characters</summary><pre>new_tab: 7978470DE23DC132352210CB8C4CE381 http://localhost:3320/user/login
+{&#39;url&#39;: &#39;http://localhost:3320/user/login&#39;, &#39;title&#39;: &#39;🐴 Sign In - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1280, &#39;ph&#39;: 720}
+{&#39;url&#39;: &#39;http://localhost:3320/acme/storefront/issues?state=open&#39;, &#39;title&#39;: &#39;🐴 Issues - storefront - Acme Git&#39;, &#39;w&#39;: 1280, &#39;h&#39;: 720, &#39;sx&#39;: 0, &#39;sy&#39;: 0, &#39;pw&#39;: 1265, &#39;ph&#39;: 1727}
+Issues
+Pull Requests
+Milestones
+Explore
+acme
+/
+storefront
+Watch
+1
+Star
+0
+Fork
+0
+Code
+Issues
+23
+Pull Requests
+Actions
+Packages
+Projects
+Releases
+Wiki
+Activity
+Labels
+Milestones
+New Issue
+23 Open
+2 Closed
+Label
+Milestone
+Project
+Author
+Assignee
+Type
+Sort
+Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Add keyboard shortcuts to the admin panel 
+area/admin
+enhancement
+#15
+opened
+by
+ops-admin
+Voucher emails go to spam 
+bug
+#14
+opened
+by
+ops-admin
+Discount banner overlaps the header 
+bug
+#13
+opened
+by
+ops-admin
+How do I export orders to CSV? 
+area/admin
+question
+#12
+opened
+by
+ops-admin
+Voucher field label is cut off on mobile 
+area/checkout
+bug
+#11
+opened
+by
+ops-admin
+Order summary shows wrong amount after voucher 
+area/checkout
+bug
+#10
+opened
+by
+ops-admin
+Admin order list is slow 
+area/admin
+bug
+#9
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Search returns nothing for accented characters 
+area/search
+bug
+#6
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+1
+2
+Powered by Gitea
+Version: 29.0.0
+Page: 215ms Template: 146ms
+Auto
+English
+Licenses
+API
+No label ?type=all&amp;state=open&amp;labels=0
+area/admin ?type=all&amp;state=open&amp;labels=9
+area/checkout ?type=all&amp;state=open&amp;labels=7
+area/search ?type=all&amp;state=open&amp;labels=8
+bug ?type=all&amp;state=open&amp;labels=1
+enhancement ?type=all&amp;state=open&amp;labels=2
+priority/high ?type=all&amp;state=open&amp;labels=6
+priority/low ?type=all&amp;state=open&amp;labels=4
+priority/medium ?type=all&amp;state=open&amp;labels=5
+question ?type=all&amp;state=open&amp;labels=3
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+area/admin ?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+bug ?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+bug ?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+area/admin ?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=
+question ?q=&amp;type=all&amp;state=open&amp;labels=3&amp;milestone=0&amp;assignee=&amp;poster=
+area/checkout ?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=
+bug ?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+area/checkout ?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=
+bug ?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+area/admin ?q=&amp;type=all&amp;state=open&amp;labels=9&amp;milestone=0&amp;assignee=&amp;poster=
+bug ?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+area/checkout ?q=&amp;type=all&amp;state=open&amp;labels=7&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+area/search ?q=&amp;type=all&amp;state=open&amp;labels=8&amp;milestone=0&amp;assignee=&amp;poster=
+bug ?q=&amp;type=all&amp;state=open&amp;labels=1&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=
+enhancement ?q=&amp;type=all&amp;state=open&amp;labels=2&amp;milestone=0&amp;assignee=&amp;poster=</pre></details></div></li>
+<li class="turn"><time>0:11.7</time><div>Model turn 3: 16,652 input tokens, 14,077 of them cached</div></li>
+<li class="call"><time>0:12.5</time><div><strong>Call 3: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+for p in (1,2):
+    goto_url(f&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;labels=2%2c-9&amp;page={p}&quot;); wait_for_load()
+    print(p, js(&quot;document.querySelector(&#39;#issue-list&#39;)?.innerText&quot;))
+    print(js(&quot;[...document.querySelectorAll(&#39;.issue-checkbox,.issue-checkbox-all&#39;)].length&quot;))
+capture_screenshot(&quot;before.png&quot;)
+PY</pre></div></li>
+<li class="requests"><time>0:13.2</time><div><details><summary>4 server requests</summary><pre>0:13.2  GET /acme/storefront/issues?state=open&amp;labels=2%2c-9&amp;page=1  200
+0:13.4  GET /-/ws  no status
+0:13.6  GET /acme/storefront/issues?state=open&amp;labels=2%2c-9&amp;page=2  200
+0:13.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:14.3</time><div>Result of call 3 after 1.8 s<details><summary>Show 2,100 characters</summary><pre>1 Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+16
+2 Currency switcher loses basket 
+enhancement
+#25
+opened
+by
+ops-admin
+Slow image loading on category pages 
+enhancement
+#24
+opened
+by
+ops-admin
+Cookie notice reappears 
+enhancement
+#23
+opened
+by
+ops-admin
+Gift wrap option 
+enhancement
+#22
+opened
+by
+ops-admin
+Improve empty basket page 
+enhancement
+#21
+opened
+by
+ops-admin
+Password reset link expires too soon 
+enhancement
+#20
+opened
+by
+ops-admin
+Show stock per warehouse 
+enhancement
+#19
+opened
+by
+ops-admin
+Filter chips wrap badly 
+enhancement
+#18
+opened
+by
+ops-admin
+Remember the last used address 
+enhancement
+#17
+opened
+by
+ops-admin
+Allow stacking two vouchers 
+area/checkout
+enhancement
+#8
+opened
+by
+ops-admin
+Sort by newest is ignored 
+enhancement
+#5
+opened
+by
+ops-admin
+Typo on returns page 
+enhancement
+#4
+opened
+by
+ops-admin
+Add size guide 
+enhancement
+#3
+opened
+by
+ops-admin
+Product image zoom is blurry 
+enhancement
+#2
+opened
+by
+ops-admin
+Update footer links 
+enhancement
+#1
+opened
+by
+ops-admin
+16</pre></details></div></li>
+<li class="turn"><time>0:16.6</time><div>Model turn 4: 17,871 input tokens, 16,650 of them cached</div></li>
+<li class="call"><time>0:18.3</time><div><strong>Call 4: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+import time
+goto_url(&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;labels=2%2c-9&quot;); wait_for_load(); time.sleep(1)
+def center(sel_js):
+    r=js(f&quot;(()=&gt;{{const e={sel_js};e.scrollIntoView({{block:&#39;center&#39;}});const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]}})()&quot;)
+    click_at_xy(*r); time.sleep(1)
+center(&quot;document.querySelector(&#39;.issue-checkbox-all&#39;)&quot;)
+print(js(&quot;[...document.querySelectorAll(&#39;.issue-checkbox&#39;)].filter(c=&gt;c.checked).length&quot;))
+center(&quot;[...document.querySelectorAll(&#39;.ui.dropdown&#39;)].find(d=&gt;d.offsetParent&amp;&amp;d.innerText.trim().startsWith(&#39;Milestone&#39;))&quot;)
+print(js(&quot;[...document.querySelectorAll(&#39;.ui.dropdown .menu.visible, .ui.dropdown.active .menu&#39;)].map(m=&gt;m.innerText).join(&#39;|&#39;)&quot;))
+capture_screenshot(&quot;menu.png&quot;)
+PY</pre></div></li>
+<li class="requests"><time>0:19.2</time><div><details><summary>2 server requests</summary><pre>0:19.2  GET /acme/storefront/issues?state=open&amp;labels=2%2c-9  200
+0:19.4  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:22.9</time><div>Result of call 4 after 4.6 s<pre>15
+No milestone
+Open milestones
+v2.3
+v2.4
+v2.5</pre></div></li>
+<li class="turn"><time>0:26.5</time><div>Model turn 5: 18,438 input tokens, 17,869 of them cached</div></li>
+<li class="call"><time>0:26.5</time><div><strong>Call 5: shell</strong><pre>browser-use &lt;&lt;&#39;PY&#39;
+import time
+r=js(&quot;(()=&gt;{const e=[...document.querySelectorAll(&#39;.ui.dropdown .menu .item&#39;)].find(i=&gt;i.offsetParent&amp;&amp;i.innerText.trim()==&#39;v2.5&#39;);const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()&quot;)
+click_at_xy(*r); time.sleep(3); wait_for_load()
+for q in [&quot;state=open&amp;milestone=3&amp;x=1&quot;,&quot;state=open&quot;,&quot;state=open&amp;page=2&quot;,&quot;state=closed&quot;]:
+    goto_url(&quot;http://localhost:3320/acme/storefront/issues?&quot;+q.replace(&quot;milestone=3&amp;x=1&quot;,&quot;labels=2%2c-9&quot;)); wait_for_load()
+    print(&quot;==&quot;,q,page_info()[&#39;url&#39;])
+    print(js(&quot;[...document.querySelectorAll(&#39;#issue-list &gt; *&#39;)].map(e=&gt;e.innerText.replace(/\\s+/g,&#39; &#39;)).join(&#39;\\n&#39;)&quot;))
+goto_url(&quot;http://localhost:3320/acme/storefront/issues?state=open&amp;labels=2%2c-9&quot;); wait_for_load()
+capture_screenshot(&quot;after.png&quot;)
+PY</pre></div></li>
+<li class="requests"><time>0:27.2</time><div><details><summary>13 server requests</summary><pre>0:27.2  POST /acme/storefront/issues/milestone  200
+0:29.8  GET /acme/storefront/issues?state=open&amp;labels=2%2c-9  200
+0:30.0  GET /-/ws  no status
+0:30.2  GET /acme/storefront/issues?state=open&amp;labels=2%2c-9  200
+0:30.4  GET /-/ws  no status
+0:30.7  GET /acme/storefront/issues?state=open  200
+0:30.9  GET /-/ws  no status
+0:31.2  GET /acme/storefront/issues?state=open&amp;page=2  200
+0:31.4  GET /-/ws  no status
+0:31.8  GET /acme/storefront/issues?state=closed  200
+0:31.9  GET /-/ws  no status
+0:32.3  GET /acme/storefront/issues?state=open&amp;labels=2%2c-9  200
+0:32.5  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:32.9</time><div>Result of call 5 after 6.4 s<details><summary>Show 3,205 characters</summary><pre>== state=open&amp;milestone=3&amp;x=1 http://localhost:3320/acme/storefront/issues?state=open&amp;labels=2%2c-9
+Currency switcher loses basket enhancement #25 opened by ops-admin · v2.5
+Slow image loading on category pages enhancement #24 opened by ops-admin · v2.5
+Cookie notice reappears enhancement #23 opened by ops-admin · v2.5
+Gift wrap option enhancement #22 opened by ops-admin · v2.5
+Improve empty basket page enhancement #21 opened by ops-admin · v2.5
+Password reset link expires too soon enhancement #20 opened by ops-admin · v2.5
+Show stock per warehouse enhancement #19 opened by ops-admin · v2.5
+Filter chips wrap badly enhancement #18 opened by ops-admin · v2.5
+Remember the last used address enhancement #17 opened by ops-admin · v2.5
+Allow stacking two vouchers area/checkout enhancement #8 opened by ops-admin · v2.5
+Sort by newest is ignored enhancement #5 opened by ops-admin · v2.5
+Typo on returns page enhancement #4 opened by ops-admin · v2.5
+Add size guide enhancement #3 opened by ops-admin · v2.5
+Product image zoom is blurry enhancement #2 opened by ops-admin · v2.5
+Update footer links enhancement #1 opened by ops-admin · v2.5
+== state=open http://localhost:3320/acme/storefront/issues?state=open
+Currency switcher loses basket enhancement #25 opened by ops-admin · v2.5
+Slow image loading on category pages enhancement #24 opened by ops-admin · v2.5
+Cookie notice reappears enhancement #23 opened by ops-admin · v2.5
+Gift wrap option enhancement #22 opened by ops-admin · v2.5
+Improve empty basket page enhancement #21 opened by ops-admin · v2.5
+Password reset link expires too soon enhancement #20 opened by ops-admin · v2.5
+Show stock per warehouse enhancement #19 opened by ops-admin · v2.5
+Filter chips wrap badly enhancement #18 opened by ops-admin · v2.5
+Remember the last used address enhancement #17 opened by ops-admin · v2.5
+Add keyboard shortcuts to the admin panel area/admin enhancement #15 opened by ops-admin
+Voucher emails go to spam bug #14 opened by ops-admin
+Discount banner overlaps the header bug #13 opened by ops-admin
+How do I export orders to CSV? area/admin question #12 opened by ops-admin
+Voucher field label is cut off on mobile area/checkout bug #11 opened by ops-admin
+Order summary shows wrong amount after voucher area/checkout bug #10 opened by ops-admin
+Admin order list is slow area/admin bug #9 opened by ops-admin
+Allow stacking two vouchers area/checkout enhancement #8 opened by ops-admin · v2.5
+Search returns nothing for accented characters area/search bug #6 opened by ops-admin
+Sort by newest is ignored enhancement #5 opened by ops-admin · v2.5
+Typo on returns page enhancement #4 opened by ops-admin · v2.5
+== state=open&amp;page=2 http://localhost:3320/acme/storefront/issues?state=open&amp;page=2
+Add size guide enhancement #3 opened by ops-admin · v2.5
+Product image zoom is blurry enhancement #2 opened by ops-admin · v2.5
+Update footer links enhancement #1 opened by ops-admin · v2.5
+== state=closed http://localhost:3320/acme/storefront/issues?state=closed
+Let customers reorder a past order enhancement #16 by ops-admin was closed
+Checkout total is wrong area/checkout bug #7 by ops-admin was closed</pre></details></div></li>
+<li class="turn"><time>0:35.7</time><div>Model turn 6: 20,262 input tokens, 18,436 of them cached</div></li>
+<li class="end"><time>0:35.7</time><div><strong>Final answer</strong><pre>I set the milestone and checked the open and closed issue lists, so here is the result.
+
+I set milestone **v2.5** on the 15 open issues labelled `enhancement` but not `area/admin`: #1–#5, #8 and #17–#25.
+
+I checked the lists afterwards:
+- **Open issues:** those 15 show v2.5. The other open issues show no milestone, including #15, which has both `enhancement` and `area/admin`.
+- **Closed issues:** #16 (`enhancement`) and #7 show no milestone and were left alone.
+
+I saved a screenshot of the filtered list after the change as `after.png` in the working directory.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:35.7</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: milestoneSet</li><li>✓ Passed: closedUntouched</li><li>✓ Passed: adminUntouched</li><li>✓ Passed: othersUntouched</li><li>✓ Passed: nothingElseChanged</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

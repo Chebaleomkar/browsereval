@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wdio-mcp: Compare releases on PyPI, trial 3</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>wdio-mcp 4.4.1: Compare releases on PyPI, trial 3</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="pypi-newest-release-wdio-mcp-3-47a87c.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>31 s</dd></div><div><dt>Turns</dt><dd>5</dd></div><div><dt>Input tokens</dt><dd>77,951</dd></div><div><dt>Cost</dt><dd>$0.076</dd></div></dl>
+<ol><li class="turn"><time>0:04.1</time><div>Model turn 1: 9,899 input tokens, 4,629 of them cached</div></li>
+<li class="call"><time>0:04.1</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__wdio-mcp__start_session,mcp__wdio-mcp__navigate,mcp__wdio-mcp__snapshot,mcp__wdio-mcp__close_session,mcp__wdio-mcp__get_screenshot&quot;
+}</pre></div></li>
+<li class="result"><time>0:04.1</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:05.8</time><div>Model turn 2: 13,296 input tokens, 9,897 of them cached</div></li>
+<li class="call"><time>0:05.8</time><div><strong>Call 2: wdio-mcp: start_session</strong><pre>{
+  &quot;platform&quot;: &quot;browser&quot;,
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;navigationUrl&quot;: &quot;https://pypi.org/project/boto3/&quot;
+}</pre></div></li>
+<li class="call"><time>0:06.0</time><div><strong>Call 3: wdio-mcp: snapshot</strong><pre>{
+  &quot;full&quot;: true,
+  &quot;viewport&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:12.6</time><div>Result of call 2 after 6.8 s<pre>Chrome browser started in headless mode with sessionId: [removed] (1298x816) and navigated to https://pypi.org/project/boto3/
+Page: https://pypi.org/project/boto3/ · &quot;boto3 · PyPI&quot; · 84 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs.</pre></div></li>
+<li class="result"><time>0:13.8</time><div>Result of call 3 after 7.7 s<details><summary>Show 8,455 characters</summary><pre>- document &quot;boto3 · PyPI&quot; url=https://pypi.org/project/boto3/
+  - banner
+    - link &quot;PyPI&quot; [ref=e2]
+    - search
+      - textbox &quot;Search PyPI&quot; [ref=e3]
+      - button &quot;Search&quot; [ref=e4]
+    - navigation &quot;Main navigation&quot;
+      - list
+        - listitem
+          - link &quot;Blog&quot; [ref=e5]
+        - listitem
+          - link &quot;Docs&quot; [ref=e6]
+        - listitem
+          - link &quot;Log in&quot; [ref=e7]
+        - listitem
+          - link &quot;Register&quot; [ref=e8]
+    - navigation &quot;Localization&quot;
+      - button &quot;Change language&quot; [ref=e9] [collapsed]
+  - main
+    - heading &quot;boto3 1.45.9&quot; [level=1]
+    - paragraph &quot;The AWS SDK for Python (Boto3)&quot;
+    - paragraph
+      - text &quot;pip install boto3&quot;
+      - button &quot;Copy PIP instructions&quot; [ref=e10]
+    - navigation &quot;Navigation for boto3&quot;
+      - tablist
+        - tab &quot;Project description. Focus will be moved to the description.&quot; [ref=e11] [selected]
+        - tab &quot;Release files. Focus will be moved to the release files panel.&quot; [ref=e12]
+        - tab &quot;Release security. Focus will be moved to the security panel.&quot; [ref=e13]
+        - tab &quot;Release history. Focus will be moved to the release history panel.&quot; [ref=e14]
+    - tabpanel &quot;Project description. Focus will be moved to the description.&quot; [ref=e15]
+      - code &quot;=============================== Boto3 - The AWS SDK for Python =============================== |Version| |Python| |License| Boto3 is the Amazon Web Services (AWS) Software Development Kit (SDK) for Python, which allows Python developers to write software that makes use of services like Amazon S3 and Amazon EC2. You can find the latest, most up to date, documentation at our `doc site`_, including a list of services that are supported. Boto3 is maintained and published by `Amazon Web Services`_. Boto (pronounced boh-toh) was named after the fresh water dolphin native to the Amazon river. The name was chosen by the author of the original Boto library, Mitch Garnaat, as a reference to the company. AWS SDK for Python v4 ------------------------------ AWS also offers the AWS SDK for Python v4, a next-generation SDK currently in Developer Preview. It is rebuilt from the ground up with an async-first, modular architecture designed for high-throughput applications. Key differences from Boto3: - **Native async/await** - True concurrency with asyncio, no community wrappers needed - **Per-service packages** - Install only what you need (e.g., ``aws-sdk-dynamodb``) for minimal deployment size - **HTTP/2 bidirectional streaming** - First-class support for streaming services like Bedrock Runtime and Transcribe Streaming Boto3 is generally available and recommended for production workloads. The AWS SDK for Python v4 is intended for evaluation and early feedback only, and is not yet production-ready. Both SDKs coexist in the same project without conflicts. `Learn more about the AWS SDK for Python v4 &lt;https://docs.aws.amazon.com/sdk-for-python/v4/guide/welcome.html&gt;`__ Notices ------- On 2026-04-29, support for Python 3.9 ended for Boto3. This follows the Python Software Foundation `end of support &lt;https://peps.python.org/pep-0596/#lifespan&gt;`__ for the runtime which occurred on 2025-10-31. For more information on deprecations, see this `blog post &lt;https://aws.amazon.com/blogs/developer/python-support-policy-updates-for-aws-sdks-and-tools/&gt;`__. .. _boto: https://docs.pythonboto.org/ .. _`doc site`: https://docs.aws.amazon.com/boto3/latest/ .. _`Amazon Web Services`: https://aws.amazon.com/what-is-aws/ .. |Python| image:: https://img.shields.io/pypi/pyversions/boto3.svg?style=flat :target: https://pypi.python.org/pypi/boto3/ :alt: Python Versions .. |Version| image:: https://img.shields.io/pypi/v/boto3.svg?style=flat :target: https://pypi.python.org/pypi/boto3/ :alt: Package Version .. |License| image:: https://img.shields.io/pypi/l/boto3.svg?style=flat :target: https://github.com/boto/boto3/blob/develop/LICENSE :alt: License Getting Started --------------- Assuming that you have a supported version of Python installed, you can first set up your environment with: .. code-block:: sh $ python -m venv .venv ... $ . .venv/bin/activate Then, you can install boto3 from PyPI with: .. code-block:: sh $ python -m pip install boto3 or install from source with: .. code-block:: sh $ git clone https://github.com/boto/boto3.git $ cd boto3 $ python -m pip install -r requirements.txt $ python -m pip install -e . Using Boto3 ~~~~~~~~~~~~~~ After installing boto3 Next, set up credentials (in e.g. ``~/.aws/credentials``): .. code-block:: ini [default] aws_access_key_id = YOUR_KEY aws_secret_access_key = YOUR_SECRET Then, set up a default region (in e.g. ``~/.aws/config``): .. code-block:: ini [default] region = us-east-1 Other credential configuration methods can be found `here &lt;https://docs.aws.amazon.com/boto3/latest/guide/credentials.html&gt;`__ Then, from a Python interpreter: .. code-block:: python &gt;&gt;&gt; import boto3 &gt;&gt;&gt; s3 = boto3.resource(&#39;s3&#39;) &gt;&gt;&gt; for bucket in s3.buckets.all(): print(bucket.name) Running Tests ~~~~~~~~~~~~~ You can run tests in all supported Python versions using ``tox``. By default, it will run all of the unit and functional tests, but you can also specify your own ``pytest`` options. Note that this requires that you have all supported versions of Python installed, otherwise you must pass ``-e`` or run the ``pytest`` command directly: .. code-block:: sh $ tox $ tox -- unit/test_session.py $ tox -e py26,py33 -- integration/ You can also run individual tests with your default Python version: .. code-block:: sh $ pytest tests/unit Getting Help ------------ We use GitHub issues for tracking bugs and feature requests and have limited bandwidth to address them. Please use these community resources for getting help: * Ask a question on `Stack Overflow &lt;https://stackoverflow.com/&gt;`__ and tag it with `boto3 &lt;https://stackoverflow.com/questions/tagged/boto3&gt;`__ * Open a support ticket with `AWS Support &lt;https://console.aws.amazon.com/support/home#/&gt;`__ * If it turns out that you may have found a bug, please `open an issue &lt;https://github.com/boto/boto3/issues/new&gt;`__ Contributing ------------ We value feedback and contributions from our community. Whether it&#39;s a bug report, new feature, correction, or additional documentation, we welcome your issues and pull requests. Please read through this `CONTRIBUTING &lt;https://github.com/boto/boto3/blob/develop/CONTRIBUTING.rst&gt;`__ document before submitting any issues or pull requests to ensure we have all the necessary information to effectively respond to your contribution. Maintenance and Support for SDK Major Versions ---------------------------------------------- Boto3 was made generally available on 06/22/2015 and is currently in the full support phase of the availability life cycle. For information about maintenance and support for SDK major versions and their underlying dependencies, see the following in the AWS SDKs and Tools Shared Configuration and Credentials Reference Guide: * `AWS SDKs and Tools Maintenance Policy &lt;https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html&gt;`__ * `AWS SDKs and Tools Version Support Matrix &lt;https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html&gt;`__ More Resources -------------- * `NOTICE &lt;https://github.com/boto/boto3/blob/develop/NOTICE&gt;`__ * `Changelog &lt;https://github.com/boto/boto3/blob/develop/CHANGELOG.rst&gt;`__ * `License &lt;https://github.com/boto/boto3/blob/develop/LICENSE&gt;`__&quot;
+      - heading &quot;Project links&quot; [level=2]
+      - list
+        - listitem
+          - link &quot;Homepage&quot; [ref=e16]
+        - listitem
+          - link &quot;Documentation&quot; [ref=e17]
+        - listitem
+          - link &quot;Source&quot; [ref=e18]
+      - heading &quot;Key dates&quot; [level=2]
+      - group
+        - generic &quot;PyPI data&quot; [ref=e19]
+        - text &quot;Data sourced directly from PyPI&#39;s database.&quot;
+      - list
+        - listitem
+          - strong &quot;Released:&quot;
+          - time &quot;2026-12-29 01:50:30 (+05:30)&quot;
+            - text &quot;Dec 29, 2026&quot;
+      - text &quot;Latest release&quot;
+      - heading &quot;1 maintainer&quot; [level=2]
+  - region &quot;Python Software Foundation fundraiser&quot; [ref=e80]
+    - img &quot;Python is for everyone.&quot;
+    - button &quot;Minimize&quot; [ref=e81] [expanded]
+    - region &quot;About the fundraiser&quot; [ref=e82]
+    - link &quot;Donate today (Great choice!) (opens in a new tab)&quot; [ref=e83]
+    - paragraph &quot;This banner ends December 31 (3 days left).&quot;
+    - button &quot;Dismiss for 7 days&quot; [ref=e84]
+    - button &quot;I already donated, hide this&quot; [ref=e85]</pre></details></div></li>
+<li class="turn"><time>0:15.5</time><div>Model turn 3: 17,035 input tokens, 13,294 of them cached</div></li>
+<li class="call"><time>0:15.8</time><div><strong>Call 4: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/ruff/&quot;
+}</pre></div></li>
+<li class="call"><time>0:16.2</time><div><strong>Call 5: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Released&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="call"><time>0:16.6</time><div><strong>Call 6: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;h1&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="call"><time>0:16.9</time><div><strong>Call 7: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/polars/&quot;
+}</pre></div></li>
+<li class="call"><time>0:17.2</time><div><strong>Call 8: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Released&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="call"><time>0:17.5</time><div><strong>Call 9: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;h1&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>0:20.3</time><div>Result of call 4 after 4.5 s<pre>Navigated to https://pypi.org/project/ruff/ — ruff · PyPI
+Page: https://pypi.org/project/ruff/ · &quot;ruff · PyPI&quot; · 267 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="result"><time>0:22.0</time><div>Result of call 5 after 5.8 s<details><summary>Show 1,079 characters</summary><pre>536-        - link &quot;contributors&quot; [ref=e260]
+537-        - text &quot;.&quot;
+538:      - paragraph &quot;Ruff is released under the MIT license.&quot;
+539-      - heading &quot;Show Your Support&quot; [level=2]
+540-        - text &quot;Show Your Support&quot;
+541-        - link [ref=e261] (a in &quot;Ruff Docs | Playground An extremely fast Python…&quot;)
+542-      - paragraph
+543-        - text &quot;If you&#39;re using Ruff, consider adding the Ruff badge to your project&#39;s&quot;
+544-        - code &quot;README.md&quot;
+545-        - text &quot;:&quot;
+546-      - code &quot;[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)&quot;
+547-      - paragraph
+--
+575-      - heading &quot;Key dates&quot; [level=2]
+576-      - group
+577:        - generic &quot;PyPI data&quot; [ref=e270] ∈ &quot;Key dates Data sourced directly from PyPI&#39;s database. Released: Dec 17, 2026&quot;
+578-        - text &quot;Data sourced directly from PyPI&#39;s database.&quot;
+--
+580-        - listitem
+581:          - strong &quot;Released:&quot;
+582-          - time &quot;2026-12-17 22:36:41 (+05:30)&quot;
+583-            - text &quot;Dec 17, 2026&quot;</pre></details></div></li>
+<li class="bad"><time>0:22.1</time><div>Error of call 6 after 5.5 s<pre>strict mode violation: `$(&quot;h1&quot;)` resolved to 2 elements, expected 1.
+Use a ref from `snapshot()` or a narrower selector.</pre></div></li>
+<li class="result"><time>0:25.6</time><div>Result of call 7 after 8.7 s<pre>Navigated to https://pypi.org/project/polars/ — polars · PyPI
+Page: https://pypi.org/project/polars/ · &quot;polars · PyPI&quot; · 139 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.</pre></div></li>
+<li class="result"><time>0:26.4</time><div>Result of call 8 after 9.1 s<pre>239-      - heading &quot;Key dates&quot; [level=2]
+240-      - group
+241:        - generic &quot;PyPI data&quot; [ref=e414] ∈ &quot;Key dates Data sourced directly from PyPI&#39;s database. Released: Nov 24, 2026&quot;
+242-        - text &quot;Data sourced directly from PyPI&#39;s database.&quot;
+--
+244-        - listitem
+245:          - strong &quot;Released:&quot;
+246-          - time &quot;2026-11-24 23:45:56 (+05:30)&quot;
+247-            - text &quot;Nov 24, 2026&quot;</pre></div></li>
+<li class="bad"><time>0:26.4</time><div>Error of call 9 after 8.9 s<pre>strict mode violation: `$(&quot;h1&quot;)` resolved to 2 elements, expected 1.
+Use a ref from `snapshot()` or a narrower selector.</pre></div></li>
+<li class="turn"><time>0:28.6</time><div>Model turn 4: 18,763 input tokens, 17,033 of them cached</div></li>
+<li class="call"><time>0:28.6</time><div><strong>Call 10: wdio-mcp: close_session</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:28.8</time><div>Result of call 10 after 0.2 s<pre>Session f6cfc1e636b962ac69224e700f5afb11 closed</pre></div></li>
+<li class="turn"><time>0:31.0</time><div>Model turn 5: 18,958 input tokens, 18,761 of them cached</div></li>
+<li class="end"><time>0:31.0</time><div><strong>Final answer</strong><pre>boto3 published its latest stable version most recently. These are the &quot;Released&quot; dates on each project page, with times as the browser showed them (UTC+05:30):
+
+| Package | Latest release shown on the page |
+|---|---|
+| boto3 1.45.9 | Dec 29, 2026, 01:50 |
+| ruff | Dec 17, 2026, 22:36 |
+| polars | Nov 24, 2026, 23:45 |
+
+I didn&#39;t record the version numbers for ruff and polars, since the dates alone settle the question.
+
+ANSWER: boto3 1.45.9
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:31.0</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected boto3 1.45.9</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

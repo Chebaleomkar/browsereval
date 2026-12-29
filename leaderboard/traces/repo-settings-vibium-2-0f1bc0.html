@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>vibium: Change three settings on a long form, trial 2</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>vibium 26.11.16: Change three settings on a long form, trial 2</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="repo-settings-vibium-2-0f1bc0.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/157.0.0.0</dd></div><div><dt>Time</dt><dd>36 s</dd></div><div><dt>Turns</dt><dd>11</dd></div><div><dt>Input tokens</dt><dd>233,835</dd></div><div><dt>Cost</dt><dd>$0.120</dd></div></dl>
+<ol><li class="turn"><time>0:02.2</time><div>Model turn 1: 9,405 input tokens, 6,099 of them cached</div></li>
+<li class="call"><time>0:02.2</time><div><strong>Call 1: Skill</strong><pre>{
+  &quot;skill&quot;: &quot;browser&quot;
+}</pre></div></li>
+<li class="result"><time>0:02.3</time><div>Result of call 1 after 0.1 s<pre>Launching skill: browser</pre></div></li>
+<li class="turn"><time>0:04.0</time><div>Model turn 2: 18,181 input tokens, 9,403 of them cached</div></li>
+<li class="call"><time>0:04.0</time><div><strong>Call 2: shell</strong><pre>vibium go http://localhost:3300/user/login &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:06.5</time><div><details><summary>13 server requests</summary><pre>0:06.5  GET /user/login  200
+0:06.6  GET /assets/css/index.BKfBFVjg.css  200
+0:06.6  GET /assets/css/theme-gitea-auto.CUXeVnd3.css  200
+0:06.6  GET /assets/js/iife.1IvaWjpF.js  200
+0:06.6  GET /assets/img/logo.svg  200
+0:06.6  GET /assets/js/index.DJLIwXVu.js  200
+0:06.6  GET /assets/js/rolldown-runtime.9C0vUP4u.js  200
+0:06.6  GET /assets/js/colord.84Q3-V57.js  200
+0:06.6  GET /assets/js/errors.BeaYkwGQ.js  200
+0:06.6  GET /assets/js/dom.CaXPWsJj.js  200
+0:06.6  GET /assets/js/preload-helper.R788qrqa.js  200
+0:06.7  GET /assets/img/favicon.png  200
+0:06.7  GET /assets/img/favicon.svg  200</pre></details></div></li>
+<li class="result"><time>0:07.0</time><div>Result of call 2 after 3.0 s<pre>Navigated to http://localhost:3300/user/login
+@e1 [a] &quot;Home&quot;
+@e2 [a] &quot;Explore&quot;
+@e3 [a] &quot;Help&quot;
+@e4 [a] &quot;Sign In&quot;
+@e5 [input type=&quot;text&quot;] name=&quot;user_name&quot;
+@e6 [input type=&quot;password&quot;] name=&quot;password&quot;
+@e7 [input type=&quot;checkbox&quot;] name=&quot;remember&quot;
+@e8 [button type=&quot;submit&quot;] &quot;Sign In&quot;
+@e9 [a] &quot;Forgot password?&quot;
+@e10 [button type=&quot;button&quot;] &quot;Sign in with a passkey&quot;
+@e11 [input type=&quot;checkbox&quot;] name=&quot;remember&quot;
+@e12 [a] &quot;Powered by Gitea&quot;
+@e13 [div] &quot;Auto&quot;
+@e14 [div] &quot;English
+			
+				Bahasa Indonesia
+				Deutsch
+				English
+			&quot;
+@e15 [a] &quot;Licenses&quot;
+@e16 [a] &quot;API&quot;</pre></div></li>
+<li class="turn"><time>0:08.7</time><div>Model turn 3: 18,576 input tokens, 18,179 of them cached</div></li>
+<li class="call"><time>0:08.7</time><div><strong>Call 3: shell</strong><pre>vibium fill @e5 maya &amp;&amp; vibium fill @e6 &#39;maya-Pw-4821&#39; &amp;&amp; vibium click @e8 &amp;&amp; vibium wait load &amp;&amp; vibium go http://localhost:3300/acme/warehouse/settings &amp;&amp; vibium url &amp;&amp; vibium map</pre></div></li>
+<li class="requests"><time>0:09.8</time><div><details><summary>10 server requests</summary><pre>0:09.8  POST /user/login  303
+0:10.0  GET /  200
+0:10.0  GET /avatars/44bcdc3d1a3893b4c51129565d47ce1eb10c090871f3568b2ae899ce8d673db9?size=48  200
+0:10.1  GET /repo/search?sort=updated&amp;order=desc&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;limit=15&amp;mode=&amp;archived=false  200
+0:10.1  GET /repo/search?count_only=1&amp;uid=2&amp;team_id=0&amp;q=&amp;page=1&amp;mode=  200
+0:10.1  GET /assets/js/user-events.sharedworker.BMdjrpff.js  200
+0:10.1  GET /-/ws  no status
+0:10.5  GET /acme/warehouse/settings  200
+0:10.6  GET /assets/js/dist.Ch1yxXI7.js  200
+0:10.6  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:11.3</time><div>Result of call 3 after 2.6 s<details><summary>Show 5,402 characters</summary><pre>Filled &quot;maya&quot; into #user_name
+Filled &quot;maya-Pw-4821&quot; into #password
+Clicked element: body &gt; div &gt; div &gt; div &gt; div &gt; div &gt; div &gt; form &gt; div:nth-of-type(4) &gt; button
+Page loaded (readyState: complete)
+Navigated to http://localhost:3300/acme/warehouse/settings
+http://localhost:3300/acme/warehouse/settings
+@e1 [a] &quot;Dashboard&quot;
+@e2 [a] &quot;Issues&quot;
+@e3 [a] &quot;Pull Requests&quot;
+@e4 [a] &quot;Milestones&quot;
+@e5 [a] &quot;Explore&quot;
+@e6 [a] &quot;Notifications&quot;
+@e7 [div] &quot;Create…&quot;
+@e8 [div] &quot;Profile and Settings…&quot;
+@e9 [a] &quot;acme&quot;
+@e10 [a] &quot;warehouse&quot;
+@e11 [div] &quot;Switch repository&quot;
+@e12 [a] &quot;RSS Feed&quot;
+@e13 [button type=&quot;button&quot;] &quot;Watch&quot;
+@e14 [a] &quot;Star&quot;
+@e15 [a] &quot;Fork
+	0&quot;
+@e16 [a] &quot;Code&quot;
+@e17 [a] &quot;Issues&quot;
+@e18 [a] &quot;Pull Requests&quot;
+@e19 [a] &quot;Actions&quot;
+@e20 [a] &quot;Packages&quot;
+@e21 [a] &quot;Projects&quot;
+@e22 [a] &quot;Releases&quot;
+@e23 [a] &quot;Wiki&quot;
+@e24 [a] &quot;Activity&quot;
+@e25 [a] &quot;Settings&quot;
+@e26 [a] &quot;Repository&quot;
+@e27 [details] &quot;Access Management
+			
+				
+					Collaborators
+				
+				
+				&quot;
+@e28 [summary] &quot;Access Management&quot;
+@e29 [a] &quot;Collaborators&quot;
+@e30 [a] &quot;Deploy Keys&quot;
+@e31 [a] &quot;Webhooks&quot;
+@e32 [a] &quot;Branches&quot;
+@e33 [a] &quot;Tags&quot;
+@e34 [details] &quot;Actions
+			
+				
+					General
+				
+				
+				
+					Runners
+		&quot;
+@e35 [summary] &quot;Actions&quot;
+@e36 [a] &quot;General&quot;
+@e37 [a] &quot;Runners&quot;
+@e38 [a] &quot;Secrets&quot;
+@e39 [a] &quot;Variables&quot;
+@e40 [a] &quot;Audit Log&quot;
+@e41 [input type=&quot;text&quot;] name=&quot;_autofill_dummy_username&quot;
+@e42 [input type=&quot;password&quot;] name=&quot;_autofill_dummy_password&quot;
+@e43 [input] name=&quot;repo_name&quot;
+@e44 [input type=&quot;checkbox&quot;] name=&quot;template&quot;
+@e45 [textarea] &quot;Stock service&quot;
+@e46 [input type=&quot;url&quot;] name=&quot;website&quot;
+@e47 [button type=&quot;submit&quot;] &quot;Update Settings&quot;
+@e48 [input type=&quot;file&quot;] name=&quot;avatar&quot;
+@e49 [button type=&quot;submit&quot;] &quot;Update Avatar&quot;
+@e50 [button type=&quot;button&quot;] &quot;Delete Current Avatar&quot;
+@e51 [a] &quot;How do I mirror repositories?&quot;
+@e52 [a] &quot;the &quot;Pulling from a remote repository&quot; section of the docume&quot;
+@e53 [input type=&quot;text&quot;] name=&quot;_autofill_dummy_username&quot;
+@e54 [input type=&quot;password&quot;] name=&quot;_autofill_dummy_password&quot;
+@e55 [input] name=&quot;push_mirror_address&quot;
+@e56 [details] &quot;Authorization
+												
+												
+													
+						&quot;
+@e57 [summary] &quot;Authorization&quot;
+@e58 [input] name=&quot;push_mirror_username&quot;
+@e59 [input type=&quot;password&quot;] name=&quot;push_mirror_password&quot;
+@e60 [input type=&quot;checkbox&quot;] name=&quot;push_mirror_sync_on_commit&quot;
+@e61 [input] name=&quot;push_mirror_interval&quot;
+@e62 [button type=&quot;submit&quot;] &quot;Add Push Mirror&quot;
+@e63 [input type=&quot;checkbox&quot;] name=&quot;enable_code&quot;
+@e64 [input type=&quot;checkbox&quot;] name=&quot;enable_wiki&quot;
+@e65 [input type=&quot;radio&quot;] name=&quot;enable_external_wiki&quot;
+@e66 [input] name=&quot;default_wiki_branch&quot;
+@e67 [div] &quot;Standard (v2)
+								Legacy (v1)
+							Standard (v2)Standa&quot;
+@e68 [input type=&quot;radio&quot;] name=&quot;enable_external_wiki&quot;
+@e69 [input type=&quot;url&quot;] name=&quot;external_wiki_url&quot;
+@e70 [input type=&quot;checkbox&quot;] name=&quot;enable_internal_tracker&quot;
+@e71 [div] &quot;Anyone with read access
+								Only members or collaborator&quot;
+@e72 [input type=&quot;checkbox&quot;] name=&quot;enable_timetracker&quot;
+@e73 [input type=&quot;checkbox&quot;] name=&quot;allow_only_contributors_to_track_time&quot;
+@e74 [input type=&quot;checkbox&quot;] name=&quot;enable_issue_dependencies&quot;
+@e75 [input type=&quot;checkbox&quot;] name=&quot;enable_close_issues_via_commit_in_any_branch&quot;
+@e76 [input type=&quot;checkbox&quot;] name=&quot;enable_external_tracker&quot;
+@e77 [input type=&quot;url&quot;] name=&quot;external_tracker_url&quot;
+@e78 [input type=&quot;url&quot;] placeholder=&quot;https://github.com/{user}/{repo}/issues/{index}&quot;
+@e79 [input type=&quot;radio&quot;] name=&quot;tracker_issue_style&quot;
+@e80 [input type=&quot;radio&quot;] name=&quot;tracker_issue_style&quot;
+@e81 [input type=&quot;radio&quot;] name=&quot;tracker_issue_style&quot;
+@e82 [input] name=&quot;external_tracker_regexp_pattern&quot;
+@e83 [input type=&quot;checkbox&quot;] name=&quot;enable_projects&quot;
+@e84 [div] &quot;Repo projects only
+							Only user or org projects
+							A&quot;
+@e85 [input type=&quot;checkbox&quot;] name=&quot;enable_releases&quot;
+@e86 [input type=&quot;checkbox&quot;] name=&quot;enable_immutable_releases&quot;
+@e87 [input type=&quot;checkbox&quot;] name=&quot;enable_packages&quot;
+@e88 [input type=&quot;checkbox&quot;] name=&quot;enable_pulls&quot;
+@e89 [div] &quot;Anyone with read access
+								Only members or collaborator&quot;
+@e90 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_merge&quot;
+@e91 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_rebase&quot;
+@e92 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_rebase_merge&quot;
+@e93 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_squash&quot;
+@e94 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_fast_forward_only&quot;
+@e95 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_manual_merge&quot;
+@e96 [div] &quot;Create merge commit
+									Rebase, then fast-forward
+					&quot;
+@e97 [div] &quot;Pull request title
+								Pull request title and commit det&quot;
+@e98 [input]
+@e99 [input type=&quot;checkbox&quot;] name=&quot;default_allow_maintainer_edit&quot;
+@e100 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_merge_update&quot;
+@e101 [input type=&quot;checkbox&quot;] name=&quot;pulls_allow_rebase_update&quot;
+@e102 [div] &quot;Update with merge commit
+									
+										Update with reb&quot;
+@e103 [input type=&quot;checkbox&quot;] name=&quot;default_delete_branch_after_merge&quot;
+@e104 [input type=&quot;checkbox&quot;] name=&quot;enable_autodetect_manual_merge&quot;
+@e105 [input type=&quot;checkbox&quot;] name=&quot;pulls_ignore_whitespace&quot;
+@e106 [button type=&quot;submit&quot;] &quot;Update Settings&quot;
+@e107 [a] &quot;Learn more about trust models.&quot;
+@e108 [input type=&quot;radio&quot;] name=&quot;trust_model&quot;
+@e109 [input type=&quot;radio&quot;] name=&quot;trust_model&quot;
+@e110 [input type=&quot;radio&quot;] name=&quot;trust_model&quot;
+@e111 [input type=&quot;radio&quot;] name=&quot;trust_model&quot;
+@e112 [button type=&quot;submit&quot;] &quot;Update Settings&quot;
+@e113 [a] &quot;Powered by Gitea&quot;
+@e114 [div] &quot;Auto&quot;
+@e115 [div] &quot;English
+			
+				Bahasa Indonesia
+				Deutsch
+				English
+			&quot;
+@e116 [a] &quot;Licenses&quot;
+@e117 [a] &quot;API&quot;</pre></details></div></li>
+<li class="turn"><time>0:13.1</time><div>Model turn 4: 21,309 input tokens, 18,574 of them cached</div></li>
+<li class="call"><time>0:14.0</time><div><strong>Call 4: shell</strong><pre>cat &gt; s.js &lt;&lt;&#39;EOF&#39;
+JSON.stringify([...document.querySelectorAll(&#39;form&#39;)].map(f=&gt;({a:f.querySelector(&#39;[name=action]&#39;)?.value,d:[...new FormData(f)].filter(x=&gt;x[0]!=&#39;_csrf&#39;).map(x=&gt;x[0]+&#39;=&#39;+(x[1].name!==undefined?&#39;&#39;:x[1]))})).filter(f=&gt;f.a))
+EOF
+vibium eval --stdin &lt; s.js | tee before.txt
+vibium screenshot --full-page -o before.png</pre></div></li>
+<li class="bad"><time>0:14.0</time><div>The benchmark's rules denied call 4<pre>PreToolUse:Bash hook error: BENCHMARK_DENIED: &quot;tee&quot; is not allowed. Use vibium and text tools such as grep, head and sed.</pre></div></li>
+<li class="turn"><time>0:15.3</time><div>Model turn 5: 21,691 input tokens, 21,307 of them cached</div></li>
+<li class="call"><time>0:16.1</time><div><strong>Call 5: shell</strong><pre>cat &gt; s.js &lt;&lt;&#39;EOF&#39;
+JSON.stringify([...document.querySelectorAll(&#39;form&#39;)].map(f=&gt;({a:f.querySelector(&#39;[name=action]&#39;)?.value,d:[...new FormData(f)].filter(x=&gt;x[0]!=&#39;_csrf&#39;).map(x=&gt;x[0]+&#39;=&#39;+x[1])})).filter(f=&gt;f.a))
+EOF
+vibium eval --stdin &lt; s.js &gt; before.txt; head -c 5000 before.txt</pre></div></li>
+<li class="result"><time>0:16.6</time><div>Result of call 5 after 0.5 s<details><summary>Show 1,503 characters</summary><pre>[{&quot;a&quot;:&quot;update&quot;,&quot;d&quot;:[&quot;_autofill_dummy_username=&quot;,&quot;_autofill_dummy_password=&quot;,&quot;action=update&quot;,&quot;repo_name=warehouse&quot;,&quot;description=Stock service&quot;,&quot;website=&quot;]},{&quot;a&quot;:&quot;push-mirror-add&quot;,&quot;d&quot;:[&quot;_autofill_dummy_username=&quot;,&quot;_autofill_dummy_password=&quot;,&quot;action=push-mirror-add&quot;,&quot;push_mirror_address=&quot;,&quot;push_mirror_username=&quot;,&quot;push_mirror_password=&quot;,&quot;push_mirror_interval=8h0m0s&quot;]},{&quot;a&quot;:&quot;advanced&quot;,&quot;d&quot;:[&quot;action=advanced&quot;,&quot;enable_code=on&quot;,&quot;enable_wiki=on&quot;,&quot;enable_external_wiki=false&quot;,&quot;default_wiki_branch=main&quot;,&quot;wiki_file_title_format=v2&quot;,&quot;external_wiki_url=&quot;,&quot;enable_internal_tracker=on&quot;,&quot;issues_creation_restriction=reader&quot;,&quot;enable_timetracker=on&quot;,&quot;allow_only_contributors_to_track_time=on&quot;,&quot;enable_issue_dependencies=on&quot;,&quot;external_tracker_url=&quot;,&quot;tracker_url_format=&quot;,&quot;external_tracker_regexp_pattern=&quot;,&quot;enable_projects=on&quot;,&quot;projects_mode=all&quot;,&quot;enable_releases=on&quot;,&quot;enable_packages=on&quot;,&quot;enable_pulls=on&quot;,&quot;pulls_creation_restriction=reader&quot;,&quot;pulls_allow_merge=on&quot;,&quot;pulls_allow_rebase=on&quot;,&quot;pulls_allow_rebase_merge=on&quot;,&quot;pulls_allow_squash=on&quot;,&quot;pulls_allow_fast_forward_only=on&quot;,&quot;pulls_default_merge_style=merge&quot;,&quot;pulls_default_squash_merge_message=PR_BODY&quot;,&quot;default_target_branch=&quot;,&quot;default_allow_maintainer_edit=on&quot;,&quot;pulls_allow_merge_update=on&quot;,&quot;pulls_allow_rebase_update=on&quot;,&quot;pulls_default_update_style=merge&quot;,&quot;default_delete_branch_after_merge=on&quot;]},{&quot;a&quot;:&quot;signing&quot;,&quot;d&quot;:[&quot;action=signing&quot;,&quot;trust_model=default&quot;]},{&quot;a&quot;:&quot;push-mirror-update&quot;,&quot;d&quot;:[&quot;action=push-mirror-update&quot;,&quot;push_mirror_id=&quot;,&quot;push_mirror_interval=&quot;]}]</pre></details></div></li>
+<li class="turn"><time>0:18.5</time><div>Model turn 6: 22,612 input tokens, 21,689 of them cached</div></li>
+<li class="call"><time>0:19.0</time><div><strong>Call 6: shell</strong><pre>vibium unset @e64 &amp;&amp; vibium unset @e92 &amp;&amp; vibium click @e96 &amp;&amp; vibium map --selector &#39;form:has([name=pulls_default_merge_style]) .dropdown:has([name=pulls_default_merge_style])&#39;</pre></div></li>
+<li class="result"><time>0:20.6</time><div>Result of call 6 after 1.6 s<pre>Unchecked #_aria_label_input_7
+Unchecked #_aria_label_input_26
+Clicked element: #pull_box &gt; div:nth-of-type(9) &gt; div
+No interactive elements found</pre></div></li>
+<li class="turn"><time>0:21.9</time><div>Model turn 7: 22,928 input tokens, 22,610 of them cached</div></li>
+<li class="call"><time>0:21.9</time><div><strong>Call 7: shell</strong><pre>vibium find text &quot;Create squash commit&quot;; vibium screenshot -o dd.png</pre></div></li>
+<li class="result"><time>0:22.8</time><div>Result of call 7 after 0.8 s<pre>@e118 [label] &quot;Create squash commit&quot;
+Screenshot saved to D:\browsereval-runs\agent-t7wD2z\workspace\dd.png</pre></div></li>
+<li class="turn"><time>0:25.1</time><div>Model turn 8: 23,086 input tokens, 22,926 of them cached</div></li>
+<li class="call"><time>0:25.7</time><div><strong>Call 8: Read</strong><pre>{
+  &quot;file_path&quot;: &quot;D:\\browsereval-runs\\agent-t7wD2z\\workspace\\dd.png&quot;
+}</pre></div></li>
+<li class="result"><time>0:25.8</time><div>Result of call 8 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:27.8</time><div>Model turn 9: 24,434 input tokens, 23,084 of them cached</div></li>
+<li class="call"><time>0:27.8</time><div><strong>Call 9: shell</strong><pre>vibium click &#39;.dropdown:has([name=pulls_default_merge_style]) .menu .item[data-value=squash]&#39; &amp;&amp; vibium eval --stdin &lt; s.js &gt; after.txt; cat after.txt; echo; vibium map --selector &#39;#pull_box&#39; | grep -i submit; vibium map | grep &#39;Update Settings&#39;</pre></div></li>
+<li class="result"><time>0:29.4</time><div>Result of call 9 after 1.5 s<details><summary>Show 1,694 characters</summary><pre>Clicked element: .dropdown:has([name=pulls_default_merge_style]) .menu .item[data-value=squash]
+[{&quot;a&quot;:&quot;update&quot;,&quot;d&quot;:[&quot;_autofill_dummy_username=&quot;,&quot;_autofill_dummy_password=&quot;,&quot;action=update&quot;,&quot;repo_name=warehouse&quot;,&quot;description=Stock service&quot;,&quot;website=&quot;]},{&quot;a&quot;:&quot;push-mirror-add&quot;,&quot;d&quot;:[&quot;_autofill_dummy_username=&quot;,&quot;_autofill_dummy_password=&quot;,&quot;action=push-mirror-add&quot;,&quot;push_mirror_address=&quot;,&quot;push_mirror_username=&quot;,&quot;push_mirror_password=&quot;,&quot;push_mirror_interval=8h0m0s&quot;]},{&quot;a&quot;:&quot;advanced&quot;,&quot;d&quot;:[&quot;action=advanced&quot;,&quot;enable_code=on&quot;,&quot;enable_external_wiki=false&quot;,&quot;default_wiki_branch=main&quot;,&quot;wiki_file_title_format=v2&quot;,&quot;external_wiki_url=&quot;,&quot;enable_internal_tracker=on&quot;,&quot;issues_creation_restriction=reader&quot;,&quot;enable_timetracker=on&quot;,&quot;allow_only_contributors_to_track_time=on&quot;,&quot;enable_issue_dependencies=on&quot;,&quot;external_tracker_url=&quot;,&quot;tracker_url_format=&quot;,&quot;external_tracker_regexp_pattern=&quot;,&quot;enable_projects=on&quot;,&quot;projects_mode=all&quot;,&quot;enable_releases=on&quot;,&quot;enable_packages=on&quot;,&quot;enable_pulls=on&quot;,&quot;pulls_creation_restriction=reader&quot;,&quot;pulls_allow_merge=on&quot;,&quot;pulls_allow_rebase=on&quot;,&quot;pulls_allow_squash=on&quot;,&quot;pulls_allow_fast_forward_only=on&quot;,&quot;pulls_default_merge_style=squash&quot;,&quot;pulls_default_squash_merge_message=PR_BODY&quot;,&quot;default_target_branch=&quot;,&quot;default_allow_maintainer_edit=on&quot;,&quot;pulls_allow_merge_update=on&quot;,&quot;pulls_allow_rebase_update=on&quot;,&quot;pulls_default_update_style=merge&quot;,&quot;default_delete_branch_after_merge=on&quot;]},{&quot;a&quot;:&quot;signing&quot;,&quot;d&quot;:[&quot;action=signing&quot;,&quot;trust_model=default&quot;]},{&quot;a&quot;:&quot;push-mirror-update&quot;,&quot;d&quot;:[&quot;action=push-mirror-update&quot;,&quot;push_mirror_id=&quot;,&quot;push_mirror_interval=&quot;]}]
+
+@e47 [button type=&quot;submit&quot;] &quot;Update Settings&quot;
+@e106 [button type=&quot;submit&quot;] &quot;Update Settings&quot;
+@e112 [button type=&quot;submit&quot;] &quot;Update Settings&quot;</pre></details></div></li>
+<li class="turn"><time>0:31.1</time><div>Model turn 10: 25,342 input tokens, 24,432 of them cached</div></li>
+<li class="call"><time>0:31.5</time><div><strong>Call 10: shell</strong><pre>vibium click @e106 &amp;&amp; vibium wait load &amp;&amp; vibium go http://localhost:3300/acme/warehouse/settings &amp;&amp; vibium eval --stdin &lt; s.js &gt; saved.txt; cat saved.txt</pre></div></li>
+<li class="requests"><time>0:32.0</time><div><details><summary>5 server requests</summary><pre>0:32.0  POST /acme/warehouse/settings  200
+0:32.1  GET /acme/warehouse/settings  200
+0:32.3  GET /-/ws  no status
+0:32.7  GET /acme/warehouse/settings  200
+0:32.8  GET /-/ws  no status</pre></details></div></li>
+<li class="result"><time>0:33.2</time><div>Result of call 10 after 1.7 s<details><summary>Show 1,663 characters</summary><pre>Clicked element: body &gt; div &gt; div &gt; div:nth-of-type(2) &gt; div:nth-of-type(2) &gt; div &gt; div:nth-of-type(3) &gt; form &gt; div:nth-of-type(17) &gt; button
+Page loaded (readyState: complete)
+Navigated to http://localhost:3300/acme/warehouse/settings
+[{&quot;a&quot;:&quot;update&quot;,&quot;d&quot;:[&quot;_autofill_dummy_username=&quot;,&quot;_autofill_dummy_password=&quot;,&quot;action=update&quot;,&quot;repo_name=warehouse&quot;,&quot;description=Stock service&quot;,&quot;website=&quot;]},{&quot;a&quot;:&quot;push-mirror-add&quot;,&quot;d&quot;:[&quot;_autofill_dummy_username=&quot;,&quot;_autofill_dummy_password=&quot;,&quot;action=push-mirror-add&quot;,&quot;push_mirror_address=&quot;,&quot;push_mirror_username=&quot;,&quot;push_mirror_password=&quot;,&quot;push_mirror_interval=8h0m0s&quot;]},{&quot;a&quot;:&quot;advanced&quot;,&quot;d&quot;:[&quot;action=advanced&quot;,&quot;enable_code=on&quot;,&quot;default_wiki_branch=main&quot;,&quot;wiki_file_title_format=v2&quot;,&quot;external_wiki_url=&quot;,&quot;enable_internal_tracker=on&quot;,&quot;issues_creation_restriction=reader&quot;,&quot;enable_timetracker=on&quot;,&quot;allow_only_contributors_to_track_time=on&quot;,&quot;enable_issue_dependencies=on&quot;,&quot;external_tracker_url=&quot;,&quot;tracker_url_format=&quot;,&quot;external_tracker_regexp_pattern=&quot;,&quot;enable_projects=on&quot;,&quot;projects_mode=all&quot;,&quot;enable_releases=on&quot;,&quot;enable_packages=on&quot;,&quot;enable_pulls=on&quot;,&quot;pulls_creation_restriction=reader&quot;,&quot;pulls_allow_merge=on&quot;,&quot;pulls_allow_rebase=on&quot;,&quot;pulls_allow_squash=on&quot;,&quot;pulls_allow_fast_forward_only=on&quot;,&quot;pulls_default_merge_style=squash&quot;,&quot;pulls_default_squash_merge_message=PR_BODY&quot;,&quot;default_target_branch=&quot;,&quot;default_allow_maintainer_edit=on&quot;,&quot;pulls_allow_merge_update=on&quot;,&quot;pulls_allow_rebase_update=on&quot;,&quot;pulls_default_update_style=merge&quot;,&quot;default_delete_branch_after_merge=on&quot;]},{&quot;a&quot;:&quot;signing&quot;,&quot;d&quot;:[&quot;action=signing&quot;,&quot;trust_model=default&quot;]},{&quot;a&quot;:&quot;push-mirror-update&quot;,&quot;d&quot;:[&quot;action=push-mirror-update&quot;,&quot;push_mirror_id=&quot;,&quot;push_mirror_interval=&quot;]}]</pre></details></div></li>
+<li class="turn"><time>0:36.4</time><div>Model turn 11: 26,271 input tokens, 25,340 of them cached</div></li>
+<li class="end"><time>0:36.4</time><div><strong>Final answer</strong><pre>In the acme/warehouse settings, I made these three changes, saved them, and confirmed them after reloading the page:
+
+- **Wiki:** disabled.
+- **&quot;Rebase, then create merge commit&quot;:** no longer an allowed merge style.
+- **Default merge style:** now &quot;Create squash commit&quot; (it was &quot;Create merge commit&quot;).
+
+I compared the settings forms before and after saving. The only other difference is that the built-in/external wiki choice no longer submits a value, which I take to be a result of the wiki being disabled. I didn&#39;t submit any of the other forms on the page.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>0:36.4</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: wikiDisabled</li><li>✓ Passed: rebaseMergeDisallowed</li><li>✓ Passed: squashIsDefault</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

@@ -112,7 +112,7 @@ test("publish writes a clean folder with readable traces", () => {
   assert.equal(results.infraErrorsExcluded, 1);
   assert.equal(results.runs[0].metrics.fault.fired, 1, "metrics are recomputed");
   const steps = fs.readFileSync(path.join(out, "traces", `${runId}.jsonl`), "utf8").trim().split("\n").map((l) => JSON.parse(l));
-  assert.deepEqual(steps.map((s) => [s.type, s.atMs]), [["model_turn", 1000], ["tool_call", 1000], ["server_request", 2000], ["tool_result", 3000], ["final", 4000], ["grade", 9000]]);
+  assert.deepEqual(steps.map((s) => [s.type, s.atMs]), [["model_turn", 1000], ["tool_call", 1000], ["server_request", 2000], ["tool_result", 3000], ["final", 4000], ["grade", 4000]]);
   const html = fs.readFileSync(path.join(out, "traces", `${runId}.html`), "utf8");
   assert.match(html, /Planted fault/);
   assert.ok(html.includes("&lt;script&gt;alert(1)") && !html.includes("<script>alert(1)"));

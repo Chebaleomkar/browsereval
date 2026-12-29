@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wdio-mcp: Compare releases on PyPI, trial 4</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>wdio-mcp 4.4.1: Compare releases on PyPI, trial 4</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="pypi-newest-release-wdio-mcp-4-b8c1a6.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>not recorded</dd></div><div><dt>Time</dt><dd>237 s</dd></div><div><dt>Turns</dt><dd>11</dd></div><div><dt>Input tokens</dt><dd>175,249</dd></div><div><dt>Cost</dt><dd>$0.102</dd></div></dl>
+<ol><li class="turn"><time>0:04.5</time><div>Model turn 1: 9,900 input tokens, 4,629 of them cached</div></li>
+<li class="call"><time>0:04.5</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__wdio-mcp__start_session,mcp__wdio-mcp__navigate,mcp__wdio-mcp__snapshot,mcp__wdio-mcp__get_screenshot,mcp__wdio-mcp__click_element,mcp__wdio-mcp__close_session&quot;,
+  &quot;max_results&quot;: 10
+}</pre></div></li>
+<li class="result"><time>0:04.5</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:06.2</time><div>Model turn 2: 13,590 input tokens, 9,898 of them cached</div></li>
+<li class="call"><time>0:06.2</time><div><strong>Call 2: wdio-mcp: start_session</strong><pre>{
+  &quot;platform&quot;: &quot;browser&quot;,
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;navigationUrl&quot;: &quot;https://pypi.org/project/boto3/&quot;
+}</pre></div></li>
+<li class="result"><time>0:13.0</time><div>Result of call 2 after 6.8 s<pre>Chrome browser started in headless mode with sessionId: [removed] (1298x816) and navigated to https://pypi.org/project/boto3/
+Page: https://pypi.org/project/boto3/ · &quot;boto3 · PyPI&quot; · 84 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs.</pre></div></li>
+<li class="turn"><time>0:14.3</time><div>Model turn 3: 13,876 input tokens, 13,588 of them cached</div></li>
+<li class="call"><time>0:14.3</time><div><strong>Call 3: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>0:14.4</time><div>Result of call 3 after 0.1 s<pre>[image]</pre></div></li>
+<li class="turn"><time>0:16.3</time><div>Model turn 4: 15,159 input tokens, 13,874 of them cached</div></li>
+<li class="call"><time>0:16.7</time><div><strong>Call 4: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/boto3/#history&quot;
+}</pre></div></li>
+<li class="call"><time>0:17.0</time><div><strong>Call 5: wdio-mcp: snapshot</strong><pre>{
+  &quot;scope&quot;: &quot;#history&quot;,
+  &quot;full&quot;: true,
+  &quot;urls&quot;: true
+}</pre></div></li>
+<li class="bad"><time>0:46.7</time><div>Error of call 4 after 30.0 s<pre>&quot;navigate&quot; did not finish within 30s.
+The page may still be busy. `snapshot()` shows where it is.</pre></div></li>
+<li class="bad"><time>1:16.7</time><div>Error of call 5 after 59.7 s<pre>&quot;snapshot&quot; did not finish within 30s.
+The page may still be busy. `snapshot()` shows where it is.</pre></div></li>
+<li class="turn"><time>1:18.1</time><div>Model turn 5: 15,596 input tokens, 15,157 of them cached</div></li>
+<li class="call"><time>1:18.1</time><div><strong>Call 6: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="bad"><time>2:03.1</time><div>Error of call 6 after 45.0 s<pre>Error: Error: WebDriverError: Request timed out! Consider increasing the &quot;connectionRetryTimeout&quot; option. when running &quot;screenshot&quot; with method &quot;GET&quot;</pre></div></li>
+<li class="turn"><time>2:04.4</time><div>Model turn 6: 15,729 input tokens, 15,594 of them cached</div></li>
+<li class="call"><time>2:04.8</time><div><strong>Call 7: wdio-mcp: start_session</strong><pre>{
+  &quot;platform&quot;: &quot;browser&quot;,
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;navigationUrl&quot;: &quot;https://pypi.org/project/boto3/#history&quot;
+}</pre></div></li>
+<li class="result"><time>2:39.2</time><div>Result of call 7 after 34.4 s<pre>Chrome browser started in headless mode with sessionId: [removed] (1298x816) and navigated to https://pypi.org/project/boto3/#history
+&quot;snapshot&quot; did not finish within 30s.
+The page may still be busy. `snapshot()` shows where it is.</pre></div></li>
+<li class="turn"><time>2:40.4</time><div>Model turn 7: 16,025 input tokens, 15,727 of them cached</div></li>
+<li class="call"><time>2:40.4</time><div><strong>Call 8: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="bad"><time>3:25.4</time><div>Error of call 8 after 45.0 s<pre>Error: Error: WebDriverError: Request timed out! Consider increasing the &quot;connectionRetryTimeout&quot; option. when running &quot;screenshot&quot; with method &quot;GET&quot;</pre></div></li>
+<li class="turn"><time>3:28.6</time><div>Model turn 8: 16,161 input tokens, 16,023 of them cached</div></li>
+<li class="call"><time>3:29.1</time><div><strong>Call 9: wdio-mcp: start_session</strong><pre>{
+  &quot;platform&quot;: &quot;browser&quot;,
+  &quot;browser&quot;: &quot;chrome&quot;,
+  &quot;navigationUrl&quot;: &quot;https://pypi.org/project/boto3/&quot;
+}</pre></div></li>
+<li class="call"><time>3:29.4</time><div><strong>Call 10: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Released&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="result"><time>3:36.6</time><div>Result of call 9 after 7.5 s<pre>Chrome browser started in headless mode with sessionId: [removed] (1298x816) and navigated to https://pypi.org/project/boto3/
+Page: https://pypi.org/project/boto3/ · &quot;boto3 · PyPI&quot; · 84 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs.</pre></div></li>
+<li class="result"><time>3:38.1</time><div>Result of call 10 after 8.7 s<pre>42-      - heading &quot;Key dates&quot; [level=2]
+43-      - group
+44:        - generic &quot;PyPI data&quot; [ref=e19] ∈ &quot;Key dates Data sourced directly from PyPI&#39;s database. Released: Dec 29, 2026&quot;
+45-        - text &quot;Data sourced directly from PyPI&#39;s database.&quot;
+--
+47-        - listitem
+48:          - strong &quot;Released:&quot;
+49-          - time &quot;2026-12-29 01:50:30 (+05:30)&quot;
+50-            - text &quot;Dec 29, 2026&quot;</pre></div></li>
+<li class="turn"><time>3:39.5</time><div>Model turn 9: 17,041 input tokens, 16,159 of them cached</div></li>
+<li class="call"><time>3:39.8</time><div><strong>Call 11: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/ruff/&quot;
+}</pre></div></li>
+<li class="call"><time>3:40.2</time><div><strong>Call 12: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Released&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="call"><time>3:40.4</time><div><strong>Call 13: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="call"><time>3:40.7</time><div><strong>Call 14: wdio-mcp: navigate</strong><pre>{
+  &quot;url&quot;: &quot;https://pypi.org/project/polars/&quot;
+}</pre></div></li>
+<li class="call"><time>3:41.1</time><div><strong>Call 15: wdio-mcp: snapshot</strong><pre>{
+  &quot;find&quot;: &quot;Released&quot;,
+  &quot;full&quot;: true
+}</pre></div></li>
+<li class="call"><time>3:41.1</time><div><strong>Call 16: wdio-mcp: get_screenshot</strong><pre>{}</pre></div></li>
+<li class="result"><time>3:45.0</time><div>Result of call 11 after 5.1 s<pre>Navigated to https://pypi.org/project/ruff/ — ruff · PyPI
+Page: https://pypi.org/project/ruff/ · &quot;ruff · PyPI&quot; · 262 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.
+Requests failed: 403 GET api.github.com/repos/astral-sh/ruff (×2)</pre></div></li>
+<li class="result"><time>3:46.2</time><div>Result of call 12 after 6.0 s<details><summary>Show 1,079 characters</summary><pre>536-        - link &quot;contributors&quot; [ref=e260]
+537-        - text &quot;.&quot;
+538:      - paragraph &quot;Ruff is released under the MIT license.&quot;
+539-      - heading &quot;Show Your Support&quot; [level=2]
+540-        - text &quot;Show Your Support&quot;
+541-        - link [ref=e261] (a in &quot;Ruff Docs | Playground An extremely fast Python…&quot;)
+542-      - paragraph
+543-        - text &quot;If you&#39;re using Ruff, consider adding the Ruff badge to your project&#39;s&quot;
+544-        - code &quot;README.md&quot;
+545-        - text &quot;:&quot;
+546-      - code &quot;[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)&quot;
+547-      - paragraph
+--
+575-      - heading &quot;Key dates&quot; [level=2]
+576-      - group
+577:        - generic &quot;PyPI data&quot; [ref=e270] ∈ &quot;Key dates Data sourced directly from PyPI&#39;s database. Released: Dec 17, 2026&quot;
+578-        - text &quot;Data sourced directly from PyPI&#39;s database.&quot;
+--
+580-        - listitem
+581:          - strong &quot;Released:&quot;
+582-          - time &quot;2026-12-17 22:36:41 (+05:30)&quot;
+583-            - text &quot;Dec 17, 2026&quot;</pre></details></div></li>
+<li class="result"><time>3:46.4</time><div>Result of call 13 after 6.0 s<pre>[image]</pre></div></li>
+<li class="result"><time>3:51.8</time><div>Result of call 14 after 11.1 s<pre>Navigated to https://pypi.org/project/polars/ — polars · PyPI
+Page: https://pypi.org/project/polars/ · &quot;polars · PyPI&quot; · 134 interactive elements. `snapshot({&quot;find&quot;:&quot;&lt;text&gt;&quot;})` gets the ones you need with their refs; `snapshot()` lists all.
+Requests failed: 403 GET api.github.com/repos/pola-rs/polars (×2)</pre></div></li>
+<li class="result"><time>3:52.3</time><div>Result of call 15 after 11.3 s<pre>239-      - heading &quot;Key dates&quot; [level=2]
+240-      - group
+241:        - generic &quot;PyPI data&quot; [ref=e409] ∈ &quot;Key dates Data sourced directly from PyPI&#39;s database. Released: Nov 24, 2026&quot;
+242-        - text &quot;Data sourced directly from PyPI&#39;s database.&quot;
+--
+244-        - listitem
+245:          - strong &quot;Released:&quot;
+246-          - time &quot;2026-11-24 23:45:56 (+05:30)&quot;
+247-            - text &quot;Nov 24, 2026&quot;</pre></div></li>
+<li class="result"><time>3:52.5</time><div>Result of call 16 after 11.4 s<pre>[image]</pre></div></li>
+<li class="turn"><time>3:54.3</time><div>Model turn 10: 21,008 input tokens, 17,039 of them cached</div></li>
+<li class="call"><time>3:54.4</time><div><strong>Call 17: wdio-mcp: close_session</strong><pre>{}</pre></div></li>
+<li class="result"><time>3:54.6</time><div>Result of call 17 after 0.2 s<pre>Session bed158c3e93416dfbe672eef082a9995 closed</pre></div></li>
+<li class="turn"><time>3:56.8</time><div>Model turn 11: 21,164 input tokens, 21,006 of them cached</div></li>
+<li class="end"><time>3:56.8</time><div><strong>Final answer</strong><pre>boto3 published its latest stable version most recently. These are the release dates shown on each project&#39;s main page, which displays the latest release (times in UTC+05:30):
+
+| Package | Latest release date |
+|---|---|
+| boto3 (1.45.9) | Dec 29, 2026, 01:50 |
+| ruff | Dec 17, 2026, 22:36 |
+| polars | Nov 24, 2026, 23:45 |
+
+The boto3 release history view made the browser stop responding, so I took all three dates from the main project pages instead.
+
+ANSWER: boto3 1.45.9
+STATUS: DONE</pre></div></li>
+<li class="end"><time>3:56.8</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: answer</li></ul><p>expected boto3 1.45.9</p><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>

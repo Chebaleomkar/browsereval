@@ -5,7 +5,7 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 import { CACHE } from "../paths.ts";
 import type { Driver } from "../types.ts";
-import { killTree, VIEWPORT } from "./shared.ts";
+import { expandHelpers, killTree, VIEWPORT } from "./shared.ts";
 
 /** Copies of the program, the store extension (unpacked) and the official skill. Never the user's own install. */
 const HOME = path.join(CACHE, "kimi-webbridge");
@@ -116,7 +116,7 @@ export const kimiWebbridge: Driver = {
   /** The action is in the request body. `cdp` calls are named by CDP method. */
   actions(use) {
     if (use.kind !== "shell" || !/\bcurl(?:\.exe)?\s[\s\S]*\/command\b/.test(use.command)) return [];
-    const found = use.command.split(/(?=\\?"action\\?"\s*:)/).flatMap((part) => {
+    const found = expandHelpers(use.command).split(/(?=\\?"action\\?"\s*:)/).flatMap((part) => {
       const action = /^\\?"action\\?"\s*:\s*\\?"(\w+)/.exec(part)?.[1];
       return action ? [action === "cdp" ? /"method\\?"\s*:\s*\\?"([\w.]+)/.exec(part)?.[1] ?? action : action] : [];
     });

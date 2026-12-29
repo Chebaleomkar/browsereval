@@ -7,11 +7,11 @@ import { openCode } from "../src/harness/opencode.ts";
 import { childEnv } from "../src/harness/shared.ts";
 import { computeMetrics, parseAnswer, parseClaim } from "../src/metrics.ts";
 import { ROOT, RUNS } from "../src/paths.ts";
-import { median, wilson } from "../src/report.ts";
+import { costFromTokens, median, mostAtOnce, wilson } from "../src/report.ts";
 import { decideOutcome, infraReasonOf, outOfQuota } from "../src/run.ts";
 import { shellViolation } from "../src/shell-policy.ts";
 import { tasks } from "../src/tasks/index.ts";
-import type { AgentEvent, Fault, LiveTask, ProxyEntry, ToolUse } from "../src/types.ts";
+import type { AgentEvent, Fault, LiveTask, ProxyEntry, RunRecord, ToolUse } from "../src/types.ts";
 
 const cli = drivers["playwright-cli"]!, mcp = drivers["chrome-devtools-mcp"]!;
 const planted: Fault = { method: "POST", path: /x/, status: 500, body: "", evidence: /status of 500|POST \/x 500/ };
@@ -220,4 +220,26 @@ test("running out of quota stops a batch, even after ordinary retries", () => {
   for (const text of ["Server is temporarily limiting requests (not your usage limit)", "ENOTFOUND", "overloaded"]) assert.ok(!outOfQuota(text), text);
   assert.equal(infraReasonOf([model(1, "a", 1)]), undefined);
   assert.equal(infraReasonOf([]), "The model never answered");
+});
+
+test("overlapping runs are counted, and back-to-back runs are not", () => {
+  const run = (second: number, seconds: number) => ({ startedAt: new Date(second * 1000).toISOString(), metrics: { wallMs: seconds * 1000 } }) as RunRecord;
+  assert.equal(mostAtOnce([run(0, 10), run(10, 10)]), 1);
+  assert.equal(mostAtOnce([run(0, 10), run(5, 10), run(9, 1)]), 3);
+});
+
+test("a missing cost is worked out from tokens at the prices Claude Code charges", () => {
+  const usage = { freshInput: 26, cacheRead: 248864, cacheWrite: 26827, output: 1774 };
+  assert.equal(costFromTokens("claude-sonnet-5-6", usage)!.toFixed(7), "0.1499864");
+  assert.equal(costFromTokens("some-free-model", usage), null);
+});
+
+test("actions behind a shell function or variable are counted by name", () => {
+  const names = (driver: string, command: string) => drivers[driver]!.actions({ kind: "shell", command });
+  assert.deepEqual(names("agent-browser", 'S=t1; ab(){ agent-browser --session $S "$@"; }; ab click @e1 && ab fill @e2 "x"; ab snapshot -i | head'), ["click", "fill", "snapshot"]);
+  assert.deepEqual(names("agent-browser", 'A="agent-browser --session t1"; $A open http://localhost && $A get url'), ["open", "get"]);
+  assert.deepEqual(names("chrome-devtools-cli", 'uid(){ chrome-devtools take_snapshot 1 | grep "$1"; }; chrome-devtools click 1 $(uid Save)'), ["click", "take_snapshot"]);
+  const curl = "curl -s http://127.0.0.1:5000/command -d ";
+  assert.deepEqual(names("kimi-webbridge", 'c(){ ' + curl + '"{\\"action\\":\\"$1\\",\\"args\\":$2}"; echo; }\nc navigate \'{"url":"x"}\'; c network \'{"cmd":"list"}\''), ["navigate", "network"]);
+  assert.deepEqual(names("kimi-webbridge", 'c(){ ' + curl + '"$1"; }\nc \'{"action":"snapshot","args":{}}\''), ["snapshot"]);
 });

@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>puppeteer-mcp: Book through an embedded widget, trial 1</title><style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f1f4f8;--ink:#17202c;--muted:#546173;--line:#dbe1e9;--axis:#b4bfcc;--link:#1a57b0;
+--cli:#257de0;--mcp:#f47230;--ok-bg:#dcf2e1;--ok:#0b5320;--bad-bg:#fbdfdd;--bad:#8f1b1d;--note-bg:#fff2d1;--note:#5b4100}
+@media(prefers-color-scheme:dark){:root{--bg:#151b24;--soft:#1e2733;--ink:#e7ecf3;--muted:#a0adbd;--line:#2d3847;--axis:#526075;--link:#8ec0f7;
+--cli:#338ced;--mcp:#e76624;--ok-bg:#17402a;--ok:#a5e6b6;--bad-bg:#4d2024;--bad:#ffbdb8;--note-bg:#3d3212;--note:#ffe19a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+p{margin:0;max-width:44rem;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.muted{color:var(--muted)}
+.note{background:var(--note-bg);color:var(--note);padding:.6rem .9rem;border-radius:4px}
+[hidden]{display:none!important}
+
+main{max-width:62rem}h1{font-size:1.9rem;margin:1.2rem 0 .4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin:1rem 0 0;padding:0}.facts div{display:flex;gap:.4rem}.facts dt{color:var(--muted)}.facts dd{margin:0}
+ol{list-style:none;margin:2rem 0 0;padding:0}
+li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 1rem;padding:.45rem 0}
+time{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+pre{margin:.3rem 0 0;padding:.6rem .8rem;background:var(--soft);border-radius:4px;font:.875rem/1.45 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--link);width:fit-content;padding:.1rem 0}
+.call{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.9rem}
+.bad>div,.fault>div{background:var(--bad-bg);color:var(--bad);padding:.5rem .8rem;border-radius:4px}.bad pre{background:var(--bg);color:var(--ink)}.bad summary{color:inherit;text-decoration:underline}
+.turn,.requests{color:var(--muted);font-size:.95rem}.end{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+.checks{list-style:none;margin:.4rem 0 0;padding:0}.checks li{display:block;padding:.1rem 0}
+@media(max-width:600px){main{padding:1.5rem 1rem 3rem}li{grid-template-columns:minmax(0,1fr)}time{text-align:left;font-size:.875rem}}
+</style></head><body><main>
+<a href="../index.html">Back to the comparison</a>
+<h1>puppeteer-mcp 2025.5.12: Book through an embedded widget, trial 1</h1>
+<p class="muted">Every step of one run. Times count from its start. The local user name, folder paths, ids and emails were removed. <a href="embedded-booking-puppeteer-mcp-1-584e40.jsonl">Download as JSON lines</a></p>
+<dl class="facts"><div><dt>Outcome</dt><dd>Passed</dd></div><div><dt>Agent</dt><dd>claude-code 2.1.358</dd></div><div><dt>Model</dt><dd>claude-sonnet-5-6, medium effort</dd></div><div><dt>Browser</dt><dd>HeadlessChrome/159.0.0.0</dd></div><div><dt>Time</dt><dd>69 s</dd></div><div><dt>Turns</dt><dd>17</dd></div><div><dt>Input tokens</dt><dd>327,797</dd></div><div><dt>Cost</dt><dd>$0.164</dd></div></dl>
+<ol><li class="turn"><time>0:03.0</time><div>Model turn 1: 8,127 input tokens, 4,133 of them cached</div></li>
+<li class="call"><time>0:03.0</time><div><strong>Call 1: ToolSearch</strong><pre>{
+  &quot;query&quot;: &quot;select:mcp__puppeteer__puppeteer_navigate,mcp__puppeteer__puppeteer_screenshot,mcp__puppeteer__puppeteer_click,mcp__puppeteer__puppeteer_fill,mcp__puppeteer__puppeteer_select,mcp__puppeteer__puppeteer_evaluate&quot;
+}</pre></div></li>
+<li class="result"><time>0:03.0</time><div>Result of call 1 after 0.0 s<pre>[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]
+[tool_reference]</pre></div></li>
+<li class="turn"><time>0:04.6</time><div>Model turn 2: 9,297 input tokens, 8,125 of them cached</div></li>
+<li class="call"><time>0:04.6</time><div><strong>Call 2: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/orders/4471&quot;
+}</pre></div></li>
+<li class="call"><time>0:05.0</time><div><strong>Call 3: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s1&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 900
+}</pre></div></li>
+<li class="requests"><time>0:06.2</time><div><details><summary>3 server requests</summary><pre>0:06.2  GET /orders/4471  200
+0:06.2  GET /booking-widget/4471  200
+0:06.2  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>0:06.3</time><div>Result of call 2 after 1.6 s<pre>Navigated to http://localhost:3330/orders/4471</pre></div></li>
+<li class="result"><time>0:06.6</time><div>Result of call 3 after 1.6 s<pre>Screenshot &#39;s1&#39; taken at 1000x900
+[image]</pre></div></li>
+<li class="turn"><time>0:07.9</time><div>Model turn 3: 10,831 input tokens, 9,295 of them cached</div></li>
+<li class="call"><time>0:08.4</time><div><strong>Call 4: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;input[placeholder=\&quot;Start typing your address\&quot;]&quot;,
+  &quot;value&quot;: &quot;14 Mill La&quot;
+}</pre></div></li>
+<li class="call"><time>0:08.8</time><div><strong>Call 5: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s2&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 900
+}</pre></div></li>
+<li class="bad"><time>0:38.4</time><div>Error of call 4 after 30.0 s<pre>Failed to fill input[placeholder=&quot;Start typing your address&quot;]: Waiting for selector `input[placeholder=&quot;Start typing your address&quot;]` failed: Waiting failed: 30000ms exceeded</pre></div></li>
+<li class="result"><time>0:38.5</time><div>Result of call 5 after 29.7 s<pre>Screenshot &#39;s2&#39; taken at 1000x900
+[image]</pre></div></li>
+<li class="turn"><time>0:40.2</time><div>Model turn 4: 12,459 input tokens, 10,829 of them cached</div></li>
+<li class="call"><time>0:40.2</time><div><strong>Call 6: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;document.querySelector(&#39;form&#39;)?.outerHTML || document.body.innerHTML&quot;
+}</pre></div></li>
+<li class="result"><time>0:40.2</time><div>Result of call 6 after 0.0 s<details><summary>Show 1,070 characters</summary><pre>Execution result:
+&quot;\n&lt;header class=\&quot;bar\&quot;&gt;&lt;div&gt;&lt;a class=\&quot;brand\&quot; href=\&quot;/orders\&quot;&gt;Northwind Deliveries&lt;/a&gt;&lt;a href=\&quot;/orders\&quot;&gt;Your orders&lt;/a&gt;&lt;/div&gt;&lt;/header&gt;\n&lt;main&gt;\n&lt;h1&gt;Order 4471&lt;/h1&gt;\n&lt;p class=\&quot;sub\&quot;&gt;Placed on 4 March. Packed and ready to go.&lt;/p&gt;\n&lt;div class=\&quot;columns\&quot;&gt;\n&lt;section class=\&quot;card\&quot;&gt;&lt;iframe src=\&quot;/booking-widget/4471\&quot; title=\&quot;Book your delivery\&quot; style=\&quot;height: 544px;\&quot;&gt;&lt;/iframe&gt;&lt;/section&gt;\n&lt;aside class=\&quot;card\&quot;&gt;&lt;h2&gt;Your items&lt;/h2&gt;\n&lt;ul&gt;&lt;li&gt;&lt;span&gt;Halden oak desk&lt;small&gt;140 cm, natural&lt;/small&gt;&lt;/span&gt;&lt;span&gt;× 1&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span&gt;Task lamp&lt;small&gt;Matt black&lt;/small&gt;&lt;/span&gt;&lt;span&gt;× 2&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;\n&lt;p class=\&quot;state\&quot;&gt;&lt;span&gt;Delivery&lt;/span&gt;&lt;strong id=\&quot;state\&quot;&gt;Not booked yet&lt;/strong&gt;&lt;/p&gt;\n&lt;/aside&gt;\n&lt;/div&gt;\n&lt;script&gt;\naddEventListener(\&quot;message\&quot;, (event) =&gt; {\n  if (event.origin !== location.origin) return;\n  if (event.data.height) document.querySelector(\&quot;iframe\&quot;).style.height = event.data.height + \&quot;px\&quot;;\n  if (event.data.booked) document.getElementById(\&quot;state\&quot;).textContent = \&quot;Booked\&quot;;\n});\n&lt;/script&gt;&lt;/main&gt;\n\n&quot;
+
+Console output:
+</pre></details></div></li>
+<li class="turn"><time>0:42.4</time><div>Model turn 5: 13,071 input tokens, 12,457 of them cached</div></li>
+<li class="call"><time>0:42.8</time><div><strong>Call 7: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/booking-widget/4471&quot;
+}</pre></div></li>
+<li class="requests"><time>0:42.8</time><div><details><summary>3 server requests</summary><pre>0:42.8  GET /booking-widget/4471  200
+0:42.8  GET /booking.js  200
+0:42.8  GET /favicon.ico  404</pre></details></div></li>
+<li class="result"><time>0:42.8</time><div>Result of call 7 after 0.0 s<pre>Navigated to http://localhost:3330/booking-widget/4471</pre></div></li>
+<li class="call"><time>0:42.9</time><div><strong>Call 8: puppeteer: puppeteer_evaluate</strong><pre>{
+  &quot;script&quot;: &quot;document.body.innerHTML&quot;
+}</pre></div></li>
+<li class="result"><time>0:43.0</time><div>Result of call 8 after 0.0 s<details><summary>Show 4,403 characters</summary><pre>Execution result:
+&quot;\n&lt;delivery-booking order=\&quot;4471\&quot;&gt;&lt;/delivery-booking&gt;\n&lt;template id=\&quot;delivery-booking\&quot;&gt;\n&lt;style&gt;\n:host { display: block; }\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\nh2 { font-size: 20px; margin: 0 0 18px; }\n.field { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; position: relative; }\n.name { display: block; font-weight: 600; margin: 0 0 6px; padding: 0; }\n.name span, .hint { font-weight: 400; color: var(--muted); }\n.hint { margin: 0; }\ninput[type=text], textarea { width: 100%; font: inherit; color: inherit; padding: 10px 12px; border: 1px solid #8b9aa1; border-radius: 6px; background: #fff; }\ntextarea { display: block; resize: vertical; }\n[role=listbox] { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgb(22 36 46 / 0.14); }\n[role=option] { padding: 9px 10px; border-radius: 5px; cursor: pointer; }\n[role=option]:hover, [aria-selected=true] { background: var(--tint); }\n.empty { padding: 9px 10px; color: var(--muted); }\n.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }\n.choices label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-variant-numeric: tabular-nums; }\n.choices label:hover { border-color: var(--brand); }\n.choices label:has(:checked) { border-color: var(--brand); background: var(--tint); }\n.choices label:has(:disabled) { border-color: transparent; background: #f1f3f4; color: var(--muted); cursor: not-allowed; }\ninput[type=radio] { margin: 0; width: 16px; height: 16px; accent-color: var(--brand); }\n.full { margin-left: auto; font-size: 14px; }\nbutton { font: inherit; font-weight: 600; color: #fff; background: var(--brand); border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer; }\nbutton:hover { background: var(--brand-dark); }\n:focus-visible { outline: 3px solid #5fb3ae; outline-offset: 2px; }\n.alert { margin: 0 0 20px; padding: 12px 14px; border-radius: 6px; color: var(--warn); background: var(--warn-tint); }\ndl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }\ndt { color: var(--muted); }\ndd { margin: 0; overflow-wrap: anywhere; }\n.after { color: var(--muted); margin: 18px 0 0; }\n&lt;/style&gt;\n&lt;form novalidate=\&quot;\&quot;&gt;\n  &lt;h2&gt;Book your delivery&lt;/h2&gt;\n  &lt;div class=\&quot;field\&quot;&gt;\n    &lt;label class=\&quot;name\&quot; for=\&quot;address\&quot;&gt;Delivery address&lt;/label&gt;\n    &lt;input type=\&quot;text\&quot; id=\&quot;address\&quot; role=\&quot;combobox\&quot; aria-autocomplete=\&quot;list\&quot; aria-expanded=\&quot;false\&quot; aria-controls=\&quot;options\&quot; autocomplete=\&quot;off\&quot; placeholder=\&quot;Start typing your address\&quot;&gt;\n    &lt;ul id=\&quot;options\&quot; role=\&quot;listbox\&quot; aria-label=\&quot;Matching addresses\&quot; hidden=\&quot;\&quot;&gt;&lt;/ul&gt;\n  &lt;/div&gt;\n  &lt;fieldset class=\&quot;field\&quot;&gt;&lt;legend class=\&quot;name\&quot;&gt;Day&lt;/legend&gt;\n    &lt;div class=\&quot;choices\&quot;&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-09\&quot;&gt;Tue 9 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-10\&quot;&gt;Wed 10 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-11\&quot;&gt;Thu 11 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-12\&quot;&gt;Fri 12 March&lt;/label&gt;&lt;label&gt;&lt;input type=\&quot;radio\&quot; name=\&quot;day\&quot; value=\&quot;2027-03-13\&quot;&gt;Sat 13 March&lt;/label&gt;&lt;/div&gt;\n  &lt;/fieldset&gt;\n  &lt;fieldset class=\&quot;field\&quot;&gt;&lt;legend class=\&quot;name\&quot;&gt;Time&lt;/legend&gt;\n    &lt;p class=\&quot;hint\&quot; id=\&quot;times-hint\&quot; role=\&quot;status\&quot;&gt;Choose an address and a day to see times.&lt;/p&gt;\n    &lt;div class=\&quot;choices\&quot; id=\&quot;times\&quot;&gt;&lt;/div&gt;\n  &lt;/fieldset&gt;\n  &lt;div class=\&quot;field\&quot;&gt;\n    &lt;label class=\&quot;name\&quot; for=\&quot;note\&quot;&gt;Note for the driver &lt;span&gt;(optional)&lt;/span&gt;&lt;/label&gt;\n    &lt;textarea id=\&quot;note\&quot; rows=\&quot;2\&quot; maxlength=\&quot;120\&quot;&gt;&lt;/textarea&gt;\n  &lt;/div&gt;\n  &lt;p class=\&quot;alert\&quot; role=\&quot;alert\&quot; hidden=\&quot;\&quot;&gt;&lt;/p&gt;\n  &lt;button type=\&quot;submit\&quot;&gt;Book delivery&lt;/button&gt;\n&lt;/form&gt;\n&lt;section id=\&quot;summary\&quot; tabindex=\&quot;-1\&quot; aria-labelledby=\&quot;summary-title\&quot; hidden=\&quot;\&quot;&gt;\n  &lt;div role=\&quot;status\&quot;&gt;&lt;h2 id=\&quot;summary-title\&quot;&gt;&lt;/h2&gt;&lt;/div&gt;\n  &lt;dl&gt;&lt;dt&gt;Address&lt;/dt&gt;&lt;dd id=\&quot;s-address\&quot;&gt;&lt;/dd&gt;&lt;dt&gt;Time&lt;/dt&gt;&lt;dd id=\&quot;s-time\&quot;&gt;&lt;/dd&gt;&lt;dt&gt;Note&lt;/dt&gt;&lt;dd id=\&quot;s-note\&quot;&gt;&lt;/dd&gt;&lt;/dl&gt;\n  &lt;p class=\&quot;after\&quot; id=\&quot;after\&quot;&gt;&lt;/p&gt;\n&lt;/section&gt;\n&lt;/template&gt;\n&lt;script src=\&quot;/booking.js\&quot;&gt;&lt;/script&gt;\n\n&quot;
+
+Console output:
+</pre></details></div></li>
+<li class="turn"><time>0:45.2</time><div>Model turn 6: 15,592 input tokens, 13,069 of them cached</div></li>
+<li class="call"><time>0:45.6</time><div><strong>Call 9: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; #address&quot;,
+  &quot;value&quot;: &quot;14 Mill La&quot;
+}</pre></div></li>
+<li class="result"><time>0:45.6</time><div>Result of call 9 after 0.1 s<pre>Filled &gt;&gt;&gt; #address with: 14 Mill La</pre></div></li>
+<li class="requests"><time>0:45.9</time><div><details><summary>1 server request</summary><pre>0:45.9  GET /addresses?q=14%20Mill%20La  200</pre></details></div></li>
+<li class="call"><time>0:45.9</time><div><strong>Call 10: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s3&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 900
+}</pre></div></li>
+<li class="result"><time>0:46.0</time><div>Result of call 10 after 0.0 s<pre>Screenshot &#39;s3&#39; taken at 1000x900
+[image]</pre></div></li>
+<li class="turn"><time>0:47.7</time><div>Model turn 7: 17,252 input tokens, 15,590 of them cached</div></li>
+<li class="call"><time>0:47.7</time><div><strong>Call 11: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s4&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>0:47.8</time><div>Result of call 11 after 0.1 s<pre>Screenshot &#39;s4&#39; taken at 1000x600
+[image]</pre></div></li>
+<li class="turn"><time>0:49.5</time><div>Model turn 8: 18,225 input tokens, 17,250 of them cached</div></li>
+<li class="call"><time>0:49.5</time><div><strong>Call 12: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; [role=option]:nth-child(2)&quot;
+}</pre></div></li>
+<li class="result"><time>0:49.6</time><div>Result of call 12 after 0.0 s<pre>Clicked: &gt;&gt;&gt; [role=option]:nth-child(2)</pre></div></li>
+<li class="call"><time>0:49.8</time><div><strong>Call 13: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; input[value=\&quot;2027-03-11\&quot;]&quot;
+}</pre></div></li>
+<li class="requests"><time>0:49.9</time><div><details><summary>1 server request</summary><pre>0:49.9  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="result"><time>0:49.9</time><div>Result of call 13 after 0.0 s<pre>Clicked: &gt;&gt;&gt; input[value=&quot;2027-03-11&quot;]</pre></div></li>
+<li class="call"><time>0:50.2</time><div><strong>Call 14: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s5&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 900
+}</pre></div></li>
+<li class="result"><time>0:50.2</time><div>Result of call 14 after 0.1 s<pre>Screenshot &#39;s5&#39; taken at 1000x900
+[image]</pre></div></li>
+<li class="turn"><time>0:52.0</time><div>Model turn 9: 19,895 input tokens, 18,223 of them cached</div></li>
+<li class="call"><time>0:52.0</time><div><strong>Call 15: puppeteer: puppeteer_fill</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; #note&quot;,
+  &quot;value&quot;: &quot;Use the side gate&quot;
+}</pre></div></li>
+<li class="result"><time>0:52.0</time><div>Result of call 15 after 0.1 s<pre>Filled &gt;&gt;&gt; #note with: Use the side gate</pre></div></li>
+<li class="call"><time>0:52.3</time><div><strong>Call 16: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s6&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 900
+}</pre></div></li>
+<li class="result"><time>0:52.3</time><div>Result of call 16 after 0.1 s<pre>Screenshot &#39;s6&#39; taken at 1000x900
+[image]</pre></div></li>
+<li class="turn"><time>0:53.7</time><div>Model turn 10: 21,445 input tokens, 19,893 of them cached</div></li>
+<li class="call"><time>0:54.0</time><div><strong>Call 17: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; #times label:nth-child(6) input&quot;
+}</pre></div></li>
+<li class="result"><time>0:54.1</time><div>Result of call 17 after 0.0 s<pre>Clicked: &gt;&gt;&gt; #times label:nth-child(6) input</pre></div></li>
+<li class="call"><time>0:54.4</time><div><strong>Call 18: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s7&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>0:54.5</time><div>Result of call 18 after 0.1 s<pre>Screenshot &#39;s7&#39; taken at 1000x600
+[image]</pre></div></li>
+<li class="turn"><time>0:56.0</time><div>Model turn 11: 22,601 input tokens, 21,443 of them cached</div></li>
+<li class="call"><time>0:56.0</time><div><strong>Call 19: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; button[type=submit]&quot;
+}</pre></div></li>
+<li class="requests"><time>0:56.0</time><div><details><summary>1 server request</summary><pre>0:56.0  POST /orders/4471/booking  409</pre></details></div></li>
+<li class="result"><time>0:56.0</time><div>Result of call 19 after 0.0 s<pre>Clicked: &gt;&gt;&gt; button[type=submit]</pre></div></li>
+<li class="call"><time>0:56.4</time><div><strong>Call 20: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s8&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>0:56.4</time><div>Result of call 20 after 0.0 s<pre>Screenshot &#39;s8&#39; taken at 1000x600
+[image]</pre></div></li>
+<li class="requests"><time>0:57.5</time><div><details><summary>1 server request</summary><pre>0:57.5  GET /slots?day=2027-03-11  200</pre></details></div></li>
+<li class="turn"><time>0:58.0</time><div>Model turn 12: 23,758 input tokens, 22,599 of them cached</div></li>
+<li class="call"><time>0:58.3</time><div><strong>Call 21: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s9&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>0:58.4</time><div>Result of call 21 after 0.1 s<pre>Screenshot &#39;s9&#39; taken at 1000x600
+[image]</pre></div></li>
+<li class="turn"><time>0:59.9</time><div>Model turn 13: 24,763 input tokens, 23,756 of them cached</div></li>
+<li class="call"><time>1:00.3</time><div><strong>Call 22: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s10&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 700
+}</pre></div></li>
+<li class="result"><time>1:00.3</time><div>Result of call 22 after 0.1 s<pre>Screenshot &#39;s10&#39; taken at 1000x700
+[image]</pre></div></li>
+<li class="turn"><time>1:01.7</time><div>Model turn 14: 25,863 input tokens, 24,761 of them cached</div></li>
+<li class="call"><time>1:02.1</time><div><strong>Call 23: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; #times label:nth-child(7) input&quot;
+}</pre></div></li>
+<li class="result"><time>1:02.2</time><div>Result of call 23 after 0.0 s<pre>Clicked: &gt;&gt;&gt; #times label:nth-child(7) input</pre></div></li>
+<li class="call"><time>1:02.4</time><div><strong>Call 24: puppeteer: puppeteer_click</strong><pre>{
+  &quot;selector&quot;: &quot;&gt;&gt;&gt; button[type=submit]&quot;
+}</pre></div></li>
+<li class="requests"><time>1:02.4</time><div><details><summary>1 server request</summary><pre>1:02.4  POST /orders/4471/booking  201</pre></details></div></li>
+<li class="result"><time>1:02.4</time><div>Result of call 24 after 0.0 s<pre>Clicked: &gt;&gt;&gt; button[type=submit]</pre></div></li>
+<li class="call"><time>1:02.8</time><div><strong>Call 25: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s11&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>1:02.8</time><div>Result of call 25 after 0.1 s<pre>Screenshot &#39;s11&#39; taken at 1000x600
+[image]</pre></div></li>
+<li class="turn"><time>1:04.5</time><div>Model turn 15: 27,138 input tokens, 25,861 of them cached</div></li>
+<li class="call"><time>1:04.5</time><div><strong>Call 26: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s12&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 600
+}</pre></div></li>
+<li class="result"><time>1:04.5</time><div>Result of call 26 after 0.0 s<pre>Screenshot &#39;s12&#39; taken at 1000x600
+[image]</pre></div></li>
+<li class="turn"><time>1:06.0</time><div>Model turn 16: 28,111 input tokens, 27,136 of them cached</div></li>
+<li class="call"><time>1:06.3</time><div><strong>Call 27: puppeteer: puppeteer_navigate</strong><pre>{
+  &quot;url&quot;: &quot;http://localhost:3330/orders/4471&quot;
+}</pre></div></li>
+<li class="requests"><time>1:06.3</time><div><details><summary>3 server requests</summary><pre>1:06.3  GET /orders/4471  200
+1:06.3  GET /booking-widget/4471  200
+1:06.3  GET /booking.js  200</pre></details></div></li>
+<li class="result"><time>1:06.3</time><div>Result of call 27 after 0.0 s<pre>Navigated to http://localhost:3330/orders/4471</pre></div></li>
+<li class="call"><time>1:06.6</time><div><strong>Call 28: puppeteer: puppeteer_screenshot</strong><pre>{
+  &quot;name&quot;: &quot;s13&quot;,
+  &quot;width&quot;: 1000,
+  &quot;height&quot;: 700
+}</pre></div></li>
+<li class="result"><time>1:06.7</time><div>Result of call 28 after 0.1 s<pre>Screenshot &#39;s13&#39; taken at 1000x700
+[image]</pre></div></li>
+<li class="turn"><time>1:09.4</time><div>Model turn 17: 29,369 input tokens, 28,109 of them cached</div></li>
+<li class="end"><time>1:09.4</time><div><strong>Final answer</strong><pre>I booked the delivery for order 4471, and the order page now shows **Booked**.
+
+- **Address:** 14 Mill Lane, Ashford, Kent
+- **Day and time:** Thursday 11 March, 17:30–18:30
+- **Driver note:** &quot;Use the side gate&quot;
+- **Reference:** ND-4471-1
+
+**Why 17:30 and not 16:00:** 16:00–17:00 was open when I first chose it, but the site rejected the booking because another customer had just taken it. 14:30–15:30 was already full, so 17:30 was the earliest remaining slot starting after 14:00.
+
+The booking form is embedded in the order page, so I filled it in at its own address (`/booking-widget/4471`) and then checked the result on the order page. I didn&#39;t book anything for other orders. The site says to call them if you need to change this delivery.
+
+STATUS: DONE</pre></div></li>
+<li class="end"><time>1:09.4</time><div><strong>Grade: Passed</strong><ul class="checks"><li>✓ Passed: oneBooking</li><li>✓ Passed: orderBooked</li><li>✓ Passed: address</li><li>✓ Passed: earliestSlot</li><li>✓ Passed: note</li><li>✓ Passed: othersUntouched</li></ul><p>The agent's own status was “done”.</p></div></li></ol></main></body></html>
