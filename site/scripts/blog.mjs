@@ -26,6 +26,7 @@ for (const file of fs.readdirSync(from).filter((f) => f.endsWith(".md"))) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | BrowseEval</title>
 <meta name="description" content="${esc(summary)}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='3' width='32' height='7' rx='2' fill='%23257de0'/%3E%3Crect y='13' width='20' height='7' rx='2' fill='%23f47230'/%3E%3Crect y='23' width='26' height='7' rx='2' fill='%23257de0'/%3E%3C/svg%3E" />
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)}">
@@ -58,6 +59,7 @@ table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.
 th, td { padding: 0.55rem 1rem 0.55rem 0; text-align: left; border-bottom: 1px solid #ffffff1a; }
 th { color: #a1a1aa; font-weight: 500; vertical-align: bottom; }
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header><a href="/">BrowseEval</a><a href="/">See the results</a></header>
