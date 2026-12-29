@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import { test } from "node:test";
 import { drivers } from "../src/drivers/index.ts";
 import { claudeCode } from "../src/harness/claude-code.ts";
+import { startRelay } from "../src/harness/key-relay.ts";
 import { openCode } from "../src/harness/opencode.ts";
 import { childEnv } from "../src/harness/shared.ts";
 import { computeMetrics, parseAnswer, parseClaim } from "../src/metrics.ts";
@@ -242,4 +245,17 @@ test("actions behind a shell function or variable are counted by name", () => {
   const curl = "curl -s http://127.0.0.1:5000/command -d ";
   assert.deepEqual(names("kimi-webbridge", 'c(){ ' + curl + '"{\\"action\\":\\"$1\\",\\"args\\":$2}"; echo; }\nc navigate \'{"url":"x"}\'; c network \'{"cmd":"list"}\''), ["navigate", "network"]);
   assert.deepEqual(names("kimi-webbridge", 'c(){ ' + curl + '"$1"; }\nc \'{"action":"snapshot","args":{}}\''), ["snapshot"]);
+});
+
+test("the relay adds the key, and only the provider sees it", async () => {
+  const seen: (string | undefined)[] = [];
+  const provider = createServer((req, res) => { seen.push(`${req.url} ${req.headers.authorization}`); res.end('{"ok":true}'); });
+  await new Promise<void>((resolve) => provider.listen(0, "127.0.0.1", resolve));
+  const relay = await startRelay({ baseUrl: `http://127.0.0.1:${(provider.address() as AddressInfo).port}/v1`, key: "secret" });
+  const answer = await fetch(`${relay.url}/chat/completions`, { method: "POST", body: "{}", headers: { authorization: "Bearer added-by-the-relay" } });
+  assert.equal(await answer.text(), '{"ok":true}');
+  assert.deepEqual(seen, ["/v1/chat/completions Bearer secret"]);
+  relay.stop();
+  provider.closeAllConnections();
+  provider.close();
 });

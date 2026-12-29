@@ -191,3 +191,8 @@ test("a saved run that lost its connection is excluded when it is loaded", () =>
   const { runs, infraErrors } = loadBatch(dir);
   assert.deepEqual([runs.length, infraErrors.map((r) => r.runId)], [0, ["infra-1", runId]]);
 });
+
+test("a key whose prefix comes before sk_ is removed", () => {
+  const { text } = createRedactor({ user: "someone", home: "/home/someone", host: "machine", temp: "/tmp", root: "/repo" });
+  assert.ok(!text("key dl_sk_abc123def456ghi789jkl").includes("abc123"));
+});

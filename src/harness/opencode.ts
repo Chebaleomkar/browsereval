@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { PRIVATE_PLACES, TEXT_TOOLS } from "../shell-policy.ts";
 import type { AgentEvent, Harness, ToolUse, Usage } from "../types.ts";
+import { keyedProvider, startRelay } from "./key-relay.ts";
 import { agentCommand, childEnv, copySkills, gitBash, parseLine, runAgent } from "./shared.ts";
 
 const BUILTIN = new Set(["read", "edit", "write", "patch", "glob", "grep", "skill", "subagent", "question", "webfetch", "websearch", "todowrite", "execute"]);
@@ -28,9 +29,11 @@ export const openCode: Harness = {
     return spawnSync(command, [...prefix, "--version"], { encoding: "utf8" }).stdout.trim().split(" ").at(-1)!.replace(/^v/, "");
   },
 
-  launch({ prompt, model, workspace, stateDir, setup, timeoutMs }) {
+  async launch({ prompt, model, workspace, stateDir, setup, timeoutMs }) {
     // Its rules match text, so they could not keep such a command to its one address.
     if (setup.shellCommand?.includes(" ")) throw new Error("This driver runs only with Claude Code, which can limit it to its own address");
+    const provider = keyedProvider(), relay = provider && await startRelay(provider);
+    const [providerId, ...modelId] = model.split("/");
     copySkills(setup, path.join(workspace, ".opencode", "skills"));
     const servers = Object.entries(setup.mcpServers);
     fs.writeFileSync(path.join(workspace, "opencode.json"), JSON.stringify({
@@ -43,6 +46,9 @@ export const openCode: Harness = {
         rule("shell", "*APPDATA*", "deny"), rule("shell", "*../..*", "deny"),
         ...servers.map(([name]) => rule(`${name}_*`, "*", "allow")),
       ],
+      ...(relay && { provider: { [providerId!]: {
+        npm: "@ai-sdk/openai-compatible", name: providerId, options: { baseURL: relay.url, apiKey: "added-by-the-relay" }, models: { [modelId.join("/")]: {} },
+      } } }),
       // Without Code Mode each browser action is its own tool call, as in the other harness.
       mcp: { servers: Object.fromEntries(servers.map(([name, s]) => [name, {
         type: "local", command: [s.command, ...s.args], environment: s.env ?? {}, codemode: false,
@@ -61,10 +67,11 @@ export const openCode: Harness = {
       LOCALAPPDATA: path.join(home, "AppData/Local"), APPDATA: path.join(home, "AppData/Roaming"), TEMP: temp, TMP: temp, TMPDIR: temp,
     });
     const { command, prefix } = agentCommand("opencode");
-    return runAgent(command, [...prefix, "run", "--standalone", "--format", "json", "--model", model], {
+    const result = await runAgent(command, [...prefix, "run", "--standalone", "--format", "json", "--model", model], {
       cwd: workspace, input: prompt, timeoutMs,
       env: childEnv(setup),
-    });
+    }).finally(() => relay?.stop());
+    return provider ? { ...result, stderr: result.stderr.replaceAll(provider.key, "[key]"), lines: result.lines.map((l) => ({ ...l, line: l.line.replaceAll(provider.key, "[key]") })) } : result;
   },
 
   parse(lines) {

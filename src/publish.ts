@@ -56,7 +56,7 @@ function rules(id: Identity): Rule[] {
     ...literal("repository folder", folderPattern(id.root), "[repo]"),
     { what: "short folder name", pattern: /\b[A-Z0-9_]{1,6}~\d\b/g, replacement: "[folder]" },
     { what: "private key", pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g, replacement: "[token]" },
-    { what: "token", pattern: /\b(?:sk|pk|rk)[-_](?=[\w-]*\d)[\w-]{16,}|\bgh[pousr]_\w{20,}|\bgithub_pat_\w{20,}|\bglpat-[\w-]{16,}|\bnpm_\w{30,}|\bhf_\w{30,}|\bpypi-[\w-]{50,}|\bxox[abeprs]-[\w-]{10,}|\bA(?:KIA|SIA)[0-9A-Z]{16}\b|\bAIza[\w-]{30,}/g, replacement: "[token]" },
+    { what: "token", pattern: /(?:\b|(?<=_))(?:sk|pk|rk)[-_](?=[\w-]*\d)[\w-]{16,}|\bgh[pousr]_\w{20,}|\bgithub_pat_\w{20,}|\bglpat-[\w-]{16,}|\bnpm_\w{30,}|\bhf_\w{30,}|\bpypi-[\w-]{50,}|\bxox[abeprs]-[\w-]{10,}|\bA(?:KIA|SIA)[0-9A-Z]{16}\b|\bAIza[\w-]{30,}/g, replacement: "[token]" },
     { what: "token", pattern: /\beyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]*)?/g, replacement: "[token]" },
     { what: "token", pattern: /\b(Bearer|Basic)\s+[\w.~+/=-]{16,}/gi, replacement: "$1 [token]" },
     { what: "private field", pattern: /\b((?:set-)?cookie|(?:proxy-)?authorization)(\\*"?\s*:\s*(?:\[\s*)?\\*"?)(?!\[?removed\])[^\s"\\[<&][^\r\n"\\<]*/gi, replacement: "$1$2[removed]" },
