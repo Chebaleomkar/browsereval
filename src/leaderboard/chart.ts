@@ -76,26 +76,42 @@ const compact = (v: number) => (v >= 1e6 ? `${+(v / 1e6).toFixed(2)}M` : v >= 1e
 export const perSuccess = (r: DriverRow, unit: TrackSummary["unit"]) => (unit === "cost" ? r.costPerSuccess : r.tokensPerSuccess);
 export const formatUnit = (v: number | null, unit: TrackSummary["unit"]) => (unit === "cost" ? usd(v) : `${num(v)} tokens`);
 
+/** When success rates are within 10 points, a success axis is a flat line, so time is shown instead. */
+export function showsTime(t: TrackSummary): boolean {
+  const rates = t.rows.map((r) => r.passes / r.runs);
+  return Math.max(...rates) - Math.min(...rates) <= 0.1;
+}
+
+/** The middle half of a driver's run times, in seconds. */
+export function middleHalf(r: DriverRow): [number, number] {
+  const s = r.records.map((run) => run.metrics.wallMs / 1000).sort((a, b) => a - b);
+  const at = (q: number) => { const i = q * (s.length - 1), low = Math.floor(i); return s[low]! + (s[Math.ceil(i)]! - s[low]!) * (i - low); };
+  return [at(0.25), at(0.75)];
+}
+
 export function renderChart(t: TrackSummary, interfaces: Record<string, string>, size: Size, className: string): string {
   const rows = t.rows.filter((r) => perSuccess(r, t.unit) !== null);
   if (!rows.length) return "";
   const { width, height, font } = size, left = font * 3.2, right = width - font * 1.2, top = font * 2.2, bottom = height - font * 3.6;
   const max = Math.max(...rows.map((r) => perSuccess(r, t.unit)!)) * 1.08, step = niceStep(max, width > 600 ? 6 : 3), end = Math.ceil(max / step) * step;
-  const x = (v: number) => left + (v / end) * (right - left), y = (rate: number) => bottom - rate * (bottom - top);
+  const x = (v: number) => left + (v / end) * (right - left), byTime = showsTime(t);
+  const slowest = Math.max(...rows.map((r) => Math.max(r.medianSeconds, middleHalf(r)[1]))) * 1.05, yStep = byTime ? niceStep(slowest, 5) : 0.25, yEnd = byTime ? Math.ceil(slowest / yStep) * yStep : 1;
+  const y = (v: number) => bottom - (v / yEnd) * (bottom - top);
   const digits = Math.max(2, -Math.floor(Math.log10(step)));
   const tick = (v: number) => (t.unit === "cost" ? `$${v.toFixed(digits)}` : compact(v));
-  const points = rows.map((r) => ({ x: x(perSuccess(r, t.unit)!), y: y(r.passes / r.runs), text: driverName(r, t.rows) }));
+  const points = rows.map((r) => ({ x: x(perSuccess(r, t.unit)!), y: y(byTime ? r.medianSeconds : r.passes / r.runs), text: driverName(r, t.rows) }));
   const labels = placeLabels(points, { x: left + 4, y: 2, w: right - left - 4, h: bottom - 6 }, font);
   const xs = Array.from({ length: Math.round(end / step) + 1 }, (_, i) => i * step);
 
-  const grid = [0, 0.25, 0.5, 0.75, 1].map((rate) => `<line x1="${left}" x2="${right}" y1="${y(rate)}" y2="${y(rate)}" class="${rate ? "grid" : "axis"}"/><text x="${left - 8}" y="${y(rate) + font * 0.35}" text-anchor="end" class="tick">${rate * 100}%</text>`).join("") +
+  const grid = Array.from({ length: Math.round(yEnd / yStep) + 1 }, (_, i) => i * yStep).map((rate) => `<line x1="${left}" x2="${right}" y1="${y(rate)}" y2="${y(rate)}" class="${rate ? "grid" : "axis"}"/><text x="${left - 8}" y="${y(rate) + font * 0.35}" text-anchor="end" class="tick">${byTime ? `${num(rate)} s` : `${rate * 100}%`}</text>`).join("") +
     xs.map((v, i) => `<text x="${x(v)}" y="${bottom + font * 1.4}" text-anchor="${i === xs.length - 1 ? "end" : "middle"}" class="tick">${tick(v)}</text>`).join("");
   const n = (v: number) => v.toFixed(1);
   const marks = rows.map((r, i) => {
     const p = points[i]!, cli = interfaces[r.driver] === "cli";
-    const tip = [`${formatUnit(perSuccess(r, t.unit), t.unit)} per successful task`, `${r.passes}/${r.runs} passed, 95% range ${percentRange(r.range)}`, driverName(r, t.rows)];
+    const [low, high] = byTime ? middleHalf(r) : r.range;
+    const tip = [`${formatUnit(perSuccess(r, t.unit), t.unit)} per successful task`, `${r.passes}/${r.runs} passed, 95% range ${percentRange(r.range)}${byTime ? `. Median time ${num(r.medianSeconds)} s, middle half ${num(low)}–${num(high)} s` : ""}`, driverName(r, t.rows)];
     const shape = cli ? `<circle cx="${n(p.x)}" cy="${n(p.y)}" r="7" class="cli"/>` : `<rect x="${n(p.x - 6.5)}" y="${n(p.y - 6.5)}" width="13" height="13" rx="2" class="mcp"/>`;
-    return `<g class="dot" tabindex="0" role="img" aria-label="${h([tip[2], tip[1], tip[0]].join(", "))}" data-tip="${h(tip.join("\n"))}"><line x1="${n(p.x)}" x2="${n(p.x)}" y1="${n(y(r.range[1]))}" y2="${n(y(r.range[0]))}" class="range"/><circle cx="${n(p.x)}" cy="${n(p.y)}" r="14" class="hit"/>${shape}</g>`;
+    return `<g class="dot" tabindex="0" role="img" aria-label="${h([tip[2], tip[1], tip[0]].join(", "))}" data-tip="${h(tip.join("\n"))}"><line x1="${n(p.x)}" x2="${n(p.x)}" y1="${n(y(high))}" y2="${n(y(low))}" class="range"/><circle cx="${n(p.x)}" cy="${n(p.y)}" r="14" class="hit"/>${shape}</g>`;
   }).join("");
   const leaders = labels.map((l, i) => (l.leader ? `<line x1="${n(points[i]!.x)}" y1="${n(points[i]!.y)}" x2="${n(l.leader.x)}" y2="${n(l.leader.y)}" class="leader"/>` : "")).join("");
   const names = labels.map((l, i) => {
@@ -103,5 +119,5 @@ export function renderChart(t: TrackSummary, interfaces: Record<string, string>,
     const toLeft = l.x + l.w / 2 < points[i]!.x;
     return `<text x="${n(toLeft ? l.x + l.w : l.x)}" y="${n(l.y + font)}" text-anchor="${toLeft ? "end" : "start"}" class="label${t.leaders.includes(rows[i]!) && t.leaders.length < t.rows.length ? " top" : ""}">${h(points[i]!.text)}</text>`;
   }).join("");
-  return `<svg class="chart ${className}" viewBox="0 0 ${width} ${height}" font-size="${font}" role="group" aria-label="Success rate against ${t.unit} per successful task, one mark per driver">${grid}<text x="${(left + right) / 2}" y="${height - font * 0.5}" text-anchor="middle" class="tick">${t.unit === "cost" ? "Cost per successful task, US dollars" : "Tokens per successful task, input and output"}</text>${leaders}${marks}${names}</svg>`;
+  return `<svg class="chart ${className}" viewBox="0 0 ${width} ${height}" font-size="${font}" role="group" aria-label="${byTime ? "Median time" : "Success rate"} against ${t.unit} per successful task, one mark per driver">${grid}<text x="${(left + right) / 2}" y="${height - font * 0.5}" text-anchor="middle" class="tick">${t.unit === "cost" ? "Cost per successful task, US dollars" : "Tokens per successful task, input and output"}</text>${leaders}${marks}${names}</svg>`;
 }

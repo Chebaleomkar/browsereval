@@ -1,5 +1,5 @@
 import { CLIENT_JS, PAGE_CSS } from "./leaderboard/assets.ts";
-import { formatUnit, NARROW, perSuccess, renderChart, WIDE } from "./leaderboard/chart.ts";
+import { formatUnit, NARROW, perSuccess, renderChart, showsTime, WIDE } from "./leaderboard/chart.ts";
 import { BASE_CSS, escapeHtml as h } from "./leaderboard/style.ts";
 import { OUTCOMES } from "./leaderboard/trace.ts";
 import { driverName, faultRows, infraNote, median, num, percentRange, provisionalNote, setupWarnings, summarize, usd } from "./report.ts";
@@ -83,8 +83,8 @@ function renderView(setup: SetupSummary, t: TrackSummary, index: number, input: 
   const why = unpriced === compared.length ? "Tokens are used because these runs have no price." : `Tokens are used because ${unpriced} of ${compared.length} runs ended without a price, for example after running out of time.`;
   const notes = [...setupWarnings(setup), ...t.coverage];
   const comparison = t.rows.length ? `
-<section><h3>Success rate against ${t.unit === "cost" ? "cost" : "tokens"}</h3>
-<p>Up and to the left is better. Vertical lines show the 95% range for each success rate.${t.unit === "tokens" ? ` ${why}` : ""}</p>
+<section><h3>${showsTime(t) ? "Median time" : "Success rate"} against ${t.unit === "cost" ? "cost" : "tokens"}</h3>
+<p>${showsTime(t) ? "Success didn't separate these drivers, so this compares speed and price. Down and to the left is better. Vertical lines show the middle half of each driver's run times. The tasks differ in length, so these lines are long." : "Up and to the left is better. Vertical lines show the 95% range for each success rate."}${t.unit === "tokens" ? ` ${why}` : ""}</p>
 <p class="legend">${(["cli", "mcp"] as const).filter((k) => shown.has(k)).map((k) => `<span><i class="key ${k}" aria-hidden="true"></i>${INTERFACES[k]}</span>`).join("")}</p>
 ${renderChart(t, interfaces, WIDE, "wide")}${renderChart(t, interfaces, NARROW, "narrow")}
 ${unplotted.length ? `<p>Not on the chart, because nothing passed: ${h(unplotted.join(", "))}.</p>` : ""}</section>

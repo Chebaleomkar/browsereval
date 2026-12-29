@@ -168,6 +168,13 @@ test("the page handles missing prices, no passes and hostile text", () => {
   assert.doesNotMatch(html, /(?:src|@import|url\()\s*=?\s*["']?https?:/);
 });
 
+test("the chart compares time only when success rates are close", () => {
+  const page = (passes: number) => renderLeaderboard({ records: [...many("a", "one", 5, 5), ...many("b", "one", passes, 5)], infraErrors: [], titles: {},
+    drivers: Object.fromEntries(["a", "b"].map((d) => [d, { package: d, interface: "cli" as const, homepage: "https://example.com" }])) });
+  assert.match(page(5), /Median time against cost/);
+  assert.match(page(3), /Success rate against cost/);
+});
+
 test("chart labels never overlap, even when dots pile up", () => {
   const names = ["playwright-cli", "playwright-mcp", "chrome-devtools-mcp", "agent-browser", "browser-use", "dev-browser", "selenium-mcp", "puppeteer-mcp", "wdio-mcp", "vibium"];
   for (const { width, height, font } of [WIDE, NARROW]) {
