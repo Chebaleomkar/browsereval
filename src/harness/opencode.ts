@@ -71,7 +71,7 @@ export const openCode: Harness = {
       cwd: workspace, input: prompt, timeoutMs,
       env: childEnv(setup),
     }).finally(() => relay?.stop());
-    return provider ? { ...result, stderr: result.stderr.replaceAll(provider.key, "[key]"), lines: result.lines.map((l) => ({ ...l, line: l.line.replaceAll(provider.key, "[key]") })) } : result;
+    return provider ? { ...result, stderr: relay!.summary() + result.stderr.replaceAll(provider.key, "[key]"), lines: result.lines.map((l) => ({ ...l, line: l.line.replaceAll(provider.key, "[key]") })) } : result;
   },
 
   parse(lines) {

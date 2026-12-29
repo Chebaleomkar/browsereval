@@ -17,7 +17,7 @@ const scroller = (label: string, table: string) => `<div class="scroll" tabindex
 /** Facts, not a ranking: cost and time have no test for whether a difference is real. */
 function facts(t: TrackSummary): string {
   const rows = (t.leaders.length > 1 ? t.leaders : t.rows).filter((r) => r.passes);
-  if (rows.length < 2) return "";
+  if (rows.length < 2 || provisionalNote(t)) return "";
   const least = (pick: (r: DriverRow) => number) => rows.reduce((a, b) => (pick(b) < pick(a) ? b : a));
   const cheap = least((r) => perSuccess(r, t.unit)!), fast = least((r) => r.medianSeconds);
   const scope = t.leaders.length > 1 && t.leaders.length < t.rows.length ? "Within that group" : "In these runs";

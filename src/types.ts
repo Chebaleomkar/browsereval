@@ -144,6 +144,8 @@ export type RunRecord = {
   code?: string;
   /** What went wrong, when the outcome is infra_error. */
   infraReason?: string;
+  /** The time limit, when it was not the task's own. */
+  minutes?: number;
   /** From the User-Agent our server saw. Null on live sites, where we cannot see it. */
   browser: string | null;
   outcome: Outcome; claim: Claim; grade: Grade | null; answer: string; metrics: Metrics;

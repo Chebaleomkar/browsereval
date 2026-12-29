@@ -145,7 +145,7 @@ const publicRecord = (r: RunRecord): RunRecord => ({
   driver: r.driver, driverVersion: r.driverVersion, harness: r.harness, harnessVersion: r.harnessVersion,
   model: r.model, effort: r.effort, os: r.os, browser: r.browser ?? null, outcome: r.outcome, claim: r.claim,
   grade: r.grade && { pass: r.grade.pass, checks: r.grade.checks, ...(r.grade.detail ? { detail: r.grade.detail } : {}) },
-  answer: r.answer, metrics: r.metrics,
+  answer: r.answer, metrics: r.metrics, ...(r.minutes && { minutes: r.minutes }),
 });
 
 const GENERATOR = "browsereval publish";

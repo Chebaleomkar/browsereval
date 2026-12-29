@@ -183,6 +183,7 @@ export const setupWarnings = (setup: SetupSummary) => [
   ...(new Set(setup.records.map((r) => r.code)).size > 1 ? ["These runs were made by more than one version of the benchmark code, so differences between drivers may come from that."] : []),
   ...(setup.systems.length > 1 ? [`These runs mix operating systems (${listed(setup.systems)}), so differences between drivers may come from that.`] : []),
   ...(setup.records.some((r) => r.metrics.costFromTokens) ? [`${setup.records.filter((r) => r.metrics.costFromTokens).length} of ${setup.records.length} runs were stopped before the agent gave a cost, so theirs was worked out from their tokens at the same prices.`] : []),
+  ...(setup.records.some((r) => r.minutes) ? [`These runs had up to ${Math.max(...setup.records.map((r) => r.minutes ?? 0))} minutes instead of the task's own limit, because the model provider was often slow. Don't compare their times.`] : []),
   ...(mostAtOnce(setup.records) > 1 ? [`Up to ${mostAtOnce(setup.records)} runs shared this computer at the same time, so read small differences in time with care. Cost and tokens are affected much less.`] : []),
 ];
 export const provisionalNote = (t: TrackSummary) => (t.smallestCell < PROVISIONAL_BELOW

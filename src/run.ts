@@ -15,7 +15,7 @@ export const harnesses: Record<string, Harness> = { [claudeCode.id]: claudeCode,
 
 export type BatchOptions = {
   drivers: string[]; tasks: string[]; trials: number; harness: string;
-  model: string; effort: string; budgetUsd: number; name: string; port: number;
+  model: string; effort: string; budgetUsd: number; name: string; port: number; minutes?: number;
 };
 
 function pickAll<T>(registry: Record<string, T>, ids: string[], what: string): T[] {
@@ -86,7 +86,7 @@ async function runOne(task: Task, driver: Driver, trial: number, ctx: Context): 
     const truthBefore = task.track === "live" ? await task.truth() : [];
     const setup = await driver.prepare(driverCtx);
     const result = await ctx.harnessImpl.launch({
-      prompt: promptFor(task, baseUrl), model: ctx.model, effort: ctx.effort, workspace, stateDir, setup, timeoutMs: task.timeoutMs, budgetUsd: ctx.budgetUsd,
+      prompt: promptFor(task, baseUrl), model: ctx.model, effort: ctx.effort, workspace, stateDir, setup, timeoutMs: ctx.minutes ? ctx.minutes * 60_000 : task.timeoutMs, budgetUsd: ctx.budgetUsd,
     }).finally(() => driver.cleanup(driverCtx, setup));
 
     fs.writeFileSync(path.join(runDir, "transcript.jsonl"), result.lines.map((l) => JSON.stringify(l)).join("\n"));
@@ -112,7 +112,7 @@ async function runOne(task: Task, driver: Driver, trial: number, ctx: Context): 
       driver: driver.id, driverVersion: driver.version, harness: ctx.harnessImpl.id, harnessVersion: ctx.harnessVersion,
       model: ctx.model, effort: ctx.harnessImpl.fixedEffort ?? ctx.effort, code: CODE, browser: app ? browserSeen(app.log) : null, os: `${os.platform()} ${os.release()}`,
       outcome: decideOutcome({ timedOut: result.timedOut, crashed: !final || final.isError, claim, pass: grade?.pass ?? claim === "done", infra: !!infraReason }),
-      claim, grade, answer, metrics, ...(infraReason && { infraReason }),
+      claim, grade, answer, metrics, ...(infraReason && { infraReason }), ...(ctx.minutes && { minutes: ctx.minutes }),
     };
     fs.writeFileSync(path.join(runDir, "run.json"), JSON.stringify(record, null, 2));
     return record;

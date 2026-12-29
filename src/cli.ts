@@ -27,6 +27,7 @@ Options for run:
   --model    Full model ID (default claude-sonnet-5-6)
   --effort   Reasoning effort (default medium)
   --budget   Dollar limit for each run (default 2)
+  --minutes  Time limit for each run, for slow model providers (default: the task's own)
   --harness  claude-code or opencode (default claude-code)
   --port     Port the test apps use (default 3300)
   --name     Name of the results directory (default: current time)`;
@@ -41,6 +42,7 @@ const { values, positionals: [command, target, ...rest] } = parseArgs({
     model: { type: "string", default: "claude-sonnet-5-6" },
     effort: { type: "string", default: "medium" },
     budget: { type: "string", default: "2" },
+    minutes: { type: "string" },
     port: { type: "string", default: "3300" },
     name: { type: "string", default: new Date().toISOString().replace(/[:.]/g, "-") },
   },
@@ -65,9 +67,11 @@ if (command === "setup") {
 } else if (command === "run") {
   const trials = Number(values.trials), budgetUsd = Number(values.budget);
   if (!Number.isInteger(trials) || trials < 1 || !(budgetUsd > 0)) throw new Error("--trials must be a positive integer and --budget a positive number");
+  if (values.minutes !== undefined && !(Number(values.minutes) > 0)) throw new Error("--minutes must be a positive number");
   const dir = await runBatch({
     drivers: values.drivers.split(","), tasks: values.tasks.split(","), trials, harness: values.harness,
     model: values.model, effort: values.effort, budgetUsd, name: values.name, port: Number(values.port),
+    ...(values.minutes !== undefined && { minutes: Number(values.minutes) }),
   });
   console.log(`Report: ${writeReport(dir)}`);
 } else if (command === "publish" && target && rest.length) {
