@@ -8,7 +8,11 @@ It covers eleven drivers and two agent harnesses, Claude Code and OpenCode. [How
 
 ## Results
 
-See the [full tables](leaderboard/leaderboard.md), the [data for every run](leaderboard/results.json) and a step-by-step [trace of every run](leaderboard/traces). To browse them as a page, clone this repository and open `leaderboard/index.html`.
+**[Explore the results at browsereval.vercel.app](https://browsereval.vercel.app)**: compare the drivers on seven measures and read any run step by step.
+
+![Cost per finished job for each of the eleven drivers. browser-use is lowest at $0.104 and Chrome DevTools MCP is highest at $0.247.](site/public/charts/cost.png)
+
+The same results are here as [tables](leaderboard/leaderboard.md), [data](leaderboard/results.json) and [traces](leaderboard/traces). More charts are in [`site/public/charts`](site/public/charts).
 
 These are 440 runs from 29 December 2026: 11 drivers, 8 tasks, 5 trials each, with Claude Code and `claude-sonnet-5-6` at medium effort.
 
@@ -115,3 +119,7 @@ Each driver gets its own official setup: its skill, plus its command or MCP serv
 - **Driver:** add a file in `src/drivers/` that says how to set it up, which tool calls are browser actions and how to clean up. Then run `doctor`.
 - **Harness:** implement `Harness` from `src/types.ts`: start the agent and turn its output into events.
 - **Task:** add it in `src/tasks/`. Controlled tasks need a reference solution so that `validate` can prove the grader works.
+
+## The website
+
+`site/` is a React app that reads `leaderboard/`. After publishing new results there, run `npm ci`, `npm run build`, `npm run images` and `npm run build` again inside `site/`. The second build picks up the new chart pictures.
