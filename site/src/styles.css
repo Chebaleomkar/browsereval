@@ -1,66 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
+  --color-page: #09090b; --color-surface: #111113; --color-raised: #18181b;
+  --color-ink: #f4f4f5; --color-soft: #a1a1aa; --color-line: rgb(255 255 255 / 0.1); --color-link: #8ec1ff;
+  --color-cli: #338ced; --color-mcp: #e76624; --color-model: #9887ef; --color-browser: #00a888;
+  --color-good: #4fd062; --color-warn: #f5b13d; --color-bad: #ff8a8a; --color-aim: #5cf2ff;
+}
+/* The SVG charts and chart pictures in charts.tsx use these short names. */
 :root {
-  color-scheme: light dark;
-  --surface: #fff; --page: #e8eef8; --ink: #14233f; --soft: #51607c; --line: #d3dcea; --link: #1b5fb5;
-  --cli: #257de0; --mcp: #f47230; --model: #6a4ce2; --browser: #00b894; --quiet: #8593ab;
-  --part-1: #f2a600; --part-2: #ee7fac; --part-3: #008a17; --heat: #0b5c6e; --on-heat: #fff; --good: #0a7d18; --bad: #c42f30;
+  color-scheme: dark;
+  --surface: var(--color-surface); --page: var(--color-page); --raised: var(--color-raised); --ink: var(--color-ink); --soft: var(--color-soft); --line: var(--color-line); --link: var(--color-link);
+  --cli: var(--color-cli); --mcp: var(--color-mcp); --model: var(--color-model); --browser: var(--color-browser); --quiet: #85858f;
+  --part-1: #d28e05; --part-2: #e24d8b; --part-3: #0aac23; --heat: #7fd4e6; --on-heat: #09090b; --good: var(--color-good); --bad: var(--color-bad);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #13203a; --page: #0c1730; --ink: #e9eefa; --soft: #a3b1cc; --line: #2a3a5c; --link: #7db8fb;
-    --cli: #338ced; --mcp: #e76624; --model: #9887ef; --browser: #00a888; --quiet: #7f8da8;
-    --part-1: #d28e05; --part-2: #e24d8b; --part-3: #0aac23; --heat: #7fd4e6; --on-heat: #0c1730; --good: #4fd062; --bad: #ff8a8a;
-  }
-}
+
+@layer base {
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 "Schibsted Grotesk Variable", system-ui, sans-serif; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 "Schibsted Grotesk Variable", system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1 { font-size: clamp(2.1rem, 5.4vw, 4rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: 1.65rem; line-height: 1.15; font-weight: 750; letter-spacing: -0.015em; text-wrap: balance; }
-h3 { font-size: 1.15rem; font-weight: 700; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 4rem); line-height: 1.02; font-weight: 650; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: 1.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+h3 { font-size: 1.15rem; font-weight: 600; }
 a { color: var(--link); text-underline-offset: 0.18em; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
-button, select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--quiet); border-radius: 6px; padding: 0.35rem 0.8rem; min-height: 2.5rem; cursor: pointer; }
-button:hover, select:hover { border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+button { cursor: pointer; }
+select { font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 0.35rem 0.7rem; min-height: 2.25rem; max-width: 100%; cursor: pointer; }
+select:hover { border-color: rgb(255 255 255 / 0.28); }
+}
 
-nav, main { max-width: 1120px; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 1rem; }
-nav div { display: flex; gap: 1.4rem; }
-nav a { color: var(--ink); text-decoration: none; padding-block: 0.3rem; }
-nav a:hover { text-decoration: underline; }
-.brand { font-weight: 800; }
-main { padding-bottom: 5rem; }
-
-.hero { padding-top: clamp(1.5rem, 5vw, 3.5rem); }
-.hero h1 { max-width: 17ch; }
-.lede { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem 3rem; margin: 1.75rem 0 2.5rem; font-size: 1.15rem; max-width: 62rem; }
-.race { background: var(--surface); border-radius: 14px; padding: clamp(1rem, 3vw, 2rem); }
-.race header, .bar-row, .figure footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 2rem; }
-.race header p { color: var(--soft); max-width: 60ch; margin-top: 0.3rem; }
-.bar-row { align-items: center; margin: 1rem 0 0.75rem; }
-.run { animation: run 2.6s linear; }
-@keyframes run { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-
+@layer components {
 .figure { padding-top: clamp(3.5rem, 8vw, 5.5rem); }
 .figure > p { color: var(--soft); max-width: 68ch; margin-top: 0.5rem; }
-.figure > .legend, .figure > .fit { margin-top: 1rem; }
-.figure > .choice { margin: 1rem 0 1.5rem; }
-.figure footer { margin-top: 1rem; align-items: start; }
+[tabindex="-1"]:focus { outline: none; }
+.figure footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 0.75rem 2rem; margin-top: 1rem; }
 .figure details { flex: 1 1 20rem; min-width: 0; }
 summary { cursor: pointer; color: var(--link); padding-block: 0.3rem; }
 .save { padding-block: 0.3rem; }
 
-.choice { border: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.choice legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; }
-.choice input { position: absolute; opacity: 0; }
-.choice span { display: block; padding: 0.4rem 0.85rem; border-radius: 6px; background: var(--surface); cursor: pointer; }
-.choice span:hover { box-shadow: inset 0 0 0 1px var(--quiet); }
-.choice input:checked + span { background: var(--ink); color: var(--page); }
-.choice input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
-.pick { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; }
-.figure > .pick { margin-top: 1rem; }
-.pick select { max-width: 15rem; }
+.run { animation: run 2.6s linear; }
+@keyframes run { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* The track is drawn by the player, so the native slider only supplies the handle. */
+.scrub { appearance: none; background: none; outline: none; }
+.scrub::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--surface); }
+.scrub::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--surface); }
+.scrub::-moz-range-track { background: none; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
 .legend li { display: flex; align-items: center; gap: 0.45rem; }
@@ -70,10 +58,13 @@ svg { display: block; font-family: inherit; }
 svg text { fill: var(--ink); }
 svg .tick { fill: var(--soft); }
 
-svg .value { font-weight: 650; }
+svg .value { font-family: var(--font-mono); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+svg .tick { font-variant-numeric: tabular-nums; }
 svg .grid { stroke: var(--line); }
 svg .base { stroke: var(--quiet); }
 svg .ring { stroke: var(--page); stroke-width: 2; }
+svg .on-mark { fill: #000; forced-color-adjust: none; }
+svg .halo { paint-order: stroke; stroke: var(--surface, #111113); stroke-width: 4px; stroke-linejoin: round; }
 svg .median { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
 svg .link { stroke: var(--quiet); stroke-width: 2; }
 svg g[tabindex]:hover, svg a:hover { filter: brightness(1.12); }
@@ -115,17 +106,30 @@ th:first-child { text-align: left; padding-left: 0; white-space: nowrap; }
 .steps time { color: var(--soft); }
 .steps h2 { font-size: 1.02rem; letter-spacing: 0; }
 .steps pre { margin: 0.4rem 0 0; padding: 0.7rem 0.9rem; background: var(--surface); border-radius: 6px; font: 0.86rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow-y: auto; }
-.steps button { margin-top: 0.4rem; }
+.steps button { margin-top: 0.4rem; color: var(--link); }
 .back { margin-top: 0.75rem; } .back > p { color: var(--soft); }
 .back.error > p, p.back.error, .back.denied > p { color: var(--bad); }
 .steps .request { padding: 0.35rem 0; overflow-wrap: anywhere; font-size: 0.95rem; }
 .steps .fault b { color: var(--bad); }
-.plain { padding-top: 4rem; }
+.plain { max-width: 60ch; margin: 0 auto; padding: 4rem 1.25rem; }
 
 .card { width: 1600px; height: 900px; padding: 50px 60px 36px; background: var(--page); display: flex; flex-direction: column; }
 .card h1 { font-size: 50px; } .card p { font-size: 23px; line-height: 1.35; color: var(--soft); margin-top: 10px; max-width: 1400px; }
 .card .legend { font-size: 21px; margin-top: 12px; } .card .plot { flex: 1; display: flex; align-items: center; min-height: 0; }
 .card footer { font-size: 20px; color: var(--soft); } .card footer b { color: var(--ink); margin-right: 14px; }
 
-@media (max-width: 560px) { .steps li { grid-template-columns: 1fr; gap: 0.2rem; } nav div { gap: 1rem; } }
+@media (max-width: 560px) { .steps li { grid-template-columns: 1fr; gap: 0.2rem; } }
 @media (prefers-reduced-motion: reduce) { .run { animation: none; } html { scroll-behavior: auto; } }
+}
+
+/* High-contrast themes remove background colors, so marks keep their own and everything else follows the theme. */
+@media (forced-colors: active) {
+  svg text:not(.on-mark) { fill: CanvasText; }
+  svg .halo { stroke: Canvas; }
+  svg .grid, svg .base, svg .median, svg .link { stroke: CanvasText; }
+  svg, .mark { forced-color-adjust: none; }
+  svg text:not(.on-mark) { forced-color-adjust: auto; }
+  [aria-pressed="true"], label:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+/* Sections fade in when scrolled to, which never happens on paper. */
+@media print { [style*="opacity"] { opacity: 1 !important; transform: none !important; } }

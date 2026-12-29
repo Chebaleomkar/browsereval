@@ -8,7 +8,7 @@ const root = path.resolve(import.meta.dirname, ".."), out = path.join(root, "pub
 fs.mkdirSync(out, { recursive: true });
 const server = await preview({ root, preview: { port: 4179 } }), browser = await chromium.launch({ channel: "chrome" });
 try {
-  const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, colorScheme: "light" });
+  const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, colorScheme: "dark" });
   for (const id of ["race", "cost", "time", "tokens", "failed", "cost-time", "every-run", "task-map", "time-split", "cost-split", "lost-save"]) {
     await page.goto(`http://localhost:4179/#card=${id}`);
     await page.reload();

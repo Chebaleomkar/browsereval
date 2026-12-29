@@ -1,18 +1,18 @@
 import { useState } from "react";
-import type { FocusEvent, JSX, PointerEvent, ReactNode } from "react";
-import { data, ids, isCli, mean, median, METRICS, metric, NAMES, passed, ranked, runsOf, secs, TASKS, usd } from "./data.ts";
+import type { FocusEvent, JSX, KeyboardEvent, PointerEvent, ReactNode } from "react";
+import { data, ids, isCli, kindName, mean, median, metric, NAMES, passed, ranked, runsOf, secs, TASKS, usd } from "./data.ts";
 
 /** `big` draws for a 1600 pixel picture instead of the page. */
 export type Draw = { width: number; big?: boolean };
 type Row = (string | number)[];
-export type Chart = { id: string; title: string; about: string; legend?: [string, string][]; Plot: (p: Draw) => JSX.Element; head: string[]; rows: () => Row[] };
+export type Chart = { id: string; title: string; about: string; legend?: [string, string][]; Plot: (p: Draw) => JSX.Element; /** The same numbers as a table. Charts used only for pictures have none. */ head?: string[]; rows?: () => Row[] };
 
 // ---- tooltip: one element, filled by whichever mark is pointed at or focused ----
 const tipBox = () => document.getElementById("tip")!;
-const place = (x: number, y: number) => {
+const place = (x: number, y: number, top = y) => {
   const box = tipBox();
   box.style.left = `${Math.max(8, Math.min(x + 14, window.innerWidth - box.offsetWidth - 8))}px`;
-  box.style.top = `${y + box.offsetHeight + 24 > window.innerHeight ? y - box.offsetHeight - 14 : y + 16}px`;
+  box.style.top = `${y + box.offsetHeight + 24 > window.innerHeight ? top - box.offsetHeight - 14 : y + 16}px`;
 };
 export function tip(value: string, ...lines: string[]) {
   const fill = () => {
@@ -24,13 +24,13 @@ export function tip(value: string, ...lines: string[]) {
   const hide = () => { tipBox().hidden = true; };
   return {
     onPointerMove: (e: PointerEvent) => { fill(); place(e.clientX, e.clientY); }, onPointerLeave: hide,
-    onFocus: (e: FocusEvent) => { fill(); const r = e.currentTarget.getBoundingClientRect(); place(r.left + r.width / 2, r.bottom); }, onBlur: hide,
+    onFocus: (e: FocusEvent) => { fill(); const r = e.currentTarget.getBoundingClientRect(); place(r.left + r.width / 2, r.bottom, r.top); }, onBlur: hide,
     "aria-label": [value, ...lines].join(", "),
   };
 }
 
 // ---- shared drawing ----
-const KIND: [string, string][] = [["var(--cli)", "Command line"], ["var(--mcp)", "MCP server"]];
+export const KIND: [string, string][] = [["var(--cli)", "Command line"], ["var(--mcp)", "MCP server"]];
 const color = (driver: string) => (isCli(driver) ? "var(--cli)" : "var(--mcp)");
 const sizes = ({ width, big }: Draw) => {
   const font = big ? 21 : 14, small = !big && width < 560;
@@ -71,7 +71,7 @@ export function MetricBars({ id, ...draw }: Draw & { id: string }) {
   const m = metric(id), order = ranked(m.value), max = m.value(order.at(-1)!);
   return <Rows {...draw} order={order} max={max} tick={m.show} axis={false} right={draw.big ? 130 : 84}>{(d, y, x, s) => {
     const v = m.value(d), w = Math.max(2, x(v) - s.left);
-    return <g tabIndex={0} role="img" {...tip(m.show(v), NAMES[d]!, m.title)}>
+    return <g tabIndex={0} role="img" {...tip(m.show(v), NAMES[d]!, kindName(d), m.title)}>
       <rect x={0} y={y - s.row / 2} width={draw.width} height={s.row} fill="transparent" />
       <path d={bar(s.left, y - s.bar / 2, w, s.bar)} fill={color(d)} />
       <text x={s.left + w + 8} y={y + s.font * 0.35} className="value">{m.show(v)}</text>
@@ -79,9 +79,7 @@ export function MetricBars({ id, ...draw }: Draw & { id: string }) {
   }}</Rows>;
 }
 const barChart = (id: string, title: string): Chart => ({
-  id, title, about: metric(id).about, legend: KIND, Plot: (p) => <MetricBars id={id} {...p} />,
-  head: ["Driver", "Passed", ...METRICS.map((m) => m.label)],
-  rows: () => ranked(metric(id).value).map((d) => [NAMES[d]!, `${passed(runsOf(d))}/${runsOf(d).length}`, ...METRICS.map((m) => m.show(m.value(d)))]),
+  id, title, about: metric(id).about, legend: KIND, Plot: (p) => <MetricBars id={id} {...p} />
 });
 
 /** Label side for each dot, chosen by hand because eleven names have to share a small space. */
@@ -89,30 +87,38 @@ const SIDE: Record<string, "left" | "right" | "above" | "below"> = {
   "selenium-mcp": "below", "agent-browser": "right", "playwright-cli": "right", "chrome-devtools-cli": "above", "browser-use": "above", "chrome-devtools-mcp": "below", "playwright-mcp": "below", "puppeteer-mcp": "right",
 };
 function CostTime({ width, big }: Draw) {
-  const font = big ? 21 : 14, small = !big && width < 560, height = big ? 600 : small ? 400 : 470, cost = metric("cost").value, time = metric("time").value;
-  const left = font * 3.6, right = width - 12, top = font, bottom = height - font * 3.4, xs = steps(0.28, small ? 3 : 6), ys = steps(90, 5);
+  const font = big ? 21 : 14, height = big ? 600 : 470, cost = metric("cost").value, time = metric("time").value;
+  const left = font * 3.6, right = width - 12, top = font, bottom = height - font * 3.4, xs = steps(0.28, 6), ys = steps(90, 5);
   const x = (v: number) => left + (v / xs.at(-1)!) * (right - left), y = (v: number) => bottom - (v / ys.at(-1)!) * (bottom - top), r = big ? 11 : 7;
   return <svg width={width} height={height} fontSize={font}>
     {ys.map((t) => <g key={t}><line x1={left} x2={right} y1={y(t)} y2={y(t)} className={t ? "grid" : "base"} /><text x={left - 8} y={y(t) + font * 0.35} textAnchor="end" className="tick">{secs(t)}</text></g>)}
     {xs.map((t, i) => <text key={t} x={x(t)} y={bottom + font * 1.5} textAnchor={i === xs.length - 1 ? "end" : "middle"} className="tick">${t.toFixed(2)}</text>)}
-    <text x={(left + right) / 2} y={height - 5} textAnchor="middle" className="tick">{small ? "Cost per finished job. Tap a mark for its name" : "Cost per finished job"}</text>
+    <text x={(left + right) / 2} y={height - 5} textAnchor="middle" className="tick">Cost per finished job</text>
     {ids.map((d) => {
       const px = x(cost(d)), py = y(time(d)), side = SIDE[d] ?? "right", flat = side === "left" || side === "right";
       return <g key={d} tabIndex={0} role="img" {...tip(`${usd(cost(d))}, ${secs(time(d))}`, NAMES[d]!, `${passed(runsOf(d))} of ${runsOf(d).length} runs passed`)}>
         <circle cx={px} cy={py} r={20} fill="transparent" />
         {isCli(d) ? <circle cx={px} cy={py} r={r} fill={color(d)} className="ring" /> : <rect x={px - r} y={py - r} width={2 * r} height={2 * r} rx={3} fill={color(d)} className="ring" />}
-        {!small && <text x={px + (side === "right" ? r + 6 : side === "left" ? -r - 6 : 0)} y={py + (flat ? font * 0.35 : side === "above" ? -r - 6 : r + font + 1)} textAnchor={side === "right" ? "start" : side === "left" ? "end" : "middle"} className="name">{NAMES[d]}</text>}
+        <text x={px + (side === "right" ? r + 6 : side === "left" ? -r - 6 : 0)} y={py + (flat ? font * 0.35 : side === "above" ? -r - 6 : r + font + 1)} textAnchor={side === "right" ? "start" : side === "left" ? "end" : "middle"} className="name">{NAMES[d]}</text>
       </g>;
     })}
   </svg>;
 }
 
+/** One Tab stop per driver. The arrow keys move between that driver's runs. */
+function alongRow(e: KeyboardEvent<SVGGElement>) {
+  const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, runs = [...e.currentTarget.querySelectorAll<SVGAElement>("a")], next = runs[runs.indexOf(document.activeElement as SVGAElement) + step];
+  if (!step || !next) return;
+  e.preventDefault();
+  runs.forEach((run) => run.setAttribute("tabindex", run === next ? "0" : "-1"));
+  next.focus();
+}
 function EveryRun(draw: Draw) {
   const order = ranked((d) => median(runsOf(d).map((r) => r.cost))), all = order.flatMap((d) => runsOf(d).map((r) => r.cost));
   return <Rows {...draw} order={order} max={Math.max(...all)} tick={(v) => `$${v.toFixed(2)}`}>{(d, y, x, s) => <>
-    {runsOf(d).map((r) => <a key={r.id} href={`#run=${r.id}`} {...tip(usd(r.cost), `${NAMES[d]}, ${TASKS[r.task]!.name}, try ${r.trial}`, r.outcome === "pass" ? "Passed. Select to read this run" : "Ran out of time. Select to read this run")}>
-      <circle cx={x(r.cost)} cy={y} r={draw.big ? 14 : 11} fill="transparent" /><circle cx={x(r.cost)} cy={y} r={draw.big ? 8 : 5.5} fill={color(d)} fillOpacity={0.45} />
-    </a>)}
+    <g onKeyDown={alongRow}>{[...runsOf(d)].sort((a, b) => a.cost - b.cost).map((r, i) => <a key={r.id} href={`#run=${r.id}`} tabIndex={i ? -1 : 0} {...tip(usd(r.cost), `${NAMES[d]}, ${TASKS[r.task]!.name}, try ${r.trial}`, r.outcome === "pass" ? "Passed. Select to read this run" : "Ran out of time. Select to read this run")}>
+      <circle cx={x(r.cost)} cy={y} r={draw.big ? 14 : 12} fill="transparent" />{isCli(d) ? <circle cx={x(r.cost)} cy={y} r={draw.big ? 8 : 5.5} fill={color(d)} fillOpacity={0.8} /> : <rect x={x(r.cost) - (draw.big ? 7 : 5)} y={y - (draw.big ? 7 : 5)} width={draw.big ? 14 : 10} height={draw.big ? 14 : 10} rx={2} fill={color(d)} fillOpacity={0.8} />}
+    </a>)}</g>
     <line x1={x(median(runsOf(d).map((r) => r.cost)))} x2={x(median(runsOf(d).map((r) => r.cost)))} y1={y - s.bar / 2 - 2} y2={y + s.bar / 2 + 2} className="median" />
   </>}</Rows>;
 }
@@ -156,10 +162,10 @@ const stacked = (id: string, title: string, about: string, parts: Part[], show: 
 });
 const perRun = (f: (r: ReturnType<typeof runsOf>[number]) => number) => (d: string) => mean(runsOf(d).map(f));
 
-const clean = (d: string) => median(runsOf(d, "triage-issue").map((r) => r.ms / 1000)), faulty = (d: string) => median(runsOf(d, "triage-quiet-fault").map((r) => r.ms / 1000));
+const clean = (d: string) => median(runsOf(d, "triage-issue").map((r) => r.ms / 1000)), faulty = (d: string) => median(runsOf(d, "triage-quiet-fault").filter((r) => r.faults).map((r) => r.ms / 1000));
 function Fault(draw: Draw) {
   const order = ranked((d) => faulty(d) - clean(d));
-  return <Rows {...draw} order={order} max={Math.max(...order.map(faulty))} tick={secs} right={draw.big ? 90 : 60}>{(d, y, x, s) => <g tabIndex={0} role="img" {...tip(`${secs(faulty(d) - clean(d))} longer`, NAMES[d]!, `${secs(clean(d))} normally, ${secs(faulty(d))} with a lost save`)}>
+  return <Rows {...draw} order={order} max={Math.max(...order.map(faulty))} tick={secs} right={draw.big ? 90 : 60}>{(d, y, x, s) => <g tabIndex={0} role="img" {...tip(`${secs(faulty(d) - clean(d))} longer`, NAMES[d]!, `${secs(clean(d))} normally, ${secs(faulty(d))} with lost saves`)}>
     <rect x={s.left} y={y - s.row / 2} width={draw.width - s.left} height={s.row} fill="transparent" />
     <line x1={x(clean(d))} x2={x(faulty(d))} y1={y} y2={y} className="link" />
     <circle cx={x(clean(d))} cy={y} r={draw.big ? 9 : 6} className="ring" style={{ fill: "var(--quiet)" }} /><circle cx={x(faulty(d))} cy={y} r={draw.big ? 9 : 6} className="ring" style={{ fill: "var(--browser)" }} />
@@ -184,37 +190,35 @@ export const TIME_PARTS: [string, string][] = [["var(--model)", "Model thinking"
 export const CHARTS: Chart[] = [
   {
     id: "cost-time", title: "Cheaper or faster: few drivers are both", about: "Each mark is one driver over 30 runs of the six controlled jobs. Lower left is better. Times were measured with up to four runs sharing the computer.", legend: KIND, Plot: CostTime,
-    head: ["Driver", "Cost per finished job", "Median time"], rows: () => ranked(metric("cost").value).map((d) => [NAMES[d]!, usd(metric("cost").value(d)), secs(metric("time").value(d))]),
   },
   {
-    id: "every-run", title: "What every run cost", about: "Each dot is one of 330 runs, 30 per driver. The upright line is the driver's median. Select a dot to read that run.", legend: KIND, Plot: EveryRun,
+    id: "every-run", title: "What every run cost", about: "Each dot is one of 330 runs, 30 per driver. The upright line is the driver's median. Select a dot to read that run. With a keyboard, the arrow keys move along a row.", legend: KIND, Plot: EveryRun,
     head: ["Driver", "Cheapest run", "Median", "Most expensive run"], rows: () => ranked((d) => median(runsOf(d).map((r) => r.cost))).map((d) => { const c = runsOf(d).map((r) => r.cost); return [NAMES[d]!, usd(Math.min(...c)), usd(median(c)), usd(Math.max(...c))]; }),
   },
   {
     id: "task-map", title: "No driver is cheapest at everything", about: "Mean cost in dollars for each job, five runs per square. Stronger color costs more. The last two jobs use live public websites.", Plot: TaskMap,
-    head: ["Driver", ...Object.values(TASKS).map((t) => t.name)], rows: () => ranked(metric("cost").value).map((d) => [NAMES[d]!, ...Object.keys(TASKS).map((t) => usd(cellCost(d, t)))]),
   },
-  stacked("time-split", "Slow drivers mostly keep the model waiting", "Mean seconds per run. Command-line drivers start a program for each step, which adds browser time. Two timed-out runs add about 25 s to Puppeteer MCP.",
+  stacked("time-split", "Where the time goes", "Mean seconds per run. Two timed-out runs add about 25 s to Puppeteer MCP.",
     [{ name: "Model thinking", fill: "var(--model)", value: perRun((r) => r.modelMs / 1000) }, { name: "Browser working", fill: "var(--browser)", value: perRun((r) => r.toolMs / 1000) }], secs, secs),
-  stacked("cost-split", "Most of the money goes on reading pages, not writing", "Mean cost per run. New text the model reads is the largest part for every driver, so returning less page text usually saves money.", [
+  stacked("cost-split", "Most of the money goes on reading, not writing", "Mean cost per run. New text the model reads is the largest part for every driver. It includes page text, setup and the agent's own earlier steps.", [
     { name: "New text read", fill: "var(--part-1)", value: perRun((r) => (r.write * 4 + r.fresh * 2) / 1e6) }, { name: "Earlier text reread from cache", fill: "var(--part-2)", value: perRun((r) => (r.read * 0.1) / 1e6) }, { name: "Model's own writing", fill: "var(--part-3)", value: perRun((r) => (r.output * 10) / 1e6) },
   ], usd, (v) => `$${v.toFixed(2)}`),
   {
-    id: "lost-save", title: "The price of a save that silently fails", about: "Median time for the same job, with and without a lost save. Every agent that met the fault noticed it and saved again.", legend: [["var(--quiet)", "Normal"], ["var(--browser)", "One save lost"]], Plot: Fault,
-    head: ["Driver", "Normal", "One save lost", "Extra time"], rows: () => ranked((d) => faulty(d) - clean(d)).map((d) => [NAMES[d]!, secs(clean(d)), secs(faulty(d)), secs(faulty(d) - clean(d))]),
+    id: "lost-save", title: "The price of a save that silently fails", about: "Median time for the same job on a normal server, and on one that drops label saves until a milestone is set. Every agent that met the fault noticed it. One Selenium MCP run never met it and is left out.", legend: [["var(--quiet)", "Normal"], ["var(--browser)", "Saves lost"]], Plot: Fault,
+    head: ["Driver", "Normal", "Saves lost", "Extra time"], rows: () => ranked((d) => faulty(d) - clean(d)).map((d) => [NAMES[d]!, secs(clean(d)), secs(faulty(d)), secs(faulty(d) - clean(d))]),
   },
 ];
 /** Everything that can be saved as a picture. */
 export const PICTURES: Chart[] = [
-  { id: "race", title: "The same job, eleven ways", about: `${TASKS["triage-issue"]!.about} Each bar is the driver's middle run of five.`, legend: TIME_PARTS, Plot: (p) => <Race task="triage-issue" {...p} />, head: [], rows: () => [] },
+  { id: "race", title: "The same job, eleven ways", about: `${TASKS["triage-issue"]!.about} Each bar is the driver's middle run of five.`, legend: TIME_PARTS, Plot: (p) => <Race task="triage-issue" {...p} /> },
   barChart("cost", "What each driver costs per finished job"), barChart("time", "How long each driver takes"), barChart("tokens", "Tokens per finished job"), barChart("failed", "Browser actions that failed, per run"),
   ...CHARTS,
 ];
-export const explorer = (id: string) => barChart(id, metric(id).title);
 
-export const Legend = ({ items }: { items: [string, string][] }) => <ul className="legend">{items.map(([fill, name]) => <li key={name}><i style={{ background: fill, borderRadius: fill === "var(--cli)" ? "50%" : undefined }} />{name}</li>)}</ul>;
+export const Legend = ({ items }: { items: [string, string][] }) => <ul className="legend">{items.map(([fill, name]) => <li key={name}><i className="mark" style={{ background: fill, borderRadius: fill === "var(--cli)" ? "50%" : undefined }} />{name}</li>)}</ul>;
 export function Numbers({ chart }: { chart: Chart }) {
   const [open, setOpen] = useState(false);
+  if (!chart.head || !chart.rows) return null;
   return <details onToggle={(e) => setOpen(e.currentTarget.open)}><summary>Show the numbers</summary>
     {open && <div className="scroll" tabIndex={0} role="region" aria-label={`${chart.title}, as a table`}><table><thead><tr>{chart.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
       <tbody>{chart.rows().map((r) => <tr key={r[0]}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody></table></div>}</details>;

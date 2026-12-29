@@ -8,7 +8,7 @@ It covers eleven drivers and two agent harnesses, Claude Code and OpenCode. [How
 
 ## Results
 
-**[Explore the results at browsereval.vercel.app](https://browsereval.vercel.app)**: compare the drivers on seven measures and read any run step by step.
+**[Explore the results at browsereval.vercel.app](https://browsereval.vercel.app)**: compare the drivers on eight measures and replay any run step by step.
 
 ![Cost per finished job for each of the eleven drivers. browser-use is lowest at $0.104 and Chrome DevTools MCP is highest at $0.247.](site/public/charts/cost.png)
 

@@ -1,8 +1,10 @@
+import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/schibsted-grotesk";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
 const root = createRoot(document.getElementById("root")!);
+root.render(<p className="plain">Loading the results…</p>);
 // The app reads the results as it loads, so a failed download is caught here.
 import("./App.tsx").then(
   ({ App }) => root.render(<App />),
