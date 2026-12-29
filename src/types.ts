@@ -54,6 +54,8 @@ export type Driver = {
   actions(use: ToolUse): string[];
   /** Error text a driver returns inside an otherwise successful tool result. */
   reportsFailure(text: string): boolean;
+  /** The driver's own commands that would otherwise look like fetching data directly. */
+  ownRequests?: RegExp;
   /** Actions that look at console or network state rather than at the page. */
   diagnostic: ReadonlySet<string>;
   /** Opens {url} and prints the page. Its output must contain the page's visible text. */

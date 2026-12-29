@@ -29,6 +29,8 @@ export const openCode: Harness = {
   },
 
   launch({ prompt, model, workspace, stateDir, setup, timeoutMs }) {
+    // Its rules match text, so they could not keep such a command to its one address.
+    if (setup.shellCommand?.includes(" ")) throw new Error("This driver runs only with Claude Code, which can limit it to its own address");
     copySkills(setup, path.join(workspace, ".opencode", "skills"));
     const servers = Object.entries(setup.mcpServers);
     fs.writeFileSync(path.join(workspace, "opencode.json"), JSON.stringify({

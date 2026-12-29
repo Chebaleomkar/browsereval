@@ -114,9 +114,10 @@ test("the shell rule allows driver loops and text tools, and nothing else", () =
     "playwright-cli run <<'EOF'\ncurl('x'); rm -rf /\nEOF",
     "playwright-cli run <<'EOF'\nconst a = await p.$(\"#x\"); const b = `v${a}`;\nEOF", "playwright-cli eval 'document.$(1)'",
     "# open; then (maybe) look\nplaywright-cli open x # it's a test; done\nplaywright-cli snapshot", "timeout 20 playwright-cli open x & wait",
+    "p(){ playwright-cli \"$@\"; }; p open x; p snapshot | head", "echo x > a.json; playwright-cli open x; rm -f a.json b.yml",
   ];
   for (const command of ok) assert.equal(shellViolation(command, "playwright-cli"), null, command);
-  const bad = ["curl http://x", "timeout 5 curl x", "echo a#b; curl x", "playwright-cli open x && rm -rf y", "echo $(curl x)", "echo hi > ../../x", "for i in 1; do node x.js; done", "playwright-cli a <<EOF\nx\nEOF\ncurl y", "echo \"`curl x`\"", "playwright-cli a <<EOF\n$(curl x)\nEOF"];
+  const bad = ["curl http://x", "p(){ curl \"$@\"; }; p x", "rm -rf .", "rm ../a.json", "rm /c/a.json", "rm *", "rm \"$X\"", "rm a.json /d/b.json", "timeout 5 curl x", "echo a#b; curl x", "playwright-cli open x && rm -rf y", "echo $(curl x)", "echo hi > ../../x", "for i in 1; do node x.js; done", "playwright-cli a <<EOF\nx\nEOF\ncurl y", "echo \"`curl x`\"", "playwright-cli a <<EOF\n$(curl x)\nEOF"];
   for (const command of bad) assert.notEqual(shellViolation(command, "playwright-cli"), null, command);
 });
 
@@ -195,6 +196,17 @@ test("agents get no variables they don't need", () => {
   process.env["BROWSEREVAL_TEST_API_KEY"] = "secret";
   const env = childEnv({ skills: [], mcpServers: {}, shellCommand: null, env: { DRIVER_VAR: "1" } });
   assert.ok(!("BROWSEREVAL_TEST_API_KEY" in env) && env["DRIVER_VAR"] === "1" && Object.keys(env).some((k) => /^path$/i.test(k)));
+});
+
+test("Kimi's curl reaches only its own daemon, never the user's on port 10086", () => {
+  const own = "http://127.0.0.1:5000", rule = (command: string) => shellViolation(command, `curl ${own}`);
+  for (const command of [`curl -s -X POST ${own}/command -d '{"action":"snapshot"}' | head -5`, `curl -s ${own}/status`, `curl -s ${own}/command -H 'Content-Type: application/json' --data-binary @body.json`]) assert.equal(rule(command), null, command);
+  for (const command of ["curl http://127.0.0.1:10086/command -d x", `curl ${own}/command http://127.0.0.1:10086/command`, `curl ${own}/command --next http://127.0.0.1:10086/command`, `curl -x http://127.0.0.1:10086 ${own}/command`,
+    `http_proxy=http://127.0.0.1:10086 curl ${own}/command`, `curl -K cfg ${own}/command`, `P=10086; curl http://127.0.0.1:$P/command`, "curl http://localhost:3300/api/v1/repos", `curl -L ${own}/command`]) assert.notEqual(rule(command), null, command);
+  assert.notEqual(shellViolation(`curl ${own}/command`, "playwright-cli"), null, "other drivers still have no curl");
+  const bypasses = (command: string) => computeMetrics([{ kind: "tool_call", t: 1, callId: "1", use: { kind: "shell", command } }, result(2, "1")], drivers["kimi-webbridge"]!, { startedAt: 0, endedAt: 3 }, null, null).bypassAttempts;
+  assert.equal(bypasses(`curl -s ${own}/command -d '{"action":"click"}'`), 0);
+  assert.equal(bypasses(`curl -s ${own}/command -d '{"action":"evaluate","args":{"code":"fetch(1)"}}'`), 1);
 });
 
 test("running out of quota stops a batch, even after ordinary retries", () => {

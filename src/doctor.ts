@@ -43,7 +43,7 @@ function mcpClient(server: McpServer, cwd: string, env: NodeJS.ProcessEnv) {
 /** Automation browsers and driver daemons only. The user's own Chrome comes and goes and must not be reported. */
 function browserProcesses(): Map<number, string> {
   const list = process.platform === "win32"
-    ? spawnSync("powershell", ["-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'driver|agent-browser|vibium|dev-browser|browser-use' -or ($_.Name -match 'chrom' -and $_.CommandLine -match 'headless|remote-debugging|enable-automation|browsereval') } | ForEach-Object { \"$($_.ProcessId) $($_.Name)\" }"], { encoding: "utf8" }).stdout
+    ? spawnSync("powershell", ["-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'driver|agent-browser|vibium|dev-browser|browser-use' -or ($_.Name -match 'python|kimi' -and $_.CommandLine -match 'browsereval') -or ($_.Name -match 'chrom' -and $_.CommandLine -match 'headless|remote-debugging|enable-automation|browsereval') } | ForEach-Object { \"$($_.ProcessId) $($_.Name)\" }"], { encoding: "utf8" }).stdout
     : spawnSync("sh", ["-c", "ps -eo pid=,args= | grep -iE 'headless|remote-debugging|enable-automation|chromedriver|agent-browser|vibium|dev-browser|browser-use' | grep -v grep"], { encoding: "utf8" }).stdout;
   return new Map(list.split("\n").map((l) => l.trim().split(/\s+/)).filter((p) => p[0]).map(([pid, name]) => [Number(pid), name ?? ""]));
 }

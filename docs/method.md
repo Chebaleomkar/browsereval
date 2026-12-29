@@ -29,19 +29,20 @@ If the model provider or the network fails, the run is retried and does not coun
 ## Rules for the agent
 
 - Your own settings, plugins, hooks, skills and memory are not loaded.
-- CLI drivers can run the driver's command and text tools such as `grep`, `head` and `sed`. Loops, pipes and heredocs work. Other commands are refused, and so are paths in your home folder or this repository. Refusals are counted. This rule stops accidents. It is not a sandbox, so use a separate computer or account if you run models you don't trust.
+- CLI drivers can run the driver's command and text tools such as `grep`, `head` and `sed`. Loops, pipes, heredocs and helper functions work, and agents can delete files they made. Other commands are refused, and so are paths in your home folder or this repository. Refusals are counted. This rule stops accidents. It is not a sandbox, so use a separate computer or account if you run models you don't trust.
 - MCP drivers get the server's tools and Claude Code's MCP resource tools. They have no shell.
 - Tool calls that look like they fetched data without the page are counted as possible bypasses. They don't fail the run.
 
 ## Which drivers were left out
 
 - **dev-browser** has an adapter, but version 1.0.0 stops on Windows with "Windows is not supported yet". It has not been tested.
-- **Kimi WebBridge** and **Browser MCP** control your real, signed-in Chrome. That can't be reset between runs and is unsafe to automate here.
+- **Browser MCP** controls your real, signed-in Chrome. That can't be reset between runs and is unsafe to automate here.
 - **Stagehand/Browserbase**, **Firecrawl** and browser-use's own agent need a cloud service or make their own model calls. That would change more than the driver.
 
 ## Limits to know about
 
-- Vibium only works with its own Chrome for Testing build. The other drivers use installed Chrome.
+- Vibium only works with its own Chrome for Testing 157. The other drivers use installed Chrome, except Kimi WebBridge.
+- Kimi WebBridge is made for a person's own signed-in browser, so these results don't show how it does in that setting. Here it runs headless in Chrome for Testing 157, because stable Chrome no longer loads an unpacked extension. It has its own daemon on another port, an empty profile, and usage reports turned off. The daemon's address in its skill is changed to match, and the shell rule allows requests only to that address. It runs only with Claude Code.
 - Selenium MCP and WebdriverIO MCP have no headless setting, so a small pass-through sets it.
 - browser-use runs Python that the agent writes. That code could read files or fetch pages directly, which the shell rule can't stop. Such calls are counted when they are visible in the script.
 - `doctor` and `validate` prove that a setup works, not that it is the best possible setup for a driver.

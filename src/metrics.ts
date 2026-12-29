@@ -37,7 +37,7 @@ export function computeMetrics(
   for (const call of calls) {
     const result = results.get(call.callId);
     toolSpans.push([call.t, result?.t ?? span.endedAt]);
-    if (BYPASS.test(JSON.stringify(call.use))) bypassAttempts++;
+    if (BYPASS.test(JSON.stringify(call.use).replace(driver.ownRequests ?? "", ""))) bypassAttempts++;
     if (result?.denied) { deniedCalls++; continue; }
 
     const actions = driver.actions(call.use);

@@ -4,7 +4,7 @@ Which browser driver should your CLI coding agent use, and why?
 
 BrowseEval gives the same tasks to the same agent and model, and changes only the browser driver. It measures success, tokens, time, retries, and how the agent recovers when something breaks.
 
-It covers ten drivers and two agent harnesses, Claude Code and OpenCode. [How it measures](docs/method.md) explains the rules, what was left out and the known limits.
+It covers eleven drivers and two agent harnesses, Claude Code and OpenCode. [How it measures](docs/method.md) explains the rules, what was left out and the known limits.
 
 ## Drivers
 
@@ -20,6 +20,9 @@ It covers ten drivers and two agent harnesses, Claude Code and OpenCode. [How it
 | `selenium-mcp` | MCP server | `@angiejones/mcp-selenium` |
 | `wdio-mcp` | MCP server | `@wdio/mcp` |
 | `puppeteer-mcp` | MCP server | `@modelcontextprotocol/server-puppeteer` |
+| `kimi-webbridge` | Command line, through its local daemon | Kimi WebBridge, not on npm |
+
+Kimi WebBridge is made to control your own signed-in browser. BrowseEval never does that: it runs a separate copy with an empty profile. `setup` can't install that copy yet, so this driver works only where `.cache/kimi-webbridge` was prepared by hand. Leave it out with `--drivers`.
 
 There is also an untested adapter for `dev-browser`, which doesn't support Windows yet.
 
@@ -63,7 +66,7 @@ The benchmark uses your Claude account. Each run stops at $2 by default; change 
 ## What stays the same
 
 - Task text, model, effort, time limit, and harness version.
-- The browser: your installed Chrome, headless, at 1280×720, with an empty profile. Vibium is the exception, because it only works with its own Chrome build.
+- The browser: your installed Chrome, headless, at 1280×720, with an empty profile. Vibium and Kimi WebBridge are the exceptions. They use Chrome for Testing 157.
 - Isolation: your own Claude Code settings, plugins, hooks, and memory are not loaded.
 
 Each driver gets its own official setup: its skill, plus its command or MCP server. The tokens this setup uses count toward the driver, because you would pay for them too.
