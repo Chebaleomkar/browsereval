@@ -84,7 +84,7 @@ function renderView(setup: SetupSummary, t: TrackSummary, index: number, input: 
   const notes = [...setupWarnings(setup), ...t.coverage];
   const comparison = t.rows.length ? `
 <section><h3>${showsTime(t) ? "Median time" : "Success rate"} against ${t.unit === "cost" ? "cost" : "tokens"}</h3>
-<p>${showsTime(t) ? "Success didn't separate these drivers, so this compares speed and price. Down and to the left is better. Vertical lines show the middle half of each driver's run times. The tasks differ in length, so these lines are long." : "Up and to the left is better. Vertical lines show the 95% range for each success rate."}${t.unit === "tokens" ? ` ${why}` : ""}</p>
+<p>${showsTime(t) ? "Success rates are within 10 points of each other, so this compares speed and price. Down and to the left is better. Vertical lines show the middle half of each driver's run times. The tasks differ in length, so these lines are long." : "Up and to the left is better. Vertical lines show the 95% range for each success rate."}${t.unit === "tokens" ? ` ${why}` : ""}</p>
 <p class="legend">${(["cli", "mcp"] as const).filter((k) => shown.has(k)).map((k) => `<span><i class="key ${k}" aria-hidden="true"></i>${INTERFACES[k]}</span>`).join("")}</p>
 ${renderChart(t, interfaces, WIDE, "wide")}${renderChart(t, interfaces, NARROW, "narrow")}
 ${unplotted.length ? `<p>Not on the chart, because nothing passed: ${h(unplotted.join(", "))}.</p>` : ""}</section>
