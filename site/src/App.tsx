@@ -14,6 +14,16 @@ import { Trace } from "./Trace.tsx";
 import { Item, Panel, Reveal, Section, SPRING, useWidth } from "./ui.tsx";
 
 const REPO = "https://github.com/Chebaleomkar/browsereval";
+const AUTHOR = { name: "Omkar Chebale", site: "https://omkarchebale.vercel.app/", github: "https://github.com/Chebaleomkar", x: "https://x.com/omkarchebale" };
+const Byline = () => <>Built by <a className="font-semibold text-ink underline decoration-white/30 underline-offset-4 hover:decoration-white" href={AUTHOR.site} rel="author">{AUTHOR.name}</a></>;
+
+/** The tab icon's three bars, next to the name. */
+const Brand = () => <a href="#" aria-label="BrowseEval, back to the top" className="group flex shrink-0 items-center gap-2.5 text-[17px] font-bold tracking-tight">
+  <span className="grid size-8 place-items-center rounded-lg border border-white/10 bg-raised transition-colors group-hover:border-white/25"><svg width={16} height={16} viewBox="0 0 32 32" aria-hidden="true" className="mark">
+    {[[3, 32, "fill-cli"], [13, 20, "fill-mcp"], [23, 26, "fill-cli"]].map(([y, w, fill], i) => <rect key={y} y={y} width={w} height={7} rx={2} style={{ transitionDelay: `${i * 40}ms` }} className={`${fill} origin-left transition-transform duration-300 motion-safe:group-hover:scale-x-75`} />)}
+  </svg></span>
+  <span className="text-ink">Browse<span className="text-soft transition-colors group-hover:text-ink">Eval</span></span>
+</a>;
 
 /** Draws at the real pixel width, so text never scales. */
 function Fit({ children }: { children: (width: number) => ReactNode }) {
@@ -37,7 +47,8 @@ function Hero() {
   const [task, setTask] = useState("triage-issue"), [go, setGo] = useState(0);
   return <section className="pt-12 sm:pt-20">
     <Reveal amount={0.1}>
-      <Item><h1 className="max-w-[17ch]">Which browser driver should your coding agent use?</h1></Item>
+      <Item><h1 className="max-w-[22ch] leading-[1.14] text-soft">Which <span className="relative inline-block whitespace-nowrap text-ink">browser driver<motion.span aria-hidden="true" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ ...SPRING, delay: 0.35 }} className="mark absolute inset-x-0 -bottom-[0.08em] h-[0.08em] origin-left rounded-full bg-cli" /></span> should your coding agent use?</h1></Item>
+      <Item><p className="mt-5 text-soft"><Byline /></p></Item>
       <Item className="mt-6 grid max-w-[62rem] gap-x-12 gap-y-4 text-lg text-soft md:grid-cols-2">
         <p>One coding agent did the same eight jobs through eleven browser drivers, five times each. Almost every run passed, so the choice comes down to cost and speed.</p>
         <p><b className="font-semibold text-ink">browser-use</b> cost the least, at $0.104 per finished job. <b className="font-semibold text-ink">Playwright MCP</b> was the fastest, with a median of 32 seconds.</p>
@@ -102,7 +113,7 @@ const Method = () => <section className="figure" id="method"><Reveal amount={0.1
 function Card({ chart }: { chart: Chart }) {
   const size: Draw = { width: 1480, big: true };
   return <div className="card"><h1>{chart.title}</h1><p>{chart.about.replace(/ Select a dot.*/, "")}</p>{chart.legend && <Legend items={chart.legend} />}<div className="plot"><chart.Plot {...size} /></div>
-    <footer><b>BrowseEval</b> Claude Code with Sonnet 5.6, 29 December 2026. browsereval.vercel.app</footer></div>;
+    <footer><b>BrowseEval</b> Claude Code with Sonnet 5.6, 29 December 2026. By {AUTHOR.name}, browsereval.vercel.app</footer></div>;
 }
 
 const isRun = (hash: string) => hash.startsWith("run=");
@@ -146,8 +157,10 @@ export function App() {
   useEffect(() => { document.title = run ? `${NAMES[run.driver]}: ${TASKS[run.task]!.name}, try ${run.trial} | BrowseEval` : TITLE; }, [run]);
   if (card) return <Card chart={card} />;
   return <MotionConfig reducedMotion="user" transition={SPRING}>
-    <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-md"><nav className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 sm:gap-6 text-sm sm:px-8 [&_a]:text-soft [&_a]:no-underline [&_a:hover]:text-ink"><a className="!text-ink text-base font-semibold" href="#">BrowseEval</a><div className="flex gap-3.5 whitespace-nowrap sm:gap-5"><a href="#compare">Compare</a><a className="max-[359px]:hidden" href="#matrix">Matrix</a><a href="#replay">Replay</a><a className="max-sm:hidden" href="#runs">Runs</a><a className="max-sm:hidden" href="#method">Method</a><a href={REPO}>GitHub</a></div></nav></header>
+    <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-md"><nav className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 sm:gap-6 text-sm sm:px-8 [&_a]:no-underline [&_div_a]:text-soft [&_div_a:hover]:text-ink"><Brand /><div className="flex gap-3.5 whitespace-nowrap sm:gap-5"><a href="#compare">Compare</a><a className="max-[429px]:hidden" href="#matrix">Matrix</a><a href="#replay">Replay</a><a className="max-sm:hidden" href="#runs">Runs</a><a className="max-sm:hidden" href="#method">Method</a><a className="max-[359px]:hidden" href={REPO}>GitHub</a></div></nav></header>
     <main className="mx-auto max-w-[1200px] px-4 pb-24 sm:px-8">{page === "run" ? <Trace key={id} id={id} /> : <><Hero /><EvaluationCharts /><DriverWalkthrough /><BenchmarkMatrix /><Replay />{CHARTS.filter((c) => !["cost-time", "task-map"].includes(c.id)).map((c) => <Figure key={c.id} chart={c} />)}<Runs /><Method /></>}</main>
+    <footer className="border-t border-line"><div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-8 text-sm text-soft sm:px-8"><p><Byline /></p>
+      <p className="flex gap-5 [&_a]:text-soft [&_a]:no-underline [&_a:hover]:text-ink"><a href={AUTHOR.site}>Website</a><a href={AUTHOR.github} aria-label={`${AUTHOR.name} on GitHub`}>GitHub</a><a href={AUTHOR.x} aria-label={`${AUTHOR.name} on X`}>X</a></p></div></footer>
     <div id="tip" role="tooltip" hidden />
   </MotionConfig>;
 }
