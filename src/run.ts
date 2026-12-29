@@ -33,7 +33,7 @@ export function decideOutcome(run: { timedOut: boolean; crashed: boolean; claim:
 }
 
 /** The account has run out, so trying again soon can't work. Short throttling, which is "not your usage limit", can. */
-export const outOfQuota = (reason: string) => /usage limit|hit your .*limit|limit reached|free-limit|credit balance|out of .*(usage|credits)/i.test(reason) && !/not your usage limit/i.test(reason);
+export const outOfQuota = (reason: string) => /^provider\.quota|usage limit|hit your .*limit|limit reached|free-limit|credit balance|out of .*(usage|credits)/i.test(reason) && !/not your usage limit/i.test(reason);
 
 /** Why the provider, not the driver, spoiled the run. Running out of quota wins, because the retries before it say nothing. */
 export function infraReasonOf(events: AgentEvent[]): string | undefined {

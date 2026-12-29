@@ -219,7 +219,7 @@ test("running out of quota stops a batch, even after ordinary retries", () => {
     line({ type: "rate_limit_event", rate_limit_info: { status: "rejected", rateLimitType: "five_hour" } }, 2),
   ]);
   assert.ok(outOfQuota(infraReasonOf(events)!));
-  for (const text of ["You've hit your limit", "You've hit your session limit", "provider.free-limit Free usage limit reached.", "Credit balance is too low"]) assert.ok(outOfQuota(text), text);
+  for (const text of ["You've hit your limit", "You've hit your session limit", "provider.free-limit Free usage limit reached.", "Credit balance is too low", "provider.quota Your Free week is used up"]) assert.ok(outOfQuota(text), text);
   for (const text of ["Server is temporarily limiting requests (not your usage limit)", "ENOTFOUND", "overloaded"]) assert.ok(!outOfQuota(text), text);
   assert.equal(infraReasonOf([model(1, "a", 1)]), undefined);
   assert.equal(infraReasonOf([]), "The model never answered");
