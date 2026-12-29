@@ -12,6 +12,8 @@ It covers eleven drivers and two agent harnesses, Claude Code and OpenCode. [How
 
 ![Cost per finished job for each of the eleven drivers. browser-use is lowest at $0.104 and Chrome DevTools MCP is highest at $0.247.](site/public/charts/cost.png)
 
+**[Read the blog post](https://browsereval.vercel.app/blog/which-browser-driver/)** for what I found and how far to trust it.
+
 The same results are here as [tables](leaderboard/leaderboard.md), [data](leaderboard/results.json) and [traces](leaderboard/traces). More charts are in [`site/public/charts`](site/public/charts).
 
 These are 440 runs from 29 December 2026: 11 drivers, 8 tasks, 5 trials each, with Claude Code and `claude-sonnet-5-6` at medium effort.

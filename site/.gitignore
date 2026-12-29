@@ -4,6 +4,7 @@ dist/
 public/summary.json
 public/results.json
 public/traces/
+public/blog/
 
 .vercel
 .env*
