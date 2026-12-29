@@ -54,14 +54,16 @@ export const openCode: Harness = {
     const temp = path.join(stateDir, "tmp");
     // Chrome refuses to be automated when the profile folders are missing.
     for (const dir of [temp, path.join(home, "AppData/Local"), path.join(home, "AppData/Roaming")]) fs.mkdirSync(dir, { recursive: true });
+    // Added to the setup, because a driver's cleanup finds its background processes through the same folders.
+    Object.assign(setup.env, {
+      HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, ".config"), XDG_DATA_HOME: path.join(home, ".local/share"),
+      XDG_CACHE_HOME: path.join(home, ".cache"), XDG_STATE_HOME: path.join(home, ".local/state"), SHELL: gitBash(),
+      LOCALAPPDATA: path.join(home, "AppData/Local"), APPDATA: path.join(home, "AppData/Roaming"), TEMP: temp, TMP: temp, TMPDIR: temp,
+    });
     const { command, prefix } = agentCommand("opencode");
     return runAgent(command, [...prefix, "run", "--standalone", "--format", "json", "--model", model], {
       cwd: workspace, input: prompt, timeoutMs,
-      env: childEnv(setup, {
-        HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, ".config"), XDG_DATA_HOME: path.join(home, ".local/share"),
-        XDG_CACHE_HOME: path.join(home, ".cache"), XDG_STATE_HOME: path.join(home, ".local/state"), SHELL: gitBash(),
-        LOCALAPPDATA: path.join(home, "AppData/Local"), APPDATA: path.join(home, "AppData/Roaming"), TEMP: temp, TMP: temp, TMPDIR: temp,
-      }),
+      env: childEnv(setup),
     });
   },
 

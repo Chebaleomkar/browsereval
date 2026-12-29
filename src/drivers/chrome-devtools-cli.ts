@@ -15,10 +15,11 @@ export const chromeDevtoolsCli: Driver = {
   id: "chrome-devtools-cli", package: "chrome-devtools-mcp", version: packageVersion("chrome-devtools-mcp"),
   interface: "cli", homepage: "https://github.com/ChromeDevTools/chrome-devtools-mcp",
   note: "The command-line tool from the chrome-devtools-mcp package. It has no window size option, so Chrome is started and resized before the run, which saves it the browser start-up time.",
-  async prepare({ workspace, runId }) {
+  async prepare({ workspace, stateDir, runId }) {
     const env = {
       CHROME_DEVTOOLS_SESSION_ID: createHash("sha256").update(runId).digest("hex").slice(0, 32),
       CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS: "1",
+      XDG_RUNTIME_DIR: stateDir, // Where it records its background process. OpenCode runs have another temp folder than this function.
     };
     run(["start", "--headless", "--isolated", "--no-usage-statistics", "--no-performance-crux"], workspace, env);
     run(["resize_page", "1", String(VIEWPORT.width), String(VIEWPORT.height)], workspace, env);
